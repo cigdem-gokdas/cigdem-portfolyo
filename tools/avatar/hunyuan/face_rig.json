@@ -1,0 +1,111 @@
+{
+ "units": "blender (x sa\u011f, y -> arkaya, z yukar\u0131; y\u00fcz -Y'ye bakar)",
+ "LeftEye": {
+  "center_blender": [
+   0.111523026046176,
+   -0.43491860168167507,
+   0.4207025580086579
+  ],
+  "center_gltf": [
+   0.111523026046176,
+   0.4207025580086579,
+   0.43491860168167507
+  ]
+ },
+ "RightEye": {
+  "center_blender": [
+   -0.19356648268633553,
+   -0.3592399960598407,
+   0.34941163097826095
+  ],
+  "center_gltf": [
+   -0.19356648268633553,
+   0.34941163097826095,
+   0.3592399960598407
+  ]
+ },
+ "eye_radius": 0.115,
+ "jaw_pivot_blender": [
+  -0.012806525716782678,
+  -0.2865451254028016,
+  0.20650730735148892
+ ],
+ "jaw_pivot_gltf": [
+  -0.012806525716782678,
+  0.20650730735148892,
+  0.2865451254028016
+ ],
+ "jaw_axis": [
+  0.973768147029779,
+  0.0,
+  0.22754251433565303
+ ],
+ "jaw_theta_rad": 0.34,
+ "mouth_center_blender": [
+  -0.001429400000000025,
+  -0.6165451254028016,
+  0.15781889999999998
+ ],
+ "mouth_halfwidth": 0.09865162185489161,
+ "objects": [
+  "Bust",
+  "Eyes",
+  "MouthInside",
+  "Teeth",
+  "Tongue"
+ ],
+ "bust_shape_keys": [
+  "jawOpen",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthSmileL",
+  "mouthFrownL",
+  "mouthStretchL",
+  "mouthDimpleL",
+  "mouthPressL",
+  "cheekSquintL",
+  "noseSneerL",
+  "browDownL",
+  "browOuterUpL",
+  "mouthSmileR",
+  "mouthFrownR",
+  "mouthStretchR",
+  "mouthDimpleR",
+  "mouthPressR",
+  "cheekSquintR",
+  "noseSneerR",
+  "browDownR",
+  "browOuterUpR",
+  "mouthSmile",
+  "cheekPuff",
+  "browInnerUp",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthLeft",
+  "mouthRight",
+  "eyeBlinkLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "viseme_sil",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ]
+}
