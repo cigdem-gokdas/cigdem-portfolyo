@@ -3,3 +3,7 @@
 node_modules/
 .DS_Store
 tools/avatar/out/
+tools/avatar/hunyuan/shape_raw.glb
+tools/avatar/hunyuan/bust_face.glb
+tools/avatar/hunyuan/*.blend
+__pycache__/

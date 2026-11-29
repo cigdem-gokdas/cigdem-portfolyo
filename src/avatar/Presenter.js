@@ -12,7 +12,8 @@ const damp = (v, t, k, dt) => v + (t - v) * (1 - Math.exp(-k * dt));
 const sm = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const FINGERS = ['Middle', 'Ring', 'Pinky'];
 const IDLE_YAW = 0.22;        // boşta tahtaya hafif dönük (rad)
-const POINT_YAW = 0.95;       // dokunurken tahtaya yarı dönük
+const POINT_YAW = 0.6;        // dokunurken tahtaya 3/4 dönük (yüz görünür kalsın)
+const FLEX_MIN = 8, FLEX_MAX = 145;   // dirsek fleksiyonu sınırı (derece)
 const T_TURN = 0.45, T_REACH = 0.42, T_TAP = 0.16, T_HOLD = 0.25, T_BACK = 0.55; // s
 
 export async function createPresenter(canvas, { subtitle, onProgress } = {}) {
@@ -50,12 +51,12 @@ class Presenter {
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
     r.outputColorSpace = THREE.SRGBColorSpace;
-    r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.0;
+    r.toneMapping = THREE.NeutralToneMapping;   // renk sadakati: ACES teni soldurup beyazlatıyordu
+    r.toneMappingExposure = 0.85;   // çizgi film: yumuşak, sıcak ışık
     this.scene = new THREE.Scene();
     const pm = new THREE.PMREMGenerator(r);
     this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.35;
+    this.scene.environmentIntensity = 0.5;
     this.camera = new THREE.PerspectiveCamera(24, 1, 0.1, 30);
     this._lights();
     this._resize();
@@ -64,11 +65,12 @@ class Presenter {
 
   _lights() {
     const s = this.scene;
-    s.add(new THREE.HemisphereLight(0xe6ecff, 0x2b2230, 1.1));
-    const key = new THREE.DirectionalLight(0xfff1e6, 2.2); key.position.set(-1.6, 2.6, 2.4); s.add(key);
-    const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(2.0, 1.4, 2.0); s.add(fill);
-    const rim = new THREE.DirectionalLight(0x7cf3ff, 1.6); rim.position.set(1.8, 2.2, -2.2); s.add(rim);   // tahtadan gelen camgöbeği kenar ışığı
-    const rim2 = new THREE.DirectionalLight(0xffc6a8, 0.6); rim2.position.set(-2.0, 1.8, -1.5); s.add(rim2);
+    // Pixar tarzı: yumuşak sıcak ana ışık + yumuşak dolgu + ince kenar ışığı
+    s.add(new THREE.HemisphereLight(0xfff0e6, 0x7a5650, 1.05));
+    const key = new THREE.DirectionalLight(0xffe6cf, 1.35); key.position.set(-1.6, 2.4, 2.6); s.add(key);
+    const fill = new THREE.DirectionalLight(0xffd9d2, 0.75); fill.position.set(2.2, 1.0, 2.2); s.add(fill);
+    const rim = new THREE.DirectionalLight(0x9cefff, 0.7); rim.position.set(1.8, 2.2, -2.2); s.add(rim);   // tahtadan gelen kenar ışığı
+    const rim2 = new THREE.DirectionalLight(0xffc6a8, 0.5); rim2.position.set(-2.0, 1.8, -1.5); s.add(rim2);
   }
 
   // Kadraj: bel–baş arası görünür, avatar kanvasın yatayda ~%38'inde
@@ -112,7 +114,7 @@ class Presenter {
     for (const [k, v] of Object.entries(caps)) if (head.mtAvatar[k]) head.mtAvatar[k].max = v;
     // Fotoğraflardaki gibi açık gözler ve hafif gülümseme (mutlu ruh halinin taban değerleri)
     const happy = head.animMoods?.happy;
-    if (happy) { happy.baseline = { ...happy.baseline, eyesLookDown: 0, eyeWideLeft: 0.22, eyeWideRight: 0.22, mouthSmile: 0.24 }; head.setMood('happy'); }
+    if (happy) { happy.baseline = { ...happy.baseline, eyesLookDown: 0, eyeWideLeft: 0.08, eyeWideRight: 0.08, mouthSmile: 0.3 }; head.setMood('happy'); }
     this.arm = head.armature;
     if (!this.arm.parent) this.scene.add(this.arm);
     this.arm.traverse((o) => {
@@ -123,22 +125,18 @@ class Presenter {
           if (!m) continue;
           if (o.name === 'Eyes') { m.transparent = true; m.depthWrite = false; }
           if (o.name === 'Eyebrows' || o.name === 'Eyelashes') { m.transparent = true; m.alphaTest = 0.15; m.depthWrite = false; }
-          if (o.name === 'Hair') { m.roughness = 0.75; m.envMapIntensity = 0.35; m.transparent = false; m.alphaTest = 0.5; m.depthWrite = true; m.side = THREE.DoubleSide; }
-          if (o.name === 'Body') { m.roughness = 0.58; }
+          // Saç artık dalgalı katı mesh (alfa kartı değil): opak, çift yüz, hafif parlak
+          // (köşe renkleri COLOR_0 olarak glTF yükleyicisinden gelir; dokunulmaz)
+          if (o.name === 'Hair') { m.roughness = 0.68; m.envMapIntensity = 0.3; m.transparent = false; m.alphaTest = 0; m.alphaToCoverage = false; m.depthWrite = true; m.side = THREE.DoubleSide; }
+          // Ten: pürüzlülük 0.6 + çok hafif sıcak öz ışık (yüzey altı saçılımı taklidi)
+          if (o.name === 'Body') { m.roughness = 0.6; m.envMapIntensity = 0.35; m.emissive = new THREE.Color(0xff8f78); m.emissiveIntensity = 0.05; }
+          // Hunyuan büstü: köşe renkli (COLOR_0) tek mesh; ten+saç boyalı geldiği için ışık/yansıma kısık, çift yüz değil
+          if (o.name === 'Bust') { m.roughness = 0.7; m.metalness = 0; m.envMapIntensity = 0.25; m.transparent = false; m.alphaTest = 0; m.depthWrite = true; }
+          if (o.name === 'Top') { m.roughness = 0.85; m.metalness = 0; m.envMapIntensity = 0.2; }
+          if (o.name === 'Necklace') { m.metalness = 1; m.roughness = 0.28; m.envMapIntensity = 1.4; }
         }
       }
     });
-    // Saç iki geçiş: önce kesik alfa ile opak (derinlik yazar), sonra yumuşak kenarlar için saydam kopya
-    let hair = null;
-    this.arm.traverse((o) => { if (o.isMesh && o.name === 'Hair') hair = o; });
-    if (hair) {
-      const soft = hair.clone();
-      soft.name = 'HairSoft';
-      soft.material = [].concat(hair.material).map((m) => { const c = m.clone(); Object.assign(c, { alphaTest: 0.04, transparent: true, depthWrite: false }); return c; });
-      if (!Array.isArray(hair.material)) soft.material = soft.material[0];
-      soft.renderOrder = 3;
-      hair.parent.add(soft);
-    }
     // Göz ve kaş/kirpik saydamlığı doğru sırayla çizilsin
     this.arm.traverse((o) => { if (o.isMesh && /^(Eyebrows|Eyelashes)$/.test(o.name)) o.renderOrder = 2; if (o.isMesh && o.name === 'Eyes') o.renderOrder = 1; });
     head.animate(2500); head.animate(2500); head.animate(50);
@@ -342,26 +340,67 @@ class Presenter {
     if (this.armW > 0.001) this._applyLeftArm();
   }
 
+  // Analitik iki kemikli IK: omuz-dirsek-bilek, kutup (pole) vektörü ve anatomik sınırlarla.
+  // Dirsek yalnızca yerel Z ekseninde (menteşe, yalnız öne bükülür) döner; fleksiyon [FLEX_MIN, FLEX_MAX] arasında kalır.
   _applyLeftArm() {
     const B = this.bones, a = this.act;
     const arm = B.LeftArm, fore = B.LeftForeArm, hand = B.LeftHand;
     if (!arm || !fore || !hand || !a) return;
     this.arm.updateMatrixWorld(true);
     const w = this.armW;
-    const pa = arm.getWorldPosition(new THREE.Vector3());
-    // Hedef yönü: omuzdan tahtadaki noktaya; dirsek hafif bükük kalsın diye üst kol biraz aşağıda
-    const toT = a.target.clone().sub(pa).normalize();
-    const dirArm = toT.clone().add(new THREE.Vector3(0, -0.28, 0.12)).normalize();
-    const dirFore = toT.clone().add(new THREE.Vector3(0, 0.04 + 0.08 * this.tapW, 0)).normalize();
-    const pf = fore.getWorldPosition(new THREE.Vector3());
-    this._rotateToward(arm, pf.clone().sub(pa).normalize(), dirArm, w);
-    const pf2 = fore.getWorldPosition(new THREE.Vector3()), ph = hand.getWorldPosition(new THREE.Vector3());
-    this._rotateToward(fore, ph.clone().sub(pf2).normalize(), dirFore, w);
-    // El: bilek hedefe doğru, dokunuşta hafif öne itiş
-    const ph2 = hand.getWorldPosition(new THREE.Vector3());
-    const pm = B.LeftHandMiddle1.getWorldPosition(new THREE.Vector3());
-    const dirHand = a.target.clone().sub(ph2).normalize().add(new THREE.Vector3(0, -0.15 * this.tapW, 0)).normalize();
-    this._rotateToward(hand, pm.sub(ph2).normalize(), dirHand, w * 0.8);
+    const V = THREE.Vector3, Qt = THREE.Quaternion;
+    const S = arm.getWorldPosition(new V());
+    if (!this._len) {   // dinlenme uzunlukları bir kez ölçülür
+      this._len = { L1: fore.getWorldPosition(new V()).distanceTo(S), L2: hand.getWorldPosition(new V()).distanceTo(fore.getWorldPosition(new V())) };
+    }
+    const { L1, L2 } = this._len, sum = L1 + L2;
+    // Gövde çerçevesi (gövde döndüğü için omuz çizgisinden): sol, ileri, aşağı
+    const up = new V(0, 1, 0), down = new V(0, -1, 0);
+    const left = S.clone().sub(B.RightArm.getWorldPosition(new V())); left.y = 0; left.normalize();
+    const fwd = new V().crossVectors(left, up).normalize();
+    const pole = down.clone().addScaledVector(left, 0.35).addScaledVector(fwd, -0.25).normalize();
+    // Menzil: karta doğru uzan (dokunma), tam gerilmeden; dokunuşta küçük ileri itiş
+    const flexD = (deg) => Math.sqrt(L1 * L1 + L2 * L2 - 2 * L1 * L2 * Math.cos(Math.PI - THREE.MathUtils.degToRad(deg)));
+    const dMax = Math.min(0.97 * sum, flexD(FLEX_MIN)), dMin = Math.max(0.35 * sum, flexD(FLEX_MAX));
+    const v = a.target.clone().sub(S), dist = v.length(), u = v.clone().divideScalar(dist || 1);
+    const dc = clamp(Math.min(dist, dMax - 0.05 * sum * (1 - this.tapW)), dMin, dMax);
+    const Tik = S.clone().addScaledVector(u, dc);
+    // Dirsek: S-T-pole düzleminde, pole tarafında
+    const al = (L1 * L1 - L2 * L2 + dc * dc) / (2 * dc), h = Math.sqrt(Math.max(L1 * L1 - al * al, 0));
+    let pp = pole.clone().addScaledVector(u, -pole.dot(u));
+    if (pp.lengthSq() < 1e-6) pp = down.clone().addScaledVector(u, u.y);
+    pp.normalize();
+    const E0 = S.clone().addScaledVector(u, al).addScaledVector(pp, h);
+    const dirE = E0.sub(S).normalize();
+    // Omuz sınırları: üst kol aşağıdan en çok 110° ve gövde düzleminin arkasına geçmez
+    const lim = (dir, axis, minDot) => { const d = dir.dot(axis); if (d < minDot) dir.addScaledVector(axis, minDot - d).normalize(); };
+    lim(dirE, fwd, -0.1); lim(dirE, down, Math.cos(THREE.MathUtils.degToRad(110)));
+    const E = S.clone().addScaledVector(dirE, L1);
+    let foreDir = Tik.clone().sub(E).normalize();
+    // Dirsek fleksiyonu sınırı; bükülme yönü (menteşe düzlemi) her zaman pole'ün zıt tarafına
+    let n = new V().crossVectors(dirE, foreDir);
+    if (n.lengthSq() < 1e-6) n = new V().crossVectors(dirE, pp.clone().negate());
+    n.normalize();
+    let flex = clamp(Math.acos(clamp(dirE.dot(foreDir), -1, 1)), THREE.MathUtils.degToRad(FLEX_MIN), THREE.MathUtils.degToRad(FLEX_MAX));
+    foreDir = dirE.clone().multiplyScalar(Math.cos(flex)).addScaledVector(new V().crossVectors(n, dirE), Math.sin(flex)).normalize();
+    this.ik = { S, E, T: Tik, dirE, foreDir, n, pole, flex };
+    // Hedef dünya yönelimleri: kemik +Y boyunca, menteşe yerel +Z = n
+    const basis = (y, z) => new Qt().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new V().crossVectors(y, z).normalize(), y, z));
+    const armQ = basis(dirE, n);
+    const foreQ = armQ.clone().multiply(new Qt().setFromAxisAngle(new V(0, 0, 1), flex));
+    // El: bilek karta bakar, dokunuşta hafif aşağı fleksiyon; önkola göre en çok ~35°
+    const Wp = Tik.clone();
+    let dirH = foreDir.clone().lerp(a.target.clone().sub(Wp).normalize(), 0.6).addScaledVector(down, 0.1 + 0.3 * this.tapW).normalize();
+    const hAng = Math.acos(clamp(foreDir.dot(dirH), -1, 1)), hMax = THREE.MathUtils.degToRad(35);
+    if (hAng > hMax) dirH.lerp(foreDir, 1 - hMax / hAng).normalize();
+    const handQ = new Qt().setFromUnitVectors(foreDir, dirH).multiply(foreQ);
+    const blend = (bone, worldQ, k) => {
+      bone.parent.updateWorldMatrix(true, false);
+      const pq = bone.parent.getWorldQuaternion(new Qt());
+      bone.quaternion.slerp(pq.invert().multiply(worldQ), k);
+      bone.updateWorldMatrix(false, true);
+    };
+    blend(arm, armQ, w); blend(fore, foreQ, w); blend(hand, handQ, w * 0.9);
     // Parmaklar: işaret düz, diğerleri ve başparmak kıvrık
     const amt = [1.25, 1.45, 1.0];
     for (const f of FINGERS) for (let i = 1; i <= 3; i++) {
@@ -391,9 +430,9 @@ class Presenter {
     const m = this._mouth;
     const set = (k, val) => { const o = mt[k]; if (!o) return; if (val > 0.002) Object.assign(o, { realtime: val, needsUpdate: true }); else if (o.realtime !== null) Object.assign(o, { realtime: null, needsUpdate: true }); };
     const ph = t * 2 * Math.PI * 1.3;
-    set('jawOpen', 0.22 * m);
-    set('viseme_aa', 0.25 * m * (0.5 + 0.5 * Math.sin(ph)));
-    set('viseme_O', 0.25 * m * (0.5 + 0.5 * Math.sin(ph + 2.1)));
-    set('viseme_E', 0.18 * m * (0.5 + 0.5 * Math.sin(ph + 4.2)));
+    set('jawOpen', 0.32 * m);
+    set('viseme_aa', 0.45 * m * (0.5 + 0.5 * Math.sin(ph)));
+    set('viseme_O', 0.4 * m * (0.5 + 0.5 * Math.sin(ph + 2.1)));
+    set('viseme_E', 0.35 * m * (0.5 + 0.5 * Math.sin(ph + 4.2)));
   }
 }
