@@ -1,8 +1,8 @@
 """mh_wrap.blend -> mh_dress.blend: HY göz küreleri/korneaları, HY boyasının MH derisine pişirilmesi.
 Log: tools/avatar/out/mh_dress.log"""
-import bpy, json, os, traceback
+import bpy, json, math, os, traceback
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, "..", "out"))
@@ -13,6 +13,30 @@ TEX = 4096
 def log(*a):
     with open(LOG, "a", encoding="utf-8") as f:
         f.write(" ".join(str(x) for x in a) + "\n")
+
+
+def eye_texture(w, h, iris_deg=35.0, pupil_deg=13.0):
+    """UV küre dokusu: u boylam, v enlem; v=1 kutbu öne bakar."""
+    u, v = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
+    a = np.degrees((1 - v) * np.pi); t = a / iris_deg; phi = u * 2 * np.pi
+    rng = np.random.default_rng(3)
+    stri = np.zeros_like(u)
+    for k, amp in ((23, .5), (41, .3), (67, .2)):
+        stri += amp * np.sin(k * phi + rng.uniform(0, 6.3) + 3 * np.sin(5 * phi)) * np.sin(np.pi * np.clip(t, 0, 1))
+    def ss(e0, e1, x):
+        q = np.clip((x - e0) / (e1 - e0), 0, 1); return q * q * (3 - 2 * q)
+    inner = np.array([0.48, 0.28, 0.14]); outer = np.array([0.24, 0.12, 0.06])
+    iris = inner + (outer - inner) * ss(0.35, 0.95, t)[..., None]
+    iris *= (1 + 0.12 * stri)[..., None]
+    iris = iris * (1 - 0.75 * ss(0.82, 1.0, t))[..., None]                     # koyu limbus
+    scl = np.array([0.93, 0.91, 0.89]) * (1 - 0.18 * ss(45, 85, a))[..., None]  # kenara doğru gölge
+    col = np.where((t < 1.0)[..., None], iris, scl)
+    col = col * (1 - ss(1.0, 1.06, t))[..., None] + col * 0  # (yumuşak geçiş aşağıda)
+    edge = ss(0.97, 1.05, t)[..., None]
+    col = iris * (1 - edge) + scl * edge
+    pup = ss(pupil_deg / iris_deg + 0.03, pupil_deg / iris_deg - 0.03, t)[..., None]
+    col = col * (1 - pup) + np.array([0.02, 0.015, 0.012]) * pup
+    return np.dstack([np.clip(col, 0, 1), np.ones((h, w))]).astype(np.float32)
 
 
 def main():
@@ -43,6 +67,24 @@ def main():
         if side == "Right":
             ob.matrix_basis = Matrix(A.tolist()) @ ob.matrix_basis
         ob.matrix_basis = Matrix.Translation(tuple(fo["eye_off_" + side])) @ ob.matrix_basis
+    # gözleri ileri baktır: kutup (-Y yerel) dünya -Y'ye, burna doğru 2° yakınsama
+    for side in ("Left", "Right"):
+        eo = bpy.data.objects["Eye" + side]; co_ = bpy.data.objects["Cornea" + side]
+        bpy.context.view_layer.update()
+        mw = eo.matrix_world
+        cen = sum((mw @ v.co for v in eo.data.vertices), Vector()) / len(eo.data.vertices)
+        pole = (mw.to_3x3() @ Vector((0, -1, 0))).normalized()
+        sg = -1 if side == "Left" else 1                      # sol göz +X'te: burun -X yönünde
+        tgt = Vector((sg * math.sin(math.radians(2)), -1, 0)).normalized()
+        Rq = pole.rotation_difference(tgt).to_matrix().to_4x4()
+        M = Matrix.Translation(cen) @ Rq @ Matrix.Translation(-cen)
+        for ob in (eo, co_): ob.matrix_basis = M @ ob.matrix_basis
+        log(side, "eye pole was", [round(x, 3) for x in pole], "turned %.1f deg" % math.degrees(pole.angle(tgt)))
+    # temiz prosedürel göz dokusu (HY'den pişen kapak boyası yerine); iris ön kutupta (v=1) ortalı
+    for side in ("Left", "Right"):
+        eo = bpy.data.objects["Eye" + side]
+        eim = next(nd.image for nd in eo.data.materials[0].node_tree.nodes if nd.type == "TEX_IMAGE")
+        eim.pixels.foreach_set(eye_texture(*eim.size).ravel()); eim.pack()
     for o in list(bpy.data.objects):
         if o.type == "MESH" and o.name.endswith(".low-poly"):
             bpy.data.objects.remove(o)
