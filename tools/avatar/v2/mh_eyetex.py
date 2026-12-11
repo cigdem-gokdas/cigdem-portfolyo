@@ -110,6 +110,12 @@ badm = np.zeros(valid.shape, np.float32); badm[yy[bad], xx[bad]] = 1
 badm = np.clip(gaussian_filter(badm, 2) * 1.5, 0, 1) * low
 img = img * (1 - badm[..., None]) + np.array([0.93, 0.62, 0.53]) * badm[..., None]
 print("below-chin non-skin texels", int(bad.sum()))
+# gövde teni yüzle eşitlensin: yüz ışığa dönük olduğu için daha açık/az doygun görünür;
+# çene altını aynı algılanan tona çek (çeneden 3 cm'de yumuşak geçiş)
+GAIN = np.array([1.03, 1.12, 1.14])
+gw = np.where(valid, ss(1.235, 1.205, np.nan_to_num(P[..., 2], nan=9.0)), 0.0)[..., None]
+img = np.clip(img * (1 + (GAIN - 1) * gw), 0, 1)
+print("body gain applied", GAIN)
 Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.path.join(OUT, "mh_skin_final.png"))
 print("fill texels", int((fill_m > 0.5).sum()), "liner texels", int((liner > 0.5).sum()))
 print("OK")
