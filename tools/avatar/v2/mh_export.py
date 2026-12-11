@@ -224,7 +224,8 @@ def main():
     log("HY near body removed", near_n)
     bm = bmesh.new(); bm.from_mesh(sh.data); bm.verts.ensure_lookup_table()
     bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.nonzero(kill)[0]], context="VERTS")
-    # küçük parçaları at
+    # küçük parçaları at: önce UV dikişlerini kaynakla (köşe UV'leri korunur), gerçek bağlantı ortaya çıksın
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     bm.verts.ensure_lookup_table(); seen = set(); comps = []
     for v in bm.verts:
         if v.index in seen:
@@ -238,7 +239,10 @@ def main():
                     seen.add(y.index); st.append(y)
         comps.append(cp)
     # glTF ağı UV dikişlerinde kopuk: saç yüzeyi küçük adacıklardan oluşur; yalnız çene altındaki kırıntıları at
-    small = [x for cp in comps if len(cp) < 60 and np.mean([q.co.z for q in cp]) < chin_z for x in cp]
+    SMALL = int(os.environ.get("HAIR_SMALL", "1500"))
+    small = [x for cp in comps if (len(cp) < SMALL and np.mean([q.co.z for q in cp]) < chin_z) or len(cp) < 30 for x in cp]
+    sizes = sorted(len(cp) for cp in comps)
+    log("components", len(comps), "removed verts", len(small), "largest", sizes[-5:])
     bmesh.ops.delete(bm, geom=small, context="VERTS")
     bm.to_mesh(sh.data); bm.free(); sh.data.update()
     log("HYShell kept", len(sh.data.vertices), "killed", int(kill.sum()), "components", len(comps))
