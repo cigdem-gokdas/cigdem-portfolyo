@@ -39,8 +39,8 @@ Alt yolda çalışmasının nedeni: tüm yollar göreli (`./assets/...`, `./src/
 
 ## Avatar (GLB)
 
-- `assets/avatar.glb` sıfırdan, MakeHuman/MPFB2 ile `tools/avatar/` betikleriyle üretilir (ayrıntı: `tools/avatar/README.md`). Yüz oranları fotoğraflardan MediaPipe yüz noktalarıyla ölçülüp MakeHuman hedeflerine uydurulur (`ratio_fit.py`); koyu kahve iri gözler, kalın kaşlar, ortadan ayrılmış uzun koyu kahve saç, siyah üst. ≈1,7 MB (meshopt + WebP).
-- Mixamo adlı iskelet + `LeftEye`/`RightEye`, 50 ARKit + 15 Oculus viseme şekil anahtarı: TalkingHead avatarOnly modunda göz kırpma, nefes, mimik, jest ve HeadAudio ile sesten dudak senkronu çalışır.
+- `assets/avatar.glb` (v2): referans çizimden Tencent Hunyuan3D ile üretilen Pixar tarzı büstün yüzüne MakeHuman/MPFB şablon kafası uydurulur; böylece ifadeler (52 ARKit + 15 Oculus viseme) şablondan hazır gelir, her yeni 3B modelde elle düzenek kurmak gerekmez. Saç ve kulaklar Hunyuan modelinden, gövde/iskelet/üst giysi MPFB'den. ≈3,5 MB (meshopt + WebP, doku 2048). Betik sırası `tools/avatar/v2/` altında: `mh_template.py` → `mh_wrap.py -- export` → `mh_fit.py` → `mh_dt.py` → `mh_wrap.py -- apply` → `mh_dress.py` → `mh_eyetex.py` → `mh_export.py` → `mh_build.sh`.
+- Mixamo adlı iskelet + `LeftEye`/`RightEye`; göz kırpma göz küresi etrafında dönen kapakla, gözler prosedürel iris dokusuyla. TalkingHead avatarOnly modunda göz kırpma, nefes, mimik, jest ve HeadAudio ile sesten dudak senkronu çalışır.
 - `src/avatar/Presenter.js`: kamera/ışık, TalkingHead kurulumu, `point(el)` (tahtaya dönme + sol elle dokunma; dokunma anında Promise çözülür), `say(id, metin)` (altyazı + varsa ses), `idle()`.
 - Geliştirme: `?hata-ayikla` parametresiyle `window.__sunucu` açılır.
 
@@ -48,7 +48,9 @@ Alt yolda çalışmasının nedeni: tüm yollar göreli (`./assets/...`, `./src/
 
 - Three.js: MIT.
 - TalkingHead ve HeadAudio: MIT, değiştirilmeden `src/vendor/` altında (LICENSE dosyalarıyla).
-- Avatar: MakeHuman taban, hedefler, ten, kaş (`mindfront_eyebrows_12`, Mindfront) vb. CC0. Saç `punkduck_alpha7_long` (uyarlama punkduck): dosyada AGPL3 yazar ve MakeHuman'ın dışa aktarım istisnasına işaret eder (makehuman.org external tools license); tamamen CC0 isteniyorsa `cigdem.json`'da `"hair": "long01"` yapılıp yeniden üretilir.
+- Avatar v2 kafa/saç şekli ve dokusu: Tencent Hunyuan3D ile üretildi (Tencent Hunyuan 3D Community License; çıktıların kullanımı bu lisansa tabidir, AB/Birleşik Krallık/Güney Kore'de lisans geçerli değildir).
+- Avatar v2 şablon kafa, gövde, iskelet, ifade hedefleri (ARKit/viseme), diş/dil: MakeHuman sistem varlıkları CC0; MPFB eklentisinin kendisi GPL (yalnız üretimde kullanıldı, siteye kod olarak girmez).
+- Eski avatar: MakeHuman taban, hedefler, ten, kaş (`mindfront_eyebrows_12`, Mindfront) vb. CC0. Saç `punkduck_alpha7_long` (uyarlama punkduck): dosyada AGPL3 yazar ve MakeHuman'ın dışa aktarım istisnasına işaret eder (makehuman.org external tools license); tamamen CC0 isteniyorsa `cigdem.json`'da `"hair": "long01"` yapılıp yeniden üretilir.
 - Yazı tipi Kalam: SIL Open Font License 1.1.
 - TalkingHead örnek avatarları/animasyonları ve Mixamo dosyaları kullanılmadı.
 - CV PDF'i repoda yok (`.gitignore` `*.pdf` dışlar).
