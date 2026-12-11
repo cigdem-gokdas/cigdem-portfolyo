@@ -96,6 +96,20 @@ fillc = np.array([0.769, 0.502, 0.439])
 flat = valid & (np.abs(img - fillc).max(-1) < 3 / 255)
 img[flat] = np.array([0.93, 0.62, 0.53])
 print("body fill texels", int(flat.sum()))
+# çene altı: deriye pişmiş saç rengi -> ten (altın kolye korunur)
+import colorsys
+low = valid & ((P[..., 2] < 1.205) | ((P[..., 1] > -0.02) & (P[..., 2] < 1.32)))
+yy, xx = np.where(low); cc = img[yy, xx]
+mx = cc.max(1); mn = cc.min(1); v_ = mx; s_ = (mx - mn) / np.maximum(mx, 1e-6)
+r_, g_, b_ = cc.T
+h_ = np.where(mx == r_, ((g_ - b_) / np.maximum(mx - mn, 1e-6)) / 6 % 1, 0.3)
+skinlike = (h_ < 0.07) & (s_ > 0.15) & (s_ < 0.65) & (v_ > 0.55)
+gold = (h_ > 0.07) & (h_ < 0.17) & (v_ > 0.6) & (s_ > 0.25)
+bad = ~(skinlike | gold)
+badm = np.zeros(valid.shape, np.float32); badm[yy[bad], xx[bad]] = 1
+badm = np.clip(gaussian_filter(badm, 2) * 1.5, 0, 1) * low
+img = img * (1 - badm[..., None]) + np.array([0.93, 0.62, 0.53]) * badm[..., None]
+print("below-chin non-skin texels", int(bad.sum()))
 Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.path.join(OUT, "mh_skin_final.png"))
 print("fill texels", int((fill_m > 0.5).sum()), "liner texels", int((liner > 0.5).sum()))
 print("OK")

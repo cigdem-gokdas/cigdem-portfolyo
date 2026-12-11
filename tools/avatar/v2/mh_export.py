@@ -184,6 +184,19 @@ def main():
     pink = ((hsv[:, 0] < 0.045) | (hsv[:, 0] > 0.95)) & (hsv[:, 1] > 0.2) & (hsv[:, 2] > 0.5)
     kill |= pink & (co[:, 2] < chin_z) & (np.abs(co[:, 0] - xmid) > 0.13)
     kill |= co[:, 2] < NECK_BASE[2] - 0.12
+    # çene altında gövdeye/üste yapışık ya da içinde kalan HY parçaları (omuz hareketinde içinden geçer)
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    near_n = 0
+    for ob_ in (body, top):
+        tree = BVHTree.FromObject(ob_, dg)
+        for i in np.nonzero((co[:, 2] < chin_z) & ~kill)[0]:
+            loc, nrm, _, dist = tree.find_nearest(Vector(co[i]), 0.03)
+            if loc is None:
+                continue
+            if dist < 0.006 or (Vector(co[i]) - loc).dot(nrm) < 0:
+                kill[i] = True; near_n += 1
+    log("HY near body removed", near_n)
     bm = bmesh.new(); bm.from_mesh(sh.data); bm.verts.ensure_lookup_table()
     bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.nonzero(kill)[0]], context="VERTS")
     # küçük parçaları at
@@ -215,6 +228,31 @@ def main():
     a = ss(NECK_BASE[2] - 0.05, NECK_BASE[2] + 0.01, z)        # Spine2 -> Neck
     b = ss(HEAD_PIV[2] - 0.08, HEAD_PIV[2] - 0.02, z)          # Neck -> Head
     W = np.c_[b, (1 - b) * a, (1 - b) * (1 - a)]
+    # boyun altı: en yakın gövde köşesinin omuz/gövde ağırlıkları (kol kalkınca omuz saçın içinden geçmesin)
+    ALLOW = ["mixamorig:" + n for n in ("Spine", "Spine1", "Spine2", "Neck", "LeftShoulder", "RightShoulder", "LeftArm", "RightArm")]
+    bones = bones + [n for n in ALLOW if n not in bones]
+    W = np.c_[W, np.zeros((len(W), len(bones) - W.shape[1]))]
+    bco = wco(body)
+    gidx = {vg.index: vg.name for vg in body.vertex_groups}
+    BW = np.zeros((len(bco), len(bones)))
+    for v in body.data.vertices:
+        for g in v.groups:
+            nm = gidx.get(g.group)
+            if nm in bones:
+                BW[v.index, bones.index(nm)] += g.weight
+    for j, nm in enumerate(bones):
+        if nm.endswith("Arm"):
+            BW[:, j] *= 0.5
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(bco))
+    for i, p_ in enumerate(bco): kd.insert(p_, i)
+    kd.balance()
+    tw = (1 - b) * ss(NECK_BASE[2] + 0.02, NECK_BASE[2] - 0.04, z)      # boyun altına doğru aktarılan ağırlık
+    for i in np.nonzero(tw > 0.01)[0]:
+        _, j, _ = kd.find(co[i])
+        bw = BW[j]
+        if bw.sum() > 1e-6:
+            W[i] = (1 - tw[i]) * W[i] + tw[i] * bw / bw.sum()
     set_weights(sh, W, bones); attach(sh, rig)
     sh.name = "Hair"; sh.data.name = "Hair"
     # glTF yalnız doku -> Base Color düzenini taşır: düğüm sonucunu (renk düzeltmeleri) yeni dokuya pişir, sonra düğümleri at
