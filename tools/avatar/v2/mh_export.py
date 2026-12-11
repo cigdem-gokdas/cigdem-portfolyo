@@ -135,6 +135,31 @@ def main():
     corn = {sd: bpy.data.objects["Cornea" + sd] for sd in ("Left", "Right")}
     for o in list(eyes.values()) + list(corn.values()):
         bake_world(o)
+    # ---- çizgi film oranı: kafa, boyun tabanından baş pivotuna yumuşak geçişle HEAD_SCALE kat büyür
+    HEAD_SCALE = float(os.environ.get("HEAD_SCALE", "1.3"))
+    C = np.array([0.0, HEAD_PIV[1], HEAD_PIV[2]])
+
+    def warp(P):
+        k = 1 + (HEAD_SCALE - 1) * ss(NECK_BASE[2] - 0.01, HEAD_PIV[2], P[:, 2])
+        return C + (P - C) * k[:, None]
+
+    def warp_obj(o):
+        M = np.array(o.matrix_world); Mi = np.linalg.inv(M)
+        me = o.data; n = len(me.vertices)
+        def tr(L):
+            W_ = L @ M[:3, :3].T + M[:3, 3]
+            return (warp(W_) @ Mi[:3, :3].T + Mi[:3, 3]).astype(np.float32)
+        if me.shape_keys:
+            for kb in me.shape_keys.key_blocks:
+                k = np.empty(n * 3, np.float32); kb.data.foreach_get("co", k)
+                kb.data.foreach_set("co", tr(k.reshape(-1, 3)).ravel())
+        c = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", c)
+        me.vertices.foreach_set("co", tr(c.reshape(-1, 3)).ravel()); me.update()
+    bake_world(bpy.data.objects["HYShell"])
+    for o in [body, bpy.data.objects["HYShell"]] + list(eyes.values()) + list(corn.values()) + \
+            [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(("mh.teeth", "mh.tongue"))]:
+        warp_obj(o)
+    log("head scaled", HEAD_SCALE)
     EC = {sd: wco(o).mean(0) for sd, o in eyes.items()}
     log("eye centres", {k: v.round(4).tolist() for k, v in EC.items()})
     bpy.context.view_layer.objects.active = rig
