@@ -50,7 +50,7 @@ FOLD_DARK = 0.22             # kıvrımın derin ucunda kararma
 NA, NH = 72, 40              # kıvrım ızgarası: sütun, satır
 LOOK = {"Up": 0.38, "Down": 0.38, "In": 0.45, "Out": 0.45}   # rad
 TEX = 1024
-DEBUG = True
+DEBUG = False
 
 
 def log(*a):
