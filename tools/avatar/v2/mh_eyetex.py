@@ -91,6 +91,11 @@ C = C * (1 - sm) + np.array([0.80, 0.70, 0.68]) * sm
 lm = liner[sl][..., None]
 C = C * (1 - lm) + LINER * lm
 img[sl] = C
+# gövde (Hunyuan'ın görmediği kol/bacak) düz dolgu rengi -> yanak tonu
+fillc = np.array([0.769, 0.502, 0.439])
+flat = valid & (np.abs(img - fillc).max(-1) < 3 / 255)
+img[flat] = np.array([0.93, 0.62, 0.53])
+print("body fill texels", int(flat.sum()))
 Image.fromarray((np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)).save(os.path.join(OUT, "mh_skin_final.png"))
 print("fill texels", int((fill_m > 0.5).sum()), "liner texels", int((liner > 0.5).sum()))
 print("OK")

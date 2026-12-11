@@ -211,7 +211,6 @@ def main():
         r = bvh.find_nearest(loc[i], 0.008 / sbw)
         if r[0] is None: continue
         d = r[3] * sbw
-        if d < 0.0025: kill[i] = True; continue
         vs = polys[r[2]].vertices
         if any(face[v] for v in vs): kill[i] = True
     # göz bölgesindeki HY parçaları (boyalı kapak/göz) da gider
