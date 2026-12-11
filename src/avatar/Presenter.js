@@ -124,6 +124,9 @@ class Presenter {
         for (const m of [].concat(o.material)) {
           if (!m) continue;
           if (o.name === 'Eyes') { m.transparent = true; m.depthWrite = false; }
+          // v2 şablon kafa: cam kornea (göz küresinin önünde, saydam, yalnız parlama)
+          if (/^Cornea/.test(o.name)) { m.transparent = true; m.opacity = 0.12; m.depthWrite = false; m.roughness = 0.05; m.metalness = 0; m.envMapIntensity = 1.2; }
+          if (/^Eye(Left|Right)$/.test(o.name)) { m.roughness = 0.35; m.envMapIntensity = 0.4; }
           if (o.name === 'Eyebrows' || o.name === 'Eyelashes') { m.transparent = true; m.alphaTest = 0.15; m.depthWrite = false; }
           // Saç artık dalgalı katı mesh (alfa kartı değil): opak, çift yüz, hafif parlak
           // (köşe renkleri COLOR_0 olarak glTF yükleyicisinden gelir; dokunulmaz)
@@ -138,7 +141,7 @@ class Presenter {
       }
     });
     // Göz ve kaş/kirpik saydamlığı doğru sırayla çizilsin
-    this.arm.traverse((o) => { if (o.isMesh && /^(Eyebrows|Eyelashes)$/.test(o.name)) o.renderOrder = 2; if (o.isMesh && o.name === 'Eyes') o.renderOrder = 1; });
+    this.arm.traverse((o) => { if (o.isMesh && /^(Eyebrows|Eyelashes)$/.test(o.name)) o.renderOrder = 2; if (o.isMesh && (o.name === 'Eyes' || /^Cornea/.test(o.name))) o.renderOrder = 1; });
     head.animate(2500); head.animate(2500); head.animate(50);
     this._computeCurlAxes();
     this.arm.updateMatrixWorld(true);

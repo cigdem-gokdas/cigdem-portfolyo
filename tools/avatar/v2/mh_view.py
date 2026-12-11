@@ -21,6 +21,14 @@ try:
                 o.data.materials.clear(); o.data.materials.append(clay)
     for nm in filter(None, os.environ.get("MHV_HIDE", "").split(",")):
         if nm in bpy.data.objects: bpy.data.objects[nm].hide_render = True; bpy.data.objects[nm].name = "_hid_" + nm
+    if sc.camera is None:
+        cd = bpy.data.cameras.new("Cam"); cd.type = "ORTHO"; cam = bpy.data.objects.new("Cam", cd)
+        sc.collection.objects.link(cam); sc.camera = cam
+        import math as _m; cam.rotation_euler = (_m.radians(90), 0, 0)
+        for nm, en, rot in (("Key", 3.0, (60, 0, -30)), ("Fill", 1.2, (70, 0, 40)), ("Rim", 2.0, (110, 0, 180))):
+            ld = bpy.data.lights.new(nm, "SUN"); ld.energy = en; lo = bpy.data.objects.new(nm, ld)
+            lo.rotation_euler = tuple(_m.radians(x) for x in rot); sc.collection.objects.link(lo)
+        sc.render.engine = "CYCLES"; sc.cycles.samples = 32
     cam = sc.camera; cam.data.ortho_scale = float(os.environ.get("MHV_SIZE", "0.20"))
     cam.location = (0, -1.0, float(os.environ.get("MHV_Z", "1.29")))
     sc.render.resolution_x = sc.render.resolution_y = 700
