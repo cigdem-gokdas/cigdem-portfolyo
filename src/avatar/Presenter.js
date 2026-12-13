@@ -130,12 +130,14 @@ class Presenter {
           if (o.name === 'Eyebrows' || o.name === 'Eyelashes') { m.transparent = true; m.alphaTest = 0.15; m.depthWrite = false; }
           // Saç artık dalgalı katı mesh (alfa kartı değil): opak, çift yüz, hafif parlak
           // (köşe renkleri COLOR_0 olarak glTF yükleyicisinden gelir; dokunulmaz)
-          if (o.name === 'Hair') { m.roughness = 0.68; m.envMapIntensity = 0.3; m.transparent = false; m.alphaTest = 0; m.alphaToCoverage = false; m.depthWrite = true; m.side = THREE.DoubleSide; }
+          if (o.name === 'Hair') { m.color.multiplyScalar(0.72); m.roughness = 0.68; m.envMapIntensity = 0.25; m.transparent = false; m.alphaTest = 0; m.alphaToCoverage = false; m.depthWrite = true; m.side = THREE.DoubleSide; }
           // Ten: pürüzlülük 0.6 + çok hafif sıcak öz ışık (yüzey altı saçılımı taklidi)
           if (o.name === 'Body') { m.roughness = 0.6; m.envMapIntensity = 0.35; m.emissive = new THREE.Color(0xff8f78); m.emissiveIntensity = 0.05; }
           // Hunyuan büstü: köşe renkli (COLOR_0) tek mesh; ten+saç boyalı geldiği için ışık/yansıma kısık, çift yüz değil
           if (o.name === 'Bust') { m.roughness = 0.7; m.metalness = 0; m.envMapIntensity = 0.25; m.transparent = false; m.alphaTest = 0; m.depthWrite = true; }
           if (o.name === 'Top') { m.roughness = 0.85; m.metalness = 0; m.envMapIntensity = 0.2; }
+          // MakeHuman giysileri (tişört+kot, deri ayakkabı): kumaş mat, deri hafif parlak; normal haritası dokudan gelir
+          if (/^Cloth_/.test(o.name)) { m.metalness = 0; m.envMapIntensity = /shoes/.test(o.name) ? 0.5 : 0.15; m.roughness = /shoes/.test(o.name) ? 0.45 : 0.95; }
           if (o.name === 'Necklace') { m.metalness = 1; m.roughness = 0.28; m.envMapIntensity = 1.4; }
         }
       }
