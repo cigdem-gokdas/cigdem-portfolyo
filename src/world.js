@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RENK, odaKur } from './room.js';
 import { ACILIS, Sihir } from './magic.js';
+import { HAREKET } from './hareket.js';
 import { Avatar } from './avatar.js';
 
 const genis = matchMedia('(min-width: 860px), (orientation: landscape) and (max-height: 540px)')   // ikincisi: yan çevrilmiş telefon;
@@ -163,19 +164,27 @@ export class Dunya {
     const e = this.esyalar.find((x) => x.id === id), a = this.avatar, sira = this.sira = (this.sira ?? 0) + 1, sürer = () => sira === this.sira;
     if (!e) return false;
     this.gidilen = e;
+    if (!genis.matches) this.kaydir = kis(e.dokun.x * 0.9, -2, 2);   // telefonda oda onunla birlikte kayar
     if (!a) return true;
+    this.birak();
     a.sus();
     this.sihir.dagit();
     for (const o of this.esyalar) o.hedef = 0;
     a.ruh = 'mutlu';
+    let ucus = null;
     if (!sakin) {
       if (!await this.yuru(e.dur, e.yuz) || !sürer()) return false;
-      a.uzan = e.dokun;
-      await a.oynat('Tap', { saniye: 0.6, is: () => { if (sürer()) { this.tiklandi(e); olay.basildi?.(); } } });
+      const h = this.hareket = HAREKET[e.tur](e, this);
+      await a.yap(h, () => {
+        if (!sürer()) return;
+        this.tiklandi(e);
+        olay.basildi?.();
+        ucus = this.sihir.ucur(e, () => this.popupYeri(), (n, kac, g) => olay.vardi?.(n, kac, g && this.ekranBoyu(g)));
+        this.anlatan = e;
+      });
       if (!sürer()) return false;
-    } else this.tiklandi(e);
-    this.anlatan = e;
-    const ucus = sakin ? null : this.sihir.ucur(e, () => this.popupYeri(), (n, kac, g) => olay.vardi?.(n, kac, g && this.ekranBoyu(g)));
+      this.birak();
+    } else { this.tiklandi(e); this.anlatan = e; }
     if (!await a.git(e.konus, e.kamera || this.onYuz(e.konus)) || !sürer()) return false;
     await ucus;
     if (!sürer()) return false;
@@ -183,9 +192,13 @@ export class Dunya {
     return true;
   }
 
+  /** Yarıda kalan işi bırakır. */
+  birak() { if (!this.hareket) return; this.hareket.birak(); this.hareket = null; if (this.avatar.tek?.h) this.avatar.tek.bitir(); }
+
   /** Karaktere basıldı: olduğu yerde el sallar, çevresinden taç yapraklar savrulur ve kendini anlatır. */
   async tanit(olay = {}) {
     const e = this.ben, a = this.avatar, sira = this.sira = (this.sira ?? 0) + 1, sürer = () => sira === this.sira;
+    this.birak();
     a.sus();
     this.sihir.dagit();
     for (const o of this.esyalar) o.hedef = 0;
@@ -209,6 +222,7 @@ export class Dunya {
   async evine() {
     const sira = this.sira = (this.sira ?? 0) + 1;
     this.gidilen = this.anlatan = null;
+    this.birak();
     this.sihir?.dagit();
     for (const o of this.esyalar) o.hedef = 0;
     if (this.avatar && await this.yuru(EV, this.onYuz(EV)) && sira === this.sira) this.avatar.ruh = 'sakin';
@@ -263,6 +277,10 @@ export class Dunya {
       const alcak = this.yer.clientHeight < 541, h = alcak ? 2.05 : 1.75, aci = this.anlatan?.kamera ?? 0, yan = h * oran * 0.24;
       return { x: a.x + yan * Math.cos(aci), y: alcak ? 0.95 : 0.80, z: a.z - yan * Math.sin(aci), h, aci };
     }
+    if (this.hareket && this.gidilen) {                     // iş yaparken yaklaşır, eller görünsün diye yandan bakar
+      const g = this.gidilen.dokun;
+      return { x: (g.x + a.x) / 2, y: 0.84, z: (g.z + a.z) / 2, h: Math.max(genis.matches ? 1.75 : 1.6, 1.15 / oran), aci: this.hareket.aci ?? 0 };
+    }
     if (this.anlatan && genis.matches) return { x: a.x * 0.55 + 0.35, y: 1.02, z: 0, h: Math.max(2.45, 4.4 / oran) };   // parçalar uçarken kamera yaklaşır
     if (!genis.matches) return { x: kis(this.kaydir, -2, 2), y: 1.21, z: 0, h: Math.max(2.5, 2.0 / oran) };
     return { x: 0, y: 1.17, z: 0, h: Math.max(3.1, 5.85 / oran) };
@@ -290,7 +308,7 @@ export class Dunya {
       if (o && !sakin) { o.position.y = (e.taban ??= o.position.y) + 0.022 * e.kalk + 0.05 * Math.max(0, z); o.scale.set(1 + 0.05 * e.kalk - 0.16 * z, 1 + 0.05 * e.kalk + 0.2 * z, 1 + 0.05 * e.kalk - 0.16 * z); }
       // açılma: yaylı hareket, hafifçe aşar
       e.hiz = (e.hiz ?? 0) + ((e.hedef - e.acik) * 70 - (e.hiz ?? 0) * 11) * dt;
-      e.acik = sakin ? e.hedef : e.acik + e.hiz * dt;
+      if (e.el != null) { e.hiz = 0; e.acik = e.el; } else e.acik = sakin ? e.hedef : e.acik + e.hiz * dt;   // el: karakter kendi eliyle açıyor
       e.saat += dt;
       ACILIS[e.tur](e, e.acik, e.saat, sakin ? 0 : dt);
     }
@@ -335,7 +353,7 @@ export class Dunya {
     d.yelkovan.rotation.z = -(an.getMinutes() / 60) * Math.PI * 2;
     d.akrep.rotation.z = -((an.getHours() % 12) / 12 + an.getMinutes() / 720) * Math.PI * 2;
     // kemer ekranın kenarını sarar; yakına gelince açılıp çekilir
-    const kemer = d.kemer, acilan = this.kemerAc = yaklas(this.kemerAc ?? 0, this.acik || this.anlatan ? 1 : 0, this.anlatan ? 6 : 3.4, dt), on = kamera.position.z - kemer.position.z, T = Math.tan((kamera.fov * Math.PI) / 360);
+    const kemer = d.kemer, acilan = this.kemerAc = yaklas(this.kemerAc ?? 0, this.acik || this.anlatan || this.hareket ? 1 : 0, this.anlatan || this.hareket ? 6 : 3.4, dt), on = kamera.position.z - kemer.position.z, T = Math.tan((kamera.fov * Math.PI) / 360);
     kemer.visible = genis.matches && acilan < 0.9;
     kemer.scale.set((on * T * kamera.aspect * 1.0 / bilgi.kemer) * (1 + acilan), ((kamera.position.y + on * Math.tan(Math.atan(T) - Math.atan(0.115))) * 0.985 / 2.36) * (1 + 0.6 * acilan), 1);
   }

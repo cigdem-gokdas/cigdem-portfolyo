@@ -42,6 +42,8 @@ const TAHTA = (c) => {
 };
 
 // eşyanın önü kapalıysa karakterin duracağı yer
+// Eşyanın yanında durur: yarı profilden elleri ve yaptığı iş görünür.
+const DUR = { desk: [-0.87, 0, -0.8], briefcase: [-2.17, 0, 0.125], trophy: [0.73, 0, -0.88], blocks: [1.9, 0, -0.88], books: [-2.27, 0, -0.9], globe: [-1.64, 0, -0.66] };
 const KONUS = { desk: [-1.0, 0, -0.18], books: [-1.42, 0, -0.18], globe: [-1.86, 0, -0.42], trophy: [1.08, 0, -0.55], blocks: [1.52, 0, 0.2] };
 
 export function odaKur(gltf, isik, bolumler) {
@@ -65,9 +67,13 @@ export function odaKur(gltf, isik, bolumler) {
   const ekran = pano(0.385, 0.24, resim(512, 320, EKRAN)), egik = new THREE.Group();
   ekran.position.set(0, 0.142, 0.0095);
   egik.rotation.x = -0.2;
-  egik.add(ekran);
+  const perde = new THREE.Mesh(new THREE.PlaneGeometry(0.385, 0.24).translate(0, 0.12, 0), new THREE.MeshBasicMaterial({ color: '#4b3a48', toneMapped: false }));
+  perde.position.set(0, 0.022, 0.0115);
+  perde.visible = false;                                      // yazarken satırları sırayla açar (hareket.js)
+  egik.add(ekran, perde);
   d.ekran.add(egik);
   d.ekran.userData.isik = ekran.material;
+  d.ekran.userData.perde = perde;
   const tahta = pano(0.88, 0.58, resim(640, 420, TAHTA));
   tahta.position.set(...bilgi.tahta);
   g.add(tahta);
@@ -108,8 +114,11 @@ export function odaKur(gltf, isik, bolumler) {
     // arkadan bakınca eli görünsün diye arka duvardakilere biraz soldan yaklaşır
     const gel = yon.clone().applyAxisAngle(Y, aci !== 0 ? 0 : b.object === 'trophy' ? 0.55 : b.object === 'desk' ? -0.12 : -0.62);
     const dur = dokun.clone().addScaledVector(gel, 0.37).addScaledVector(new THREE.Vector3(gel.z, 0, -gel.x), -0.04).setY(0);
+    const bak = b.object === 'desk' ? new THREE.Vector3(-0.64, 0, -1.03) : b.object === 'books' ? new THREE.Vector3(-1.98, 0, -1.13) : new THREE.Vector3(x, 0, z);
+    if (DUR[b.object]) dur.set(...DUR[b.object]);
+    const yuz = DUR[b.object] ? Math.atan2(bak.x - dur.x, bak.z - dur.z) : Math.atan2(-gel.x, -gel.z);
     const konus = KONUS[b.object] ? new THREE.Vector3(...KONUS[b.object]) : aci === 0 ? new THREE.Vector3(x + (x < -1.5 ? 0.62 : -0.5), 0, dur.z + 0.16) : new THREE.Vector3(dur.x - (x > 0 ? 0.22 : 0), 0, dur.z + (x > 0 ? 0.1 : 0.42));
-    return { id: b.id, dugme: b.dugme, tur: b.object, nesne, oynar, d, dokun, dur, yuz: Math.atan2(-gel.x, -gel.z), konus, kamera: aci === -90 ? -0.42 : 0, etiket: new THREE.Vector3(x, o.etiket, z), kalk: 0, zipla: 9, acik: 0, hedef: 0, saat: 0 };
+    return { id: b.id, dugme: b.dugme, tur: b.object, nesne, oynar, d, dokun, dur, yuz, konus, kamera: aci === -90 ? -0.42 : 0, etiket: new THREE.Vector3(x, o.etiket, z), kalk: 0, zipla: 9, acik: 0, hedef: 0, saat: 0 };
   });
   return { g, d, esyalar, bilgi };
 }
