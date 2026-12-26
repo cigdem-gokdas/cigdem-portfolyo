@@ -1,4 +1,5 @@
 {
+  "name": "Çiğdem Gökdaş",
   "contact": {
     "github": "https://github.com/cigdem-gokdas",
     "linkedin": "https://www.linkedin.com/in/%C3%A7i%C4%9Fdem-g%C3%B6kda%C5%9F-48752b254/",
@@ -10,6 +11,57 @@
       "type": "project",
       "title": "Projeler",
       "items": [
+        {
+          "id": "proje-photo2avatar",
+          "title": "photo2avatar",
+          "meta": "Açık kaynak, 12/2026 – devam ediyor",
+          "summary": "Tek fotoğraftan konuşan, hareket eden 3B avatar. Bu sayfadaki de onunla yapıldı.",
+          "bullets": [
+            "8 GB ekran kartında yerel çalışır",
+            "İskelet, 52 yüz ifadesi ve dudak hareketleri",
+            "Tarayıcı oynatıcısı ve Claude eklentisi"
+          ],
+          "tech": [
+            "Python",
+            "PyTorch",
+            "Blender",
+            "Three.js"
+          ],
+          "url": "https://github.com/cigdem-gokdas/photo2avatar"
+        },
+        {
+          "id": "proje-voice2avatar",
+          "title": "voice2avatar",
+          "meta": "Açık kaynak, 12/2026 – devam ediyor",
+          "summary": "Avatarlara ses: hazır seslerle ya da izinle kopyalanan kendi sesinle okuma ve canlı sohbet.",
+          "bullets": [
+            "30 dilde konuşma",
+            "Yerel ya da API ile çalışan dil modeli"
+          ],
+          "tech": [
+            "Python",
+            "PyTorch",
+            "JavaScript"
+          ],
+          "url": "https://github.com/cigdem-gokdas/voice2avatar"
+        },
+        {
+          "id": "proje-photo2object",
+          "title": "photo2object",
+          "meta": "Açık kaynak, 12/2026 – devam ediyor",
+          "summary": "Bir eşyanın fotoğrafından, gerçek boyutunda ve Blender'a hazır 3B model.",
+          "bullets": [
+            "Boyutun nereden geldiğini ve hata payını söyler",
+            "Claude becerisi ve MCP sunucusu"
+          ],
+          "tech": [
+            "Python",
+            "PyTorch",
+            "Blender",
+            "MCP"
+          ],
+          "url": "https://github.com/cigdem-gokdas/photo2object"
+        },
         {
           "id": "proje-the-pile",
           "title": "The Pile",
@@ -152,7 +204,7 @@
         {
           "id": "hackathon-isleyen",
           "title": "İşleyen",
-          "meta": "Google Developer Group Hackathon, 2. lik, 15/05/2026 – 17/05/2026",
+          "meta": "Google Developer Group Hackathon, ikincilik, 15/05/2026 – 17/05/2026",
           "summary": "Her öğrenci için gerçek zamanlı sınav davranışından dijital öğrenme ikizi oluşturuyor.",
           "bullets": [
             "Hız, doğruluk, ipucu kullanımı ve güven düzeyini analiz eder",
