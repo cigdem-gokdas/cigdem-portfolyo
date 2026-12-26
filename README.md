@@ -65,7 +65,9 @@ Sonra <http://localhost:8765> adresini aç: kapı açılmalı, avatar içeri yü
 
 ## Ses
 
-Kaydı olan cümle [voice2avatar](https://github.com/cigdem-gokdas/voice2avatar) ile üretilmiş sesle çalınır, dudaklar kaydı izler. Kaydı olmayanı tarayıcının kendi sesi okur. Sesi üretmek NVIDIA ekran kartı ister. Kartın yoksa [Colab defteri](tools/voice/colab.ipynb) aynı işi 15-30 saniyelik bir kayıtla yapar. Yalnız kendi sesini ya da sahibinden izin aldığın bir sesi kullan.
+Avatar benim sesimle konuşur. Cümleleri ben tek tek okumadım: [voice2avatar](https://github.com/cigdem-gokdas/voice2avatar) sesimi kısa bir kayıttan öğrenip 34 cümleyi Türkçe ve İngilizce üretti. Dudaklar bu kayıtları izler. Kaydı olmayan yeni bir cümleyi tarayıcının kendi sesi okur.
+
+Sesi üretmek NVIDIA ekran kartı ister. Kartın yoksa [Colab defteri](tools/voice/colab.ipynb) aynı işi 15-30 saniyelik bir kayıtla yapar. Yalnız kendi sesini ya da sahibinden izin aldığın bir sesi kullan.
 
 ## Kendine uyarla
 
