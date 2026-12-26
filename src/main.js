@@ -25,6 +25,7 @@ async function main() {
   let dil = localStorage.getItem('dil') ?? (navigator.language?.startsWith('tr') ? 'tr' : 'en');
   const c = (x) => (x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? x[dil] ?? '' : x), u = (k) => ARAYUZ[dil][k];
   const ses = sesli($('balon'), kayitlar, okunus);
+  let selamSessiz = false;
   let dunya = null, acikBolum = null, acikOge = null, icerden = false;
 
   let kabuk = null;                                          // pencerenin doğduğu şekil
@@ -183,6 +184,7 @@ async function main() {
     document.documentElement.lang = dil;
     $('ad').textContent = site.name;
     $('rol').textContent = c(site.role);
+    dunya?.oda?.tahtaYaz(site.name, c(site.role).split(' · '));
     for (const b of site.sections) { b.dugme.textContent = c(b.note); const e = dunya && [...dunya.esyalar, dunya.ben].find((x) => x.id === b.id); if (e) e.en = undefined; }
     $('bolumler').setAttribute('aria-label', u('bolumler'));
     $('ses').textContent = ses.acik ? u('acik') : u('kapali');
@@ -191,15 +193,24 @@ async function main() {
     $('dil').setAttribute('aria-label', u('dil'));
     $('yukleniyor-yazi').textContent = u('yuk');
   }
+  // Selam verir, ardından kendini tanıtır. Tarayıcı sesi ilk dokunuşa kadar tutar: açılıştaki selam sessiz kaldıysa
+  // tanıtıma geçmez, Çiğdem'e ilk basışta ikisini de sesli söyler.
+  async function selam() {
+    selamSessiz = ses.acik && !ses.izinli();
+    if (!selamSessiz && ses.acik) dunya.avatar.ses.resume();
+    dunya.avatar.oynat('Wave').then(() => { dunya.avatar.ruh = 'sakin'; });
+    if (!await ses.soyle('karsilama', c(site.say.karsilama), dil) || selamSessiz || !ses.acik) return;
+    const b = site.sections.find((x) => x.object === 'avatar');
+    ses.soyle(b.id, c(b.say), dil);
+  }
   $('ses').addEventListener('click', () => { ses.ac(!ses.acik); yaz(); });
   $('dil').addEventListener('click', () => {
     dil = dil === 'tr' ? 'en' : 'tr';
     localStorage.setItem('dil', dil);
     yaz();
     ses.sus();
-    if (acikBolum) { ciz(false); anlat(); } else if (!body.classList.contains('yolda')) ses.soyle('karsilama', c(site.say.karsilama), dil);
+    if (acikBolum) { ciz(false); anlat(); } else if (!body.classList.contains('yolda')) selam();
   });
-  $('ad').addEventListener('click', () => { if (location.hash) kapat(); });
   addEventListener('hashchange', goster);
   addEventListener('popstate', () => { if (!location.hash) goster(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && acikBolum) { if (acikOge) git(acikBolum.id); else kapat(); } });
@@ -210,12 +221,13 @@ async function main() {
     await Promise.all(['700 50px "Gabarito Variable"', '600 16px "Playpen Sans Variable"'].map((f) => document.fonts.load(f, 'Çğış'))).catch(() => {});
     const d = new Dunya($('sahne'), site.sections, {
       dene,
-      sec: (id) => git(id), tik: () => ses.tik(),
+      sec: (id) => (id === d.ben.id && selamSessiz && ses.acik && !acikBolum && !body.classList.contains('yolda') ? selam() : git(id)), tik: () => ses.tik(),
     });
     d.balon = $('balon');
     body.classList.add('oda');
     await d.yukle((oran) => $('yukleniyor').style.setProperty('--p', oran.toFixed(3)));
     dunya = d;
+    yaz();                                                     // adı kara tahtaya da yazar
     ses.avatar = d.avatar;
     if (/[?&]test/.test(location.search)) window.dunya = d;
   } catch (e) { body.classList.remove('oda'); console.warn('3B oda açılamadı', e); }
@@ -223,8 +235,7 @@ async function main() {
   if (location.hash) goster();
   else if (dunya) {
     if (!await dunya.giris()) return;
-    dunya.avatar.oynat('Wave').then(() => { dunya.avatar.ruh = 'sakin'; });
-    ses.soyle('karsilama', c(site.say.karsilama), dil);
+    selam();
   }
 }
 

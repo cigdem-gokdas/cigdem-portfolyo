@@ -9,6 +9,8 @@ export function sesli(balon, kayitlar, okunus = {}) {
   const v = {
     acik: localStorage.getItem('ses') !== 'kapali',
     avatar: null,
+    /** Tarayıcı ses çalmaya izin veriyor mu? Çoğu, sayfaya bir kez dokunulmadan vermez. */
+    izinli: () => !!navigator.userActivation?.hasBeenActive || v.avatar?.ses.state === 'running',
     ac(acik) { v.acik = acik; localStorage.setItem('ses', acik ? 'acik' : 'kapali'); if (!acik) v.sus(); },
     sus() { sira++; balon.hidden = true; v.avatar?.sus(); },
     /** Tıklama sesi: iki kısa, yumuşak nota. */
@@ -20,7 +22,7 @@ export function sesli(balon, kayitlar, okunus = {}) {
     },
     async soyle(id, metin, dil) {
       v.sus();
-      const benim = ++sira, ad = `${dil}/${id}`, izin = v.acik && navigator.userActivation?.hasBeenActive;   // ilk tıklamadan önce ses çalınamaz
+      const benim = ++sira, ad = `${dil}/${id}`, izin = v.acik && v.izinli();
       balon.textContent = metin;
       balon.hidden = false;
       let ses = null;
@@ -31,7 +33,9 @@ export function sesli(balon, kayitlar, okunus = {}) {
       }
       const sure = new Promise((r) => { setTimeout(r, Math.max(EN_AZ, metin.length * KARAKTER)); });
       if (v.avatar) { const s = v.avatar.soyle(metin, { dil, ses, sessiz: !izin, okunan: okunan(metin, okunus[dil]) }); await (izin ? s : Promise.all([s, sure])); } else await sure;
-      if (benim === sira) balon.hidden = true;
+      if (benim !== sira) return false;
+      balon.hidden = true;
+      return true;                                            // sonuna kadar söyledi
     },
   };
   return v;

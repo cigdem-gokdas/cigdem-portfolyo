@@ -32,13 +32,20 @@ const EKRAN = (g, w, h) => {
   let i = 0;
   for (let y = 40; y < h - 26; y += 30) { let x = 36 + [0, 34, 34, 68, 68, 34, 0, 34, 0][i % 9]; for (let k = 0; k < 2 + (i * 7) % 3; k++) { const b = 46 + ((i * 37 + k * 53) % 90); g.fillStyle = renk[(i + k * 2) % 5]; g.beginPath(); g.roundRect(x, y, b, 13, 6); g.fill(); x += b + 14; } i++; }
 };
-const TAHTA = (c) => {
-  c.strokeStyle = c.fillStyle = '#fffaf2'; c.lineWidth = 4; c.lineCap = 'round';
-  c.font = 'italic 600 58px Georgia, serif'; c.fillText('e', 60, 100); c.font = 'italic 600 34px Georgia, serif'; c.fillText('iπ', 90, 72); c.font = '600 54px Georgia, serif'; c.fillText('+ 1 = 0', 140, 100);
-  c.beginPath(); c.moveTo(60, 270); c.lineTo(400, 270); c.moveTo(80, 370); c.lineTo(80, 170); c.stroke();
-  c.strokeStyle = '#ffe3a6'; c.lineWidth = 6; c.beginPath(); for (let x = 0; x <= 300; x += 4) c.lineTo(80 + x, 270 - 70 * Math.sin((x / 300) * 4 * PI)); c.stroke();
-  c.strokeStyle = '#ffd0db'; c.beginPath(); c.moveTo(450, 350); c.lineTo(590, 350); c.lineTo(590, 190); c.closePath(); c.stroke();
-  c.font = 'italic 600 34px Georgia, serif'; c.fillText('a² + b² = c²', 400, 150);
+/** Kara tahta: adı, ne yaptığı ve altında formüller; hepsi aynı tebeşirle. */
+const TAHTA = (c, ad, satirlar) => {
+  const yaz = (y, boy, x, stil = '600') => { c.font = `${stil} ${boy}px Georgia, serif`; const w = c.measureText(x).width; if (w > 500) c.font = `${stil} ${(boy * 500) / w}px Georgia, serif`; c.fillText(x, 354, y); };                       // solunu pencere pervazı örter
+  c.clearRect(0, 0, 640, 420);
+  c.strokeStyle = c.fillStyle = '#fffaf2'; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.textAlign = 'center';
+  yaz(92, 78, ad);
+  satirlar.forEach((x, i) => yaz(150 + i * 50, 40, x, 'italic 600'));
+  c.textAlign = 'left'; c.lineWidth = 3.5;
+  c.font = 'italic 600 44px Georgia, serif'; c.fillText('e', 104, 330); c.font = 'italic 600 26px Georgia, serif'; c.fillText('iπ', 127, 309); c.font = '600 40px Georgia, serif'; c.fillText('+ 1 = 0', 160, 330);
+  c.beginPath(); c.moveTo(330, 316); c.lineTo(484, 316); c.moveTo(338, 372); c.lineTo(338, 260); c.stroke();
+  c.strokeStyle = '#ffe3a6'; c.lineWidth = 5; c.beginPath(); for (let x = 0; x <= 136; x += 2) c.lineTo(338 + x, 316 - 38 * Math.sin((x / 136) * 4 * PI)); c.stroke();
+  c.strokeStyle = '#ffd0db'; c.beginPath(); c.moveTo(518, 372); c.lineTo(602, 372); c.lineTo(602, 262); c.closePath(); c.stroke();
+  c.font = 'italic 600 28px Georgia, serif'; c.fillText('a² + b² = c²', 112, 378);
 };
 
 // eşyanın önü kapalıysa karakterin duracağı yer
@@ -74,7 +81,8 @@ export function odaKur(gltf, isik, bolumler) {
   d.ekran.add(egik);
   d.ekran.userData.isik = ekran.material;
   d.ekran.userData.perde = perde;
-  const tahta = pano(0.88, 0.58, resim(640, 420, TAHTA));
+  const tahta = pano(0.88, 0.58, resim(1280, 840, (c) => c.scale(2, 2)));
+  const tahtaYaz = (ad, satirlar) => { const t = tahta.material.map; TAHTA(t.image.getContext('2d'), ad, satirlar); t.needsUpdate = true; };
   tahta.position.set(...bilgi.tahta);
   g.add(tahta);
   ['Py', 'TS', 'Go', 'C', '{ }'].forEach((ad, i) => {
@@ -120,5 +128,5 @@ export function odaKur(gltf, isik, bolumler) {
     const konus = KONUS[b.object] ? new THREE.Vector3(...KONUS[b.object]) : aci === 0 ? new THREE.Vector3(x + (x < -1.5 ? 0.62 : -0.5), 0, dur.z + 0.16) : new THREE.Vector3(dur.x - (x > 0 ? 0.22 : 0), 0, dur.z + (x > 0 ? 0.1 : 0.42));
     return { id: b.id, dugme: b.dugme, tur: b.object, nesne, oynar, d, dokun, dur, yuz, konus, kamera: aci === -90 ? -0.42 : 0, etiket: new THREE.Vector3(x, o.etiket, z), kalk: 0, zipla: 9, acik: 0, hedef: 0, saat: 0 };
   });
-  return { g, d, esyalar, bilgi };
+  return { g, d, esyalar, bilgi, tahtaYaz };
 }
