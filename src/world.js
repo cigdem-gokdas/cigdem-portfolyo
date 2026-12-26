@@ -10,7 +10,7 @@ import { Avatar } from './avatar.js';
 const genis = matchMedia('(min-width: 860px), (orientation: landscape) and (max-height: 540px)')   // ikincisi: yan çevrilmiş telefon;
 const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EV = new THREE.Vector3(1.16, 0, 0.36);                // karakterin beklediği yer
-const KOLTUK = new THREE.Vector3(-0.1, 0, -0.62);
+const ENGEL = [[-0.1, -0.62], [-1.3, -0.92]];                  // masanın önündeki koltuk ve küre (x, z)
 const yaklas = (a, b, hiz, dt) => a + (b - a) * (1 - Math.exp(-hiz * dt));
 const kis = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -123,9 +123,15 @@ export class Dunya {
       }
       this.kapi.hedef = 0;
     }
-    // masanın önündeki koltuğun çevresinden dolanır
-    const t = kis(((KOLTUK.x - a.yer.x) * (hedef.x - a.yer.x) + (KOLTUK.z - a.yer.z) * (hedef.z - a.yer.z)) / (a.yer.distanceToSquared(hedef) || 1), 0, 1);
-    if (!sakin && t > 0.05 && t < 0.95 && new THREE.Vector3().lerpVectors(a.yer, hedef, t).distanceTo(KOLTUK) < 0.5 && !await a.git(new THREE.Vector3(KOLTUK.x, 0, KOLTUK.z + 0.6))) return false;
+    // koltuğun ve kürenin önünden dolanır; içlerinden geçmez
+    if (!sakin) {
+      const bas = a.yer.clone(), yol = [], boy = bas.distanceToSquared(hedef) || 1;
+      for (const [x, z] of ENGEL) {
+        const t = kis(((x - bas.x) * (hedef.x - bas.x) + (z - bas.z) * (hedef.z - bas.z)) / boy, 0, 1), p = new THREE.Vector3().lerpVectors(bas, hedef, t);
+        if (t > 0.05 && t < 0.95 && Math.hypot(p.x - x, p.z - z) < 0.55) yol.push([t, new THREE.Vector3(x, 0, z + 0.66)]);
+      }
+      for (const [, p] of yol.sort((m, n) => m[0] - n[0])) if (!await a.git(p)) return false;
+    }
     return a.git(hedef, yuz);
   }
 
@@ -309,6 +315,7 @@ export class Dunya {
   odaKare(dt) {
     const { d, bilgi } = this.oda, k = this.kapi, { kamera } = this;
     this.saat = (this.saat ?? 0) + dt;
+    if (this.avatar?.yer.z > -1.05) k.hedef = 0;                  // yarıda bir eşyaya basılsa da kapı arkasından kapanır
     k.acik = yaklas(k.acik, k.hedef, k.hedef ? 5 : 3, dt);
     d.kapi_sol.rotation.y = -1.75 * k.acik;
     d.kapi_sag.rotation.y = 1.75 * k.acik;
