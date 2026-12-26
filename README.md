@@ -33,7 +33,7 @@ Alt yolda çalışmasının nedeni: tüm yollar göreli (`./assets/...`, `./src/
 
 ## İçerik düzenleme
 
-- `content/site.json`: `contact` (github, linkedin, email, phone) ve `sections` listesi. Her bölümde `id`, `type`, `title` ve `items`; her öğede `id`, `title`, `meta`, `summary`, `bullets`, `tech`, `url`. `beceriler` bölümü `items` yerine `groups` kullanır (`name` ve `items: [{name, source}]`).
+- `content/site.json`: `contact` (github, linkedin, email) ve `sections` listesi. Her bölümde `id`, `type`, `title` ve `items`; her öğede `id`, `title`, `meta`, `summary`, `bullets`, `tech`, `url`. `beceriler` bölümü `items` yerine `groups` kullanır (`name` ve `items: [{name, source}]`).
 - `content/lines.json`: avatarın konuştuğu satırlar, `id`, `text`, `where`. Kalıp seçimi `lineFor(item, section, lines)` ile yapılır (`src/content.js`): önce öğenin `line` alanı, sonra öğenin `id`'si, sonra bölümün `line` alanı (`site.json`). Seçilen kaydın `id`'si ses dosyası adıdır. `content/lines.md` aynı satırların insan okur tablosudur; ikisini birlikte güncelle.
 - Sitede görünen tüm metin bu iki dosyadan okunur; `src/` içinde metin yoktur (adın `Çiğdem Gökdaş` olarak `src/main.js`'te yazılı olması hariç).
 
