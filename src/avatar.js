@@ -17,6 +17,18 @@ const RUH = {
   meraki: { mouthSmile: 0.25, browInnerUp: 0.5, browOuterUp: 0.4 },
 };
 
+/** Kalkan kolun geniş ağzında, içinden geçen saç çizilmez, gövdenin kumaşı da astar renginde görünür.
+ *  is: bilek çevresindeki her nokta için GLSL; t kol boyunca, u kolun ortasından uzaklık (m). */
+function koldaGizle(m, u, is) {
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vYer;').replace('#include <project_vertex>', '#include <project_vertex>\nvYer = (modelMatrix * vec4(transformed, 1.)).xyz;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vYer; uniform vec3 bilek[2]; uniform vec3 kolYonu[2];')
+      .replace('#include <color_fragment>', `#include <color_fragment>\nfor (int i = 0; i < 2; i++) { vec3 p = vYer - bilek[i]; float t = dot(p, kolYonu[i]), u = length(p - t * kolYonu[i]); ${is} }`);
+  };
+  m.customProgramCacheKey = () => is;
+}
+
 export class Avatar {
   static async yukle(url, ilerle) {
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url, ilerle);
@@ -28,6 +40,7 @@ export class Avatar {
     this.kok.add(gltf.scene);
     this.kemik = {};
     this.yuzler = [];
+    const kolda = this.kolda = { bilek: { value: [0, 1].map(() => new THREE.Vector3(0, -9, 0)) }, kolYonu: { value: [0, 1].map(() => new THREE.Vector3(0, 1, 0)) } };
     gltf.scene.traverse((o) => {
       if (o.isBone) this.kemik[o.name] = o;
       if (!o.isMesh) return;
@@ -35,7 +48,8 @@ export class Avatar {
       o.castShadow = o.receiveShadow = true;
       const ad = o.material.name;
       if (ad.startsWith('Skin')) { o.material.roughness = 0.62; o.material.envMapIntensity = 0.75; }
-      if (ad === 'Hair') { o.material.roughness = 0.5; o.material.envMapIntensity = 0.8; }
+      if (ad === 'Hair') { o.material.roughness = 0.5; o.material.envMapIntensity = 0.8; koldaGizle(o.material, kolda, 'if (t > -.066 && t < .035 && u < .0585) discard;'); }
+      if (ad === 'Wool') koldaGizle(o.material, kolda, 'if (t > -.05 && t < -.004 && u < .048) diffuseColor.rgb = vec3(.503, .631, .823);');
       if (ad === 'Eye') { o.receiveShadow = false; o.material.envMapIntensity = 0.5; }
       if (ad === 'Lash' || ad === 'Eye' || o.name.startsWith('Lid')) o.castShadow = false;
       if (o.morphTargetDictionary) this.yuzler.push(o);
@@ -161,6 +175,7 @@ export class Avatar {
     this.kok.rotation.y = this.yon;
     this.kok.updateMatrixWorld(true);
     this.elUzat(dt);
+    ['Left', 'Right'].forEach((s, i) => { const b = this.kolda.bilek.value[i].setFromMatrixPosition(this.kemik[`${s}Hand`].matrixWorld); this.kolda.kolYonu.value[i].setFromMatrixPosition(this.kemik[`${s}ForeArm`].matrixWorld).sub(b).negate().normalize(); });
     this.ifade(dt, bakilan);
   }
 

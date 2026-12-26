@@ -1,5 +1,6 @@
 // Sayfa: içerik, düğmeler, pop-up ve dil. 3B açılamazsa aynı içerik düğmelerle yine gezilir.
 import { sesli } from './voice.js';
+import { Kabuk } from './morph.js';
 
 const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,6 +26,8 @@ async function main() {
   const c = (x) => (x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? x[dil] ?? '' : x), u = (k) => ARAYUZ[dil][k];
   const ses = sesli($('balon'), kayitlar);
   let dunya = null, acikBolum = null, acikOge = null, icerden = false;
+
+  let kabuk = null;                                          // pencerenin doğduğu şekil
 
   // --- pop-up ---------------------------------------------------------------------------------------------
   const etiketler = (l) => l?.length ? el('ul', { className: 'etiketler' }, l.map((t) => el('li', {}, c(t)))) : null;
@@ -64,7 +67,9 @@ async function main() {
   function kapatici() { const k = dugme('×', 'kapat', kapat); k.setAttribute('aria-label', u('kapat')); return k; }
   function ciz(odakla = true, sayfa = false) {
     const p = $('popup');
-    p.getAnimations().forEach((a) => a.id === 'kapanis' && a.cancel());
+    kabuk?.bitir();
+    kabuk = null;
+    p.classList.remove('tohum', 'buyuyor');
     p.hidden = !acikBolum;
     if (!acikBolum) return;
     p.dataset.tur = acikBolum.object;
@@ -84,16 +89,49 @@ async function main() {
   }
   function kapat() { if (location.hash) history.pushState(null, '', location.pathname + location.search); goster(); }
 
-  /** Pop-up küçülüp çıktığı eşyaya geri döner. */
+  const merkez = (p) => { const alttan = p.offsetWidth >= innerWidth - 2; return [p.offsetWidth / 2, alttan ? 84 : p.offsetHeight / 2]; };
+
+  /** Eşyaya dokunuldu: pencere yerine kurulur ama yalnız uçan parçaların toplandığı şekil kadarı görünür. */
+  function tohumla(b, o) {
+    const p = $('popup');
+    acikBolum = b;
+    acikOge = o;
+    ciz(false);
+    p.classList.add('tohum');
+    kabuk = new Kabuk(p, b.object, ...merkez(p));
+    kabuk.boy(0, 0);
+    const k = p.getBoundingClientRect();
+    dunya.hedef = { x: k.left + kabuk.x, y: k.top + kabuk.y };
+    body.classList.add('acik');
+    dunya.ac(true);
+  }
+  async function vardi(n, kac, boy) {
+    const p = $('popup'), k = kabuk;
+    if (!k || !p.classList.contains('tohum')) return;
+    const tam = Math.min(92, k.w * 0.2);
+    k.boy(boy ?? tam * (0.35 + 0.65 * (n / kac)), boy ? 0 : 190);
+    if (n < kac) return;
+    p.classList.replace('tohum', 'buyuyor');
+    const h = dunya.hedef, r = Math.min(k.w, k.h);
+    [0.3, 0.45, 0.62].forEach((q, i) => setTimeout(() => { if (kabuk === k) dunya.piril(Array.from({ length: 10 }, (_, m) => ({ x: h.x + q * r * Math.cos(m * 0.628 + i), y: h.y + q * r * Math.sin(m * 0.628 + i) }))); }, 200 + i * 190));
+    await k.buyu();
+    if (kabuk !== k) return;
+    k.bitir();
+    kabuk = null;
+    p.style.animation = 'none';                              // açılış bitti, bir daha oynamasın
+    p.classList.remove('buyuyor');
+    p.focus({ preventScroll: true });
+  }
+
+  /** Pencere yine şekle dönüp çıktığı eşyaya uçar. */
   async function kapanis(b) {
     const p = $('popup');
-    if (dunya && !sakin && !p.hidden) {
-      const k = p.getBoundingClientRect(), h = dunya.ekranda(b.id), t = getComputedStyle(p).transform.replace('none', '');
-      const a = p.animate([{ transform: t, opacity: 1 }, { transform: `translate(${h.x - k.left - k.width / 2}px, ${h.y - k.top - k.height / 2}px) ${t} scale(.04) rotate(-24deg)`, opacity: 0.3 }], { duration: 430, easing: 'cubic-bezier(.55, 0, .85, .5)', fill: 'forwards' });
-      a.id = 'kapanis';
-      await a.finished.catch(() => {});
-      if (acikBolum) return;
-      a.cancel();
+    if (dunya && !sakin && !p.hidden && !kabuk) {
+      p.scrollTop = 0;
+      p.classList.add('buyuyor');
+      const k = kabuk = new Kabuk(p, b.object, ...merkez(p)), r = p.getBoundingClientRect(), h = dunya.ekranda(b.id);
+      await k.kucul(h.x - r.left - k.x, h.y - r.top - k.y);
+      if (acikBolum || kabuk !== k) return;
       dunya.topla(b.id);
     }
     ciz();
@@ -127,13 +165,15 @@ async function main() {
     body.classList.remove('acik');
     body.classList.add('yolda');
     dunya?.ac(false);
-    if (dunya) { dunya.kaydir = dunya.x(bolum.id); if (!await dunya.git(bolum.id)) return; }
+    if (dunya) { dunya.kaydir = dunya.x(bolum.id); if (!await dunya.git(bolum.id, { basildi: () => tohumla(bolum, oge), vardi })) return; }
     body.classList.remove('yolda');
     body.classList.add('acik');
-    acikBolum = bolum;
-    acikOge = oge;
-    dunya?.ac(true);
-    ciz();
+    if (!acikBolum) {                                        // 3B yok ya da hareket azaltılmış: pencere doğrudan açılır
+      acikBolum = bolum;
+      acikOge = oge;
+      dunya?.ac(true);
+      ciz();
+    }
     anlat();
   }
 

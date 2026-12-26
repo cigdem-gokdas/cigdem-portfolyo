@@ -158,8 +158,8 @@ export class Dunya {
   }
 
   /** Karakter eşyaya yürür, sırtı bize dönük dokunur, yana çekilip bize döner. Yarıda kesilirse false. */
-  async git(id) {
-    if (id === this.ben?.id) return this.tanit();
+  async git(id, olay = {}) {
+    if (id === this.ben?.id) return this.tanit(olay);
     const e = this.esyalar.find((x) => x.id === id), a = this.avatar, sira = this.sira = (this.sira ?? 0) + 1, sürer = () => sira === this.sira;
     if (!e) return false;
     this.gidilen = e;
@@ -171,11 +171,11 @@ export class Dunya {
     if (!sakin) {
       if (!await this.yuru(e.dur, e.yuz) || !sürer()) return false;
       a.uzan = e.dokun;
-      await a.oynat('Tap', { saniye: 0.6, is: () => { if (sürer()) this.tiklandi(e); } });
+      await a.oynat('Tap', { saniye: 0.6, is: () => { if (sürer()) { this.tiklandi(e); olay.basildi?.(); } } });
       if (!sürer()) return false;
     } else this.tiklandi(e);
     this.anlatan = e;
-    const ucus = sakin ? null : this.sihir.ucur(e, () => this.popupYeri());
+    const ucus = sakin ? null : this.sihir.ucur(e, () => this.popupYeri(), (n, kac, g) => olay.vardi?.(n, kac, g && this.ekranBoyu(g)));
     if (!await a.git(e.konus, e.kamera || this.onYuz(e.konus)) || !sürer()) return false;
     await ucus;
     if (!sürer()) return false;
@@ -184,7 +184,7 @@ export class Dunya {
   }
 
   /** Karaktere basıldı: olduğu yerde el sallar, çevresinden taç yapraklar savrulur ve kendini anlatır. */
-  async tanit() {
+  async tanit(olay = {}) {
     const e = this.ben, a = this.avatar, sira = this.sira = (this.sira ?? 0) + 1, sürer = () => sira === this.sira;
     a.sus();
     this.sihir.dagit();
@@ -195,9 +195,10 @@ export class Dunya {
     this.anlatan = e;
     e.dokun.copy(a.yer).setY(0.62);
     this.tiklandi(e);
+    if (!sakin) olay.basildi?.();
     a.git(a.yer.clone(), 0);
     a.oynat('Wave');
-    if (!sakin) await this.sihir.ucur(e, () => this.popupYeri());
+    if (!sakin) await this.sihir.ucur(e, () => this.popupYeri(), (n, kac) => olay.vardi?.(n, kac));
     if (!sürer()) return false;
     a.ruh = 'sakin';
     return true;
@@ -215,9 +216,19 @@ export class Dunya {
 
   topla(id) { const e = this.esyalar.find((x) => x.id === id) ?? this.ben; e.zipla = 0; this.sihir.sac(e.dokun, 30, 0.6, 0.11); }
 
-  /** Pop-up'ın ortası, karakterin biraz önünde bir dünya noktası. */
+  /** Ekrandaki noktalardan (piksel) pırıltı saçar. */
+  piril(noktalar) { for (const h of noktalar) { const eski = this.hedef; this.hedef = h; this.sihir.sac(this.popupYeri(), 5, 0.45, 0.12); this.hedef = eski; } }
+
+  /** Parçanın ekrandaki yarı genişliği (piksel). */
+  ekranBoyu(g) {
+    const r = new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3()).x / 2, uzak = g.position.distanceTo(this.kamera.position);
+    return (r / uzak / Math.tan((this.kamera.fov * Math.PI) / 360)) * this.yer.clientHeight / 2;
+  }
+
+  /** Pop-up'ın doğacağı ekran noktası (this.hedef), karakterin biraz önünde bir dünya noktası olarak. */
   popupYeri() {
-    const c = this.kamera, yan = genis.matches ? 0.42 : 0, v = new THREE.Vector3(yan, genis.matches ? 0 : -0.35, 0.5).unproject(c).sub(c.position).normalize();
+    const c = this.kamera, b = this.yer.getBoundingClientRect(), h = this.hedef ?? { x: b.left + b.width * 0.7, y: b.top + b.height / 2 };
+    const v = new THREE.Vector3(((h.x - b.left) / b.width) * 2 - 1, 1 - ((h.y - b.top) / b.height) * 2, 0.5).unproject(c).sub(c.position).normalize();
     return v.multiplyScalar(c.position.distanceTo(this.avatar.yer) * 0.86).add(c.position);
   }
 

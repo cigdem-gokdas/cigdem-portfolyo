@@ -93,8 +93,9 @@ export class Sihir {
     }
   }
 
-  /** Eşyanın içinden parçalar çıkar, kıvrılarak hedefe uçar. hedef(): dünya noktası (kamera oynadıkça değişir). */
-  ucur(e, hedef, sure = 1.45) {
+  /** Eşyanın içinden parçalar çıkar, kıvrılarak hedefe uçar. hedef(): dünya noktası (kamera oynadıkça değişir).
+   *  vardi(kaçıncı, toplam, parça): her parça varınca; tek parça küçülmeden, olduğu boyda teslim edilir. */
+  ucur(e, hedef, vardi, sure = 1.45) {
     const u = UCAN[e.tur], kap = [];
     for (let i = 0; i < u.kac; i++) {
       const g = new THREE.Group();
@@ -110,7 +111,7 @@ export class Sihir {
       const f = u.kac > 1 ? i / (u.kac - 1) : 0;
       kap.push({ g, kanat, bas: f * 0.38, sure: sure - 0.38 * (u.kac > 1 ? 1 : 0), boy: u.boy, ne: u.ne, a: i * 2.4, sag: (i % 2 ? 1 : -1) * (0.1 + 0.16 * f), yuk: 0.3 + 0.25 * ((i * 7) % 5) / 5 });
     }
-    return new Promise((bitti) => { this.ucanlar.push({ kap, bas: e.dokun.clone(), hedef, t: 0, son: sure, bitti }); });
+    return new Promise((bitti) => { this.ucanlar.push({ kap, bas: e.dokun.clone(), hedef, vardi, varan: 0, t: 0, son: sure, bitti }); });
   }
 
   dagit() { for (const u of this.ucanlar) { u.kap.forEach((k) => k.g.removeFromParent()); u.bitti(); } this.ucanlar = []; }
@@ -129,12 +130,14 @@ export class Sihir {
         const y = 0.13 * sin(PI * s) * (u.kap.length > 1 ? 1 : 0.25), a = k.a + s * 7;                  // yol boyunca sarmal
         k.g.position.set(n.x + y * cos(a), n.y + y * sin(a), n.z);
         k.g.quaternion.copy(kamera.quaternion).multiply(Q.setFromEuler(new THREE.Euler(k.ne === 'zarf' || k.ne === 'kitap' ? 0.3 * sin(s * 6) : s * 5 + k.a, (1 - e) * (k.kanat ? 3.2 : 6.3), (1 - e) * 1.2 * sin(k.a + 1))));
-        k.g.scale.setScalar(k.boy * yumusa(s * 5) * (k.kanat || k.ne === 'zarf' ? 1 + 0.5 * e : 1) * (s > 0.9 ? 1 - (s - 0.9) * 9 : 1));
+        k.g.scale.setScalar(k.boy * yumusa(s * 5) * (k.kanat || k.ne === 'zarf' ? 1 + 0.5 * e : 1) * (s > 0.9 && u.kap.length > 1 ? 1 - (s - 0.9) * 9 : 1));
+        if (s > 0.93 && u.kap.length > 1 && !k.vardi) { k.vardi = true; u.vardi?.(++u.varan, u.kap.length); }
         if (k.kanat) { const c = 1.5 * (1 - yumusa((s - 0.45) / 0.4)) + 0.12; k.kanat[0].rotation.y = c; k.kanat[1].rotation.y = -c; }
         if (s > 0.02 && s < 0.97 && Math.random() < (u.kap.length > 1 ? 0.35 : 0.95)) this.sac(k.g.position, 1, 0.08, 0.1);
       }
       if (u.t < u.son) return true;
       this.sac(son, 34, 0.9, 0.13);
+      if (u.kap.length === 1) u.vardi?.(1, 1, u.kap[0].g);
       u.kap.forEach((k) => k.g.removeFromParent());
       u.bitti();
       return false;

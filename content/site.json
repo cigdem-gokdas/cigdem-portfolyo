@@ -38,7 +38,7 @@
           "id": "sherlockai", "title": "SherlockAi", "meta": {"tr": "Şub 2026 – devam ediyor", "en": "Feb 2026 – present"},
           "text": {"tr": "Bilgi graflarıyla çalışan yapay zekâ destekli dedektif oyunu.", "en": "A detective game driven by AI and knowledge graphs."},
           "say": {"tr": "SherlockAi, yapay zekâ destekli bir dedektif oyunu. Hikâyelerini bilgi graflarıyla kuruyor.", "en": "SherlockAi is a detective game powered by AI. It builds its stories with knowledge graphs."},
-          "tech": ["Python", "Ollama", "FalkorDB", "ChromaDB"], "url": "https://github.com/cigdem-gokdas/SherlockAi"
+          "tech": ["Python", "Qwen3 1.7B (Ollama)", "FalkorDB", "ChromaDB"], "url": "https://github.com/cigdem-gokdas/SherlockAi"
         },
         {
           "id": "ne-giysem", "title": "Ne Giysem?", "meta": {"tr": "Eyl 2026", "en": "Sep 2026"},
@@ -171,13 +171,13 @@
           "id": "voice2avatar", "title": "voice2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Metni sesli okuyan, izinle kendi sesini kopyalayan ve seninle konuşan çok dilli ses aracı.", "en": "A multilingual voice tool: it reads aloud, clones your own voice with consent, and talks with you."},
           "say": {"tr": "voice2avatar, avatarlara ses veriyor. İzin verirsen kendi sesini de öğrenebiliyor.", "en": "voice2avatar gives avatars a voice. If you agree, it can even learn your own."},
-          "tech": ["Python", "PyTorch", "VoxCPM2"], "url": "https://github.com/cigdem-gokdas/voice2avatar"
+          "tech": ["Python", "PyTorch", "VoxCPM2", "faster-whisper", "Gemma 3 4B (Ollama)"], "url": "https://github.com/cigdem-gokdas/voice2avatar"
         },
         {
           "id": "photo2avatar", "title": "photo2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Tek fotoğraftan iskeletli, konuşan 3B avatar.", "en": "One photo in, a rigged, talking 3D avatar out."},
           "say": {"tr": "photo2avatar'a bir fotoğraf veriyorsun, sana konuşabilen üç boyutlu bir avatar yapıyor.", "en": "You give photo2avatar one photo, and it makes you a 3D avatar that can talk."},
-          "tech": ["Python", "PyTorch", "Blender", "Three.js"], "url": "https://github.com/cigdem-gokdas/photo2avatar"
+          "tech": ["Python", "PyTorch", "TripoSG", "BiRefNet", "Blender", "Three.js"], "url": "https://github.com/cigdem-gokdas/photo2avatar"
         },
         {
           "id": "photo2character", "title": "photo2character", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
@@ -189,7 +189,7 @@
           "id": "photo2object", "title": "photo2object", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Bir eşyanın fotoğrafından, gerçek boyutunda ve Blender'a hazır 3B model.", "en": "From a photo of an object to a clean 3D model at its real size, ready for Blender."},
           "say": {"tr": "photo2object ise eşyalar için. Bir eşyanın fotoğrafından, gerçek boyutunda bir üç boyutlu model çıkarıyor.", "en": "And photo2object is for things. From a photo of an object it makes a 3D model at its real size."},
-          "tech": ["Python", "PyTorch", "Blender", "MCP"], "url": "https://github.com/cigdem-gokdas/photo2object"
+          "tech": ["Python", "PyTorch", "TripoSG", "BiRefNet", "Blender", "MCP"], "url": "https://github.com/cigdem-gokdas/photo2object"
         },
         {
           "id": "readmath", "title": "readmath", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
