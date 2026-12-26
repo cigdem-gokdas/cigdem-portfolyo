@@ -9,9 +9,9 @@
 
 **[Siteyi aç](https://cigdem-gokdas.github.io/cigdem-portfolyo/)**
 
-CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer. Selam verip kendini tanıtır; tarayıcı sesi baştan engellerse ona bir kez basman yeter. Bir eşyaya basınca oraya yürür, onunla bir şey yapar, bize döner ve o bölümü anlatır.
+CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer. Ona basınca selam verip kendini tanıtır. Bir eşyaya basınca oraya yürür, onunla bir şey yapar, bize döner ve o bölümü anlatır.
 
-<img src="docs/oda.jpg" width="860" alt="Pembe ve ahşap tonlarında 3B oda: sarmaşıklar, ışıklar, orman gören pencere, çiğdem koltuklar ve kapının önünde selam veren avatar">
+<img src="docs/oda.jpg" width="860" alt="Pembe ve ahşap tonlarında 3B oda: sarmaşıklar, ışıklar, orman gören pencere, çiğdem koltuklar ve kapının önünde duran avatar">
 
 *İlk açılış. Eşyaların üstündeki notlar ne çıkacağını söyler.*
 

@@ -25,7 +25,7 @@ async function main() {
   let dil = localStorage.getItem('dil') ?? (navigator.language?.startsWith('tr') ? 'tr' : 'en');
   const c = (x) => (x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? x[dil] ?? '' : x), u = (k) => ARAYUZ[dil][k];
   const ses = sesli($('balon'), kayitlar, okunus);
-  let selamSessiz = false;
+  let selamladi = false;
   let dunya = null, acikBolum = null, acikOge = null, icerden = false;
 
   let kabuk = null;                                          // pencerenin doğduğu şekil
@@ -193,13 +193,12 @@ async function main() {
     $('dil').setAttribute('aria-label', u('dil'));
     $('yukleniyor-yazi').textContent = u('yuk');
   }
-  // Selam verir, ardından kendini tanıtır. Tarayıcı sesi ilk dokunuşa kadar tutar: açılıştaki selam sessiz kaldıysa
-  // tanıtıma geçmez, Çiğdem'e ilk basışta ikisini de sesli söyler.
+  // İçeri sessizce girer; ona ilk basışta selam verip kendini tanıtır, sonraki basış Hakkımda'yı açar.
   async function selam() {
-    selamSessiz = ses.acik && !ses.izinli();
-    if (!selamSessiz && ses.acik) dunya.avatar.ses.resume();
+    selamladi = true;
+    if (ses.acik) dunya.avatar.ses.resume();
     dunya.avatar.oynat('Wave').then(() => { dunya.avatar.ruh = 'sakin'; });
-    if (!await ses.soyle('karsilama', c(site.say.karsilama), dil) || selamSessiz || !ses.acik) return;
+    if (!await ses.soyle('karsilama', c(site.say.karsilama), dil)) return;
     const b = site.sections.find((x) => x.object === 'avatar');
     ses.soyle(b.id, c(b.say), dil);
   }
@@ -209,7 +208,7 @@ async function main() {
     localStorage.setItem('dil', dil);
     yaz();
     ses.sus();
-    if (acikBolum) { ciz(false); anlat(); } else if (!body.classList.contains('yolda')) selam();
+    if (acikBolum) { ciz(false); anlat(); }
   });
   addEventListener('hashchange', goster);
   addEventListener('popstate', () => { if (!location.hash) goster(); });
@@ -221,7 +220,7 @@ async function main() {
     await Promise.all(['700 50px "Gabarito Variable"', '600 16px "Playpen Sans Variable"'].map((f) => document.fonts.load(f, 'Çğış'))).catch(() => {});
     const d = new Dunya($('sahne'), site.sections, {
       dene,
-      sec: (id) => (id === d.ben.id && selamSessiz && ses.acik && !acikBolum && !body.classList.contains('yolda') ? selam() : git(id)), tik: () => ses.tik(),
+      sec: (id) => (id === d.ben.id && !selamladi && !acikBolum && !body.classList.contains('yolda') ? selam() : git(id)), tik: () => ses.tik(),
     });
     d.balon = $('balon');
     body.classList.add('oda');
@@ -234,8 +233,7 @@ async function main() {
   $('yukleniyor').classList.add('bitti');
   if (location.hash) goster();
   else if (dunya) {
-    if (!await dunya.giris()) return;
-    selam();
+    if (await dunya.giris()) dunya.avatar.ruh = 'sakin';
   }
 }
 

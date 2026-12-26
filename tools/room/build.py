@@ -286,14 +286,14 @@ for i, (c, x, y, a, z, s) in enumerate(((GOK, -.11, 0, .12, 0, .15), (MAVI, .07,
 def canta(alt):
     h = .15 if alt else .12
     y = h / 2 if alt else h / 2
-    p = [kutu(.4, h, .13, GOK, .03).yer(0, y), [kutu(.03, h, .137, MAVI, .008).yer(s * .13, y) for s in (-1, 1)], kutu(.408, .016, .137, KREM, .006).yer(0, h - .008 if alt else .008)]
+    p = [kutu(.4, h, .13, GOK, .03).yer(0, y), [kutu(.03, h, .137, MAVI, .008).yer(s * .13, y) for s in (-1, 1)], kutu(.408, .016, .141, KREM, .006).yer(0, h - .005 if alt else .005)]                     # kenar 3 mm taşar; aynı düzlemdeki yüzler titrer
     p += [kutu(.055, .035, .02, TEREYAG, .006).yer(0, h - .01 if alt else .012, .068)] if alt else [halka(.058, .012, KOYU, PI, n=20).yer(0, h)]
     return birles(p)
 esya("briefcase", "canta", "pismis", canta(True), 0, .5, 0, oynar=1)
 esya("briefcase", "canta_kapak", "pismis", canta(False).yer(0, 0, .065), 0, .651, -.065, oynar=1)
 # posta kutusu
 k = [(-.1, 0), (.1, 0)] + [(.1 * math.cos(a), .11 + .1 * math.sin(a)) for a in np.linspace(0, PI, 22)]
-esya("mailbox", "kutu", "pismis", birles(levha(k, .33, GUL, [np.stack([A(k)[:, 0] * .9, (A(k)[:, 1] - .1) * .9 + .1], -1)], .01), levha(k, .012, "#c25d7c").yer(0, 0, -.15), kutu(.01, .15, .02, TEREYAG, .004).yer(.118, .16), kutu(.01, .05, .07, TEREYAG, .004).yer(.118, .215, .025)), 0, .6, 0, oynar=1)
+esya("mailbox", "kutu", "pismis", birles(levha(k, .33, GUL, [np.stack([A(k)[:, 0] * .9, (A(k)[:, 1] - .1) * .9 + .1], -1)], .01), levha([((x) * .965, (y - .105) * .965 + .105) for x, y in k], .012, "#c25d7c").yer(0, 0, -.15), kutu(.01, .15, .02, TEREYAG, .004).yer(.118, .16), kutu(.01, .05, .07, TEREYAG, .004).yer(.118, .215, .025)), 0, .6, 0, oynar=1)
 esya("mailbox", "kutu_kapak", "pismis", birles(levha(A(k) * 1.06, .016, PEMBE, pah=.006), kure(.012, TEREYAG, 10, 7).yer(0, .155, .014)), 0, .598, .172, oynar=1)
 # çiğdem koltuklar: biri masanın önünde, biri küplerin masasının yanında
 sus += [koltuk().don(y=.5).yer(-.1, 0, -.62), koltuk().boy(.94).don(y=-1.0).yer(2.52, 0, -.3)]
