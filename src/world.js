@@ -118,7 +118,7 @@ export class Dunya {
       if (!sürer()) return false;
     } else this.tiklandi(e);
     this.anlatan = e;
-    if (!await a.git(e.konus, this.onYuz(e.konus)) || !sürer()) return false;
+    if (!await a.git(e.konus, e.kamera || this.onYuz(e.konus)) || !sürer()) return false;
     a.ruh = 'sakin';
     return true;
   }
@@ -147,9 +147,9 @@ export class Dunya {
   cerceve() {
     const oran = this.kamera.aspect, a = this.avatar?.yer ?? EV;
     if (this.acik) {
-      if (!genis.matches) return { x: a.x, y: 0.72, z: a.z, h: 1.55 };
-      const h = 1.75;
-      return { x: a.x + h * oran * 0.24, y: 0.80, z: a.z, h };
+      if (!genis.matches) return { x: a.x, y: 0.9, z: a.z, h: 1.95, aci: this.anlatan?.kamera ?? 0 };
+      const h = 1.75, aci = this.anlatan?.kamera ?? 0, yan = h * oran * 0.24;
+      return { x: a.x + yan * Math.cos(aci), y: 0.80, z: a.z - yan * Math.sin(aci), h, aci };
     }
     if (!genis.matches) return { x: kis(this.kaydir, -1.5, 1.5), y: 1.0, z: 0, h: Math.max(2.5, 2.3 / oran) };
     return { x: 0, y: 1.06, z: 0, h: Math.max(2.95, 5.15 / oran) };
@@ -159,12 +159,12 @@ export class Dunya {
 
   kare(dt) {
     const { k, kamera } = this, c = this.cerceve(), hiz = sakin ? 99 : 3.4;
-    for (const n of ['x', 'y', 'z', 'h']) k[n] = yaklas(k[n] ?? 0, c[n], hiz, dt);
+    for (const n of ['x', 'y', 'z', 'h', 'aci']) k[n] = yaklas(k[n] ?? 0, c[n] ?? 0, hiz, dt);
     const oyna = sakin || !genis.matches ? 0 : 1;
     k.dx = yaklas(k.dx, this.fare.x * 0.42 * oyna, 3, dt);
     k.dy = yaklas(k.dy, this.fare.y * 0.16 * oyna, 3, dt);
     const uzak = k.h / 2 / Math.tan((kamera.fov * Math.PI) / 360);
-    kamera.position.set(k.x + k.dx, k.y + uzak * 0.115 + k.dy, k.z + uzak);
+    kamera.position.set(k.x + k.dx + uzak * Math.sin(k.aci), k.y + uzak * 0.115 + k.dy, k.z + uzak * Math.cos(k.aci));
     kamera.lookAt(k.x, k.y, k.z);
     kamera.updateMatrixWorld();
 

@@ -5,7 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { LipTrack, listen, place, split } from './vendor/photo2avatar/lips.js';
 
 const HIZ = 0.59;                                            // m/s: Walk klibinin kendi hızı (tools/avatar/motions.py, STEP)
-const KOSAR = 1.75;                                          // klip bu kadar hızlı oynar
+const KOSAR = 2.05;                                          // klip bu kadar hızlı oynar
 const DEG = Math.PI / 180;
 const kis = (x, a, b) => Math.min(b, Math.max(a, x));
 const yumusa = (x) => { x = kis(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -133,7 +133,11 @@ export class Avatar {
       const w = is.liste.find((x) => x.at + x.text.length > e.charIndex);
       if (w) { is.calis = true; is.kay = w.start - is.t; }
     };
-    u.onend = () => { if (this.is === is) is.t = Math.max(is.t, is.iz.end); };
+    const t0 = performance.now();
+    u.onend = () => {                                        // ses hiç çıkmadan bittiyse dudaklar ve balon yine sürer
+      if (this.is !== is) return;
+      if (performance.now() - t0 < is.iz.end * 350) is.calis = true; else is.t = Math.max(is.t, is.iz.end);
+    };
     setTimeout(basla, 1500);
     s.speak(u);
   }

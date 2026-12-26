@@ -195,9 +195,9 @@ export function oda(bolumler) {
     for (let x0 = -w / 2 + 0.12; x0 < w / 2; x0 += 0.24) d.add(parca(kutu(0.012, 0.52, 0.006, 0.002), '#f7d9e0', x0, 0.35, 0.017));
     g.add(d);
   };
-  duvar(en, 0, arka, 0);
-  duvar(derin, -en / 2, orta, PI / 2);
-  duvar(derin, en / 2, orta, -PI / 2);
+  duvar(en + 0.12, 0, arka, 0);
+  duvar(derin + 0.06, -en / 2, orta, PI / 2);
+  duvar(derin + 0.06, en / 2, orta, -PI / 2);
   // halı
   const hali = resim(512, 512, (c, w) => { c.fillStyle = '#fdeef1'; c.fillRect(0, 0, w, w); [['#fdeef1', 252], ['#f3a6bb', 236], ['#fff6ef', 214], ['#f9da8f', 150], ['#fff6ef', 134], ['#a9dcc6', 76], ['#fff6ef', 60]].forEach(([r, y]) => { c.fillStyle = r; c.beginPath(); c.arc(w / 2, w / 2, y, 0, 7); c.fill(); }); c.fillStyle = '#d9708f'; for (let i = 0; i < 24; i++) { const a = i * PI / 12; c.beginPath(); c.arc(w / 2 + 182 * Math.cos(a), w / 2 + 182 * Math.sin(a), 9, 0, 7); c.fill(); } });
   const h = ekle(silindir(0.86, 0.87, 0.016, 80), RENK.krem, -0.2, 0.006, 0.3);
@@ -246,8 +246,8 @@ export function oda(bolumler) {
     // arkadan bakınca eli görünsün diye arka duvardakilere biraz soldan yaklaşır
     const yan = aci === 0 ? 0.62 : 0, gel = yon.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), -yan);
     const dur = dokun.clone().addScaledVector(gel, 0.37).addScaledVector(new THREE.Vector3(gel.z, 0, -gel.x), -0.04).setY(0);
-    const konus = aci === 0 ? new THREE.Vector3(x + (x < -1.5 ? 0.6 : -0.5), 0, dur.z + 0.14) : new THREE.Vector3(dur.x - Math.sign(x) * 0.12, 0, dur.z + (z > 0.4 ? -0.42 : 0.42));
-    return { id: b.id, nesne: e.nesne, oynar: e.nesne.getObjectByName('oynar'), doner: e.nesne.getObjectByName('doner')?.userData.top, dokun, dur, yuz: Math.atan2(-gel.x, -gel.z), konus, etiket: new THREE.Vector3(x, e.etiket, z), kalk: 0, zipla: 9 };
+    const konus = aci === 0 ? new THREE.Vector3(x + (x < -1.5 ? 0.6 : -0.5), 0, dur.z + 0.14) : new THREE.Vector3(dur.x - (x > 0 ? 0.22 : 0), 0, dur.z + (x > 0 ? 0.1 : 0.42));
+    return { id: b.id, nesne: e.nesne, oynar: e.nesne.getObjectByName('oynar'), doner: e.nesne.getObjectByName('doner')?.userData.top, dokun, dur, yuz: Math.atan2(-gel.x, -gel.z), konus, kamera: aci === -90 ? -0.72 : 0, etiket: new THREE.Vector3(x, e.etiket, z), kalk: 0, zipla: 9 };
   });
   return { g, esyalar };
 }
