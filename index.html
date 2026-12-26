@@ -10,8 +10,10 @@
   <!-- Sabit sürümler, derleme yok -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/gabarito@6.0.0/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@6.0.0/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/playpen-sans@6.0.0/index.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="preload" href="./assets/avatar.glb" as="fetch" crossorigin>
+  <link rel="preload" href="./assets/oda.glb" as="fetch" crossorigin>
   <script type="importmap">
   {
     "imports": {
@@ -20,6 +22,8 @@
     }
   }
   </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.core.js">
 </head>
 <body>
   <div id="sahne" aria-hidden="true"></div>
@@ -30,7 +34,16 @@
   </header>
   <nav id="bolumler"></nav>
   <main id="popup" role="dialog" tabindex="-1" hidden></main>
-  <div id="yukleniyor"><span id="yukleniyor-yazi"></span><i><b id="yuzde"></b></i></div>
+  <div id="yukleniyor">
+    <svg viewBox="-60 -92 120 150" width="150" aria-hidden="true">
+      <path d="M0 0C-2 20-1 38 0 56" stroke="#e9e2c9" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M-3 56C-12 30-26 14-40 6M4 56C14 26 28 14 42 12" stroke="#7dbb62" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <g class="tac" fill="#8f6be0"><path style="--a:-62deg" d="M0 4C-22-18-20-58 0-78C20-58 22-18 0 4"/><path style="--a:62deg" d="M0 4C-22-18-20-58 0-78C20-58 22-18 0 4"/><path style="--a:0deg" d="M0 4C-22-18-20-58 0-78C20-58 22-18 0 4"/></g>
+      <path class="tepe" d="M0 0V-44M0-26C-3-34-8-40-13-43M0-26C3-34 8-40 13-43" stroke="#f58220" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <g class="tac" fill="#b79af2"><path style="--a:-34deg" d="M0 6C-20-12-19-44 0-62C19-44 20-12 0 6"/><path style="--a:34deg" d="M0 6C-20-12-19-44 0-62C19-44 20-12 0 6"/></g>
+    </svg>
+    <span id="yukleniyor-yazi"></span>
+  </div>
   <noscript>Bu sayfa JavaScript ile çalışır.</noscript>
   <script type="module" src="./src/main.js"></script>
 </body>

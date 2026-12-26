@@ -1,19 +1,22 @@
 // Sahne: oda, karakter, kamera ve akış. Bir eşya seçilince karakter gider, dokunur, döner ve anlatır.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ODA, RENK, oda } from './room.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RENK, odaKur } from './room.js';
+import { ACILIS, Sihir } from './magic.js';
 import { Avatar } from './avatar.js';
 
-const genis = matchMedia('(min-width: 860px)');
+const genis = matchMedia('(min-width: 860px), (orientation: landscape) and (max-height: 540px)')   // ikincisi: yan çevrilmiş telefon;
 const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EV = new THREE.Vector3(-0.3, 0, 0.42);                // karakterin beklediği yer
+const EV = new THREE.Vector3(1.16, 0, 0.36);                // karakterin beklediği yer
 const yaklas = (a, b, hiz, dt) => a + (b - a) * (1 - Math.exp(-hiz * dt));
 const kis = (x, a, b) => Math.min(b, Math.max(a, x));
 
 export class Dunya {
-  /** yer: DOM öğesi; bolumler: [{ id, object, dugme }]; sec(id); dokun(): karaktere basılınca */
-  constructor(yer, bolumler, { sec, dokun, tik }) {
-    Object.assign(this, { yer, tik });
+  /** yer: DOM öğesi; bolumler: [{ id, object, dugme }]; sec(id): bir eşyaya ya da karaktere basılınca */
+  constructor(yer, bolumler, { sec, tik }) {
+    Object.assign(this, { yer, tik, bolumler });
     const r = this.cizer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
     r.toneMapping = THREE.NeutralToneMapping;
@@ -21,28 +24,26 @@ export class Dunya {
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFShadowMap;
     yer.append(r.domElement);
+    // odanın ışığı hazır pişmiş gelir; bu ışıklar karakter ve hareketli parçalar için
     const s = this.sahne = new THREE.Scene(), pm = new THREE.PMREMGenerator(r);
+    s.background = new THREE.Color('#e9c4bd');
     s.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    s.environmentIntensity = 0.55;
+    s.environmentIntensity = 0.6;
     pm.dispose();
-    const gunes = new THREE.DirectionalLight('#fff1de', 2.1);
-    gunes.position.set(-1.6, 4.6, 4.4);
-    gunes.target.position.set(0, 0.5, -0.4);
+    const gunes = this.gunes = new THREE.DirectionalLight('#fff0db', 2.0);
     gunes.castShadow = true;
-    gunes.shadow.mapSize.set(2048, 2048);
-    gunes.shadow.radius = 4;
+    gunes.shadow.mapSize.set(1024, 1024);
+    gunes.shadow.radius = 5;
     gunes.shadow.normalBias = 0.012;
-    Object.assign(gunes.shadow.camera, { left: -3.2, right: 3.2, top: 2.6, bottom: -2.6, near: 1, far: 10 });
-    s.add(gunes, gunes.target, new THREE.HemisphereLight('#ffffff', '#f7cdbb', 0.85));
-    const { g, esyalar } = oda(bolumler);
-    s.add(g);
-    this.oda = g;
-    this.esyalar = esyalar;
-    esyalar.forEach((e, i) => {
-      e.dugme = bolumler[i].dugme;
-      for (const [ne, bu] of [['pointerenter', e], ['pointerleave', null], ['focus', e], ['blur', null]]) e.dugme.addEventListener(ne, () => this.uzerinde(bu));
-    });
-    this.kamera = new THREE.PerspectiveCamera(27, 1, 0.1, 40);
+    Object.assign(gunes.shadow.camera, { left: -0.9, right: 0.9, top: 1.1, bottom: -0.9, near: 1, far: 9 });
+    const golge = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.4), new THREE.ShadowMaterial({ color: '#7a3f35', opacity: 0.3 }));
+    golge.rotation.x = -Math.PI / 2;
+    golge.position.set(0, 0.018, 0.2);
+    golge.receiveShadow = true;
+    s.add(gunes, gunes.target, golge, new THREE.HemisphereLight('#fff6fb', '#f3b8a4', 0.95));
+    this.esyalar = [];
+    this.kapi = { acik: 0, hedef: 0 };
+    this.kamera = new THREE.PerspectiveCamera(27, 1, 0.4, 40);
     this.k = { x: 0, y: 1.05, h: 3, dx: 0, dy: 0 };
     this.kaydir = 0;
     this.fare = new THREE.Vector2();
@@ -56,29 +57,69 @@ export class Dunya {
     addEventListener('pointermove', (e) => {
       this.fare.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
       if (basili && !genis.matches && !this.acik) { const d = (e.clientX - basili.x) / yer.clientWidth; if (Math.abs(d) > 0.02) basili.oynadi = true; if (basili.oynadi) this.kaydir = kis(basili.k - d * this.k.h * this.kamera.aspect, -2.4, 2.4); }
-      else if (e.target === r.domElement) this.uzerinde(this.altinda(e).esya ?? null);
+      else if (e.target === r.domElement) { const q = this.altinda(e); this.uzerinde(q.karakter ? this.ben : q.esya ?? null); };
     });
     yer.addEventListener('pointerup', (e) => {
       const oynadi = basili?.oynadi;
       basili = null;
       if (oynadi) return;
       const { esya, karakter } = this.altinda(e);
-      if (karakter) dokun(); else if (esya) sec(esya.id);
+      if (karakter) sec(this.ben.id); else if (esya) sec(esya.id);
     });
     addEventListener('pointercancel', () => { basili = null; });
     let son = performance.now();
     r.setAnimationLoop((an) => { const dt = Math.min(0.05, (an - son) / 1000); son = an; this.kare(dt); });
   }
 
-  async yukle(url, ilerle) {
-    const a = this.avatar = await Avatar.yukle(url, ilerle);
-    a.yer.copy(EV);
+  /** Oda ve karakter birlikte gelir; ikisi de hazır olmadan çözülmez. */
+  async yukle(ilerle) {
+    const pay = { oda: 0, avatar: 0 }, say = (ad, toplam) => (e) => { pay[ad] = Math.min(1, e.loaded / (e.total || toplam)); ilerle((pay.oda + pay.avatar) / 2); };
+    const [gltf, isik, a] = await Promise.all([
+      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('./assets/oda.glb', say('oda', 9e5)), new THREE.TextureLoader().loadAsync('./assets/oda-isik.webp'), Avatar.yukle('./assets/avatar.glb', say('avatar', 1e6))]);
+    const o = this.oda = odaKur(gltf, isik, this.bolumler);
+    this.esyalar = o.esyalar;
+    const b = this.bolumler.find((x) => x.object === 'avatar');
+    this.ben = { id: b.id, dugme: b.dugme, tur: 'avatar', dokun: new THREE.Vector3(), kalk: 0 };            // Hakkımda: karakterin kendisi
+    [...o.esyalar, this.ben].forEach((e) => {
+      for (const [ne, bu] of [['pointerenter', e], ['pointerleave', null], ['focus', e], ['blur', null]]) e.dugme.addEventListener(ne, () => this.uzerinde(bu));
+    });
+    this.sihir = new Sihir(this.sahne, o);
+    this.sahne.add(o.g);
+    this.avatar = a;
+    a.kok.position.set(o.bilgi.kapi, 0, -2.75);
+    a.kok.rotation.y = a.yon = 0;
     this.sahne.add(a.kok);
     this.kutu = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.85, 4, 12), new THREE.MeshBasicMaterial());
     this.kutu.position.y = 0.62;
     this.kutu.visible = false;
     a.kok.add(this.kutu);
+    Object.assign(this.k, this.cerceve());
     await this.cizer.compileAsync(this.sahne, this.kamera).catch(() => {});
+    this.kare(0.016);
+  }
+
+  /** İlk açılış: kapı açılır, karakter içeri yürür. Yarıda bir eşyaya basılırsa false. */
+  async giris() {
+    const sira = this.sira = (this.sira ?? 0) + 1;
+    this.avatar.ruh = 'mutlu';
+    return await this.yuru(EV, this.onYuz(EV)) && sira === this.sira;
+  }
+
+  /** Karakter dışarıdaysa önce kapıdan geçer. */
+  async yuru(hedef, yuz) {
+    const a = this.avatar, x = this.oda.bilgi.kapi;
+    if (a.yer.z < -1.1) {
+      if (sakin) a.yer.set(x, 0, -0.95);
+      else {
+        this.kapi.hedef = 1;
+        this.sihir.sac(new THREE.Vector3(x, 1.1, -1.35), 26, 0.7, 0.13, undefined, 1.3);
+        const bu = this.sira;
+        if (this.kapi.acik < 0.5) await new Promise((r) => { setTimeout(r, 420); });
+        if (bu !== this.sira || !await a.git(new THREE.Vector3(x, 0, -0.95))) return false;
+      }
+      this.kapi.hedef = 0;
+    }
+    return a.git(hedef, yuz);
   }
 
   boy() {
@@ -105,28 +146,72 @@ export class Dunya {
 
   /** Karakter eşyaya yürür, sırtı bize dönük dokunur, yana çekilip bize döner. Yarıda kesilirse false. */
   async git(id) {
+    if (id === this.ben?.id) return this.tanit();
     const e = this.esyalar.find((x) => x.id === id), a = this.avatar, sira = this.sira = (this.sira ?? 0) + 1, sürer = () => sira === this.sira;
     if (!e) return false;
     this.gidilen = e;
     if (!a) return true;
     a.sus();
+    this.sihir.dagit();
+    for (const o of this.esyalar) o.hedef = 0;
     a.ruh = 'mutlu';
     if (!sakin) {
-      if (!await a.git(e.dur, e.yuz) || !sürer()) return false;
+      if (!await this.yuru(e.dur, e.yuz) || !sürer()) return false;
       a.uzan = e.dokun;
       await a.oynat('Tap', { saniye: 0.6, is: () => { if (sürer()) this.tiklandi(e); } });
       if (!sürer()) return false;
     } else this.tiklandi(e);
     this.anlatan = e;
+    const ucus = sakin ? null : this.sihir.ucur(e, () => this.popupYeri());
     if (!await a.git(e.konus, e.kamera || this.onYuz(e.konus)) || !sürer()) return false;
+    await ucus;
+    if (!sürer()) return false;
     a.ruh = 'sakin';
     return true;
   }
 
+  /** Karaktere basıldı: olduğu yerde el sallar, çevresinden taç yapraklar savrulur ve kendini anlatır. */
+  async tanit() {
+    const e = this.ben, a = this.avatar, sira = this.sira = (this.sira ?? 0) + 1, sürer = () => sira === this.sira;
+    a.sus();
+    this.sihir.dagit();
+    for (const o of this.esyalar) o.hedef = 0;
+    a.ruh = 'mutlu';
+    this.gidilen = null;
+    if (a.yer.distanceTo(EV) > 0.5 && !await this.yuru(EV, 0)) return false;
+    this.anlatan = e;
+    e.dokun.copy(a.yer).setY(0.62);
+    this.tiklandi(e);
+    a.git(a.yer.clone(), 0);
+    a.oynat('Wave');
+    if (!sakin) await this.sihir.ucur(e, () => this.popupYeri());
+    if (!sürer()) return false;
+    a.ruh = 'sakin';
+    return true;
+  }
+
+  x(id) { return this.esyalar.find((e) => e.id === id)?.dur.x ?? this.avatar.yer.x; }
+
   async evine() {
     const sira = this.sira = (this.sira ?? 0) + 1;
     this.gidilen = this.anlatan = null;
-    if (this.avatar && await this.avatar.git(EV, this.onYuz(EV)) && sira === this.sira) this.avatar.ruh = 'sakin';
+    this.sihir?.dagit();
+    for (const o of this.esyalar) o.hedef = 0;
+    if (this.avatar && await this.yuru(EV, this.onYuz(EV)) && sira === this.sira) this.avatar.ruh = 'sakin';
+  }
+
+  topla(id) { const e = this.esyalar.find((x) => x.id === id) ?? this.ben; e.zipla = 0; this.sihir.sac(e.dokun, 30, 0.6, 0.11); }
+
+  /** Pop-up'ın ortası, karakterin biraz önünde bir dünya noktası. */
+  popupYeri() {
+    const c = this.kamera, yan = genis.matches ? 0.42 : 0, v = new THREE.Vector3(yan, genis.matches ? 0 : -0.35, 0.5).unproject(c).sub(c.position).normalize();
+    return v.multiplyScalar(c.position.distanceTo(this.avatar.yer) * 0.86).add(c.position);
+  }
+
+  /** Eşyanın ekrandaki yeri (piksel); pop-up kapanırken oraya döner. */
+  ekranda(id) {
+    const e = this.esyalar.find((x) => x.id === id) ?? this.ben, v = e.dokun.clone().project(this.kamera), b = this.yer.getBoundingClientRect();
+    return { x: b.left + ((v.x + 1) / 2) * b.width, y: b.top + ((1 - v.y) / 2) * b.height };
   }
 
   onYuz(p) { return Math.atan2(kis(this.kaydir - p.x, -1, 1) * 0.35, 5); }
@@ -134,6 +219,9 @@ export class Dunya {
   /** Tıklama efekti: parmak ucunda halkalar ve parıltılar, eşya da zıplar. */
   tiklandi(e) {
     e.zipla = 0;
+    e.hedef = 1;
+    e.saat = 0;
+    this.sihir.sac(e.dokun, 40, 0.75, 0.12);
     this.tik?.();
     const g = new THREE.Group(), renk = [RENK.gul, RENK.tereyag, RENK.nane, RENK.gok, RENK.krem];
     g.position.copy(e.dokun);
@@ -147,12 +235,12 @@ export class Dunya {
   cerceve() {
     const oran = this.kamera.aspect, a = this.avatar?.yer ?? EV;
     if (this.acik) {
-      if (!genis.matches) return { x: a.x, y: 0.9, z: a.z, h: 1.95, aci: this.anlatan?.kamera ?? 0 };
+      if (!genis.matches) return { x: a.x, y: 1.0, z: a.z, h: 2.15, aci: this.anlatan?.kamera ?? 0 };
       const h = 1.75, aci = this.anlatan?.kamera ?? 0, yan = h * oran * 0.24;
       return { x: a.x + yan * Math.cos(aci), y: 0.80, z: a.z - yan * Math.sin(aci), h, aci };
     }
-    if (!genis.matches) return { x: kis(this.kaydir, -1.5, 1.5), y: 1.0, z: 0, h: Math.max(2.5, 2.3 / oran) };
-    return { x: 0, y: 1.06, z: 0, h: Math.max(2.95, 5.15 / oran) };
+    if (!genis.matches) return { x: kis(this.kaydir, -1.5, 1.5), y: 1.0, z: 0, h: Math.max(2.5, 2.0 / oran) };
+    return { x: 0, y: 1.17, z: 0, h: Math.max(3.1, 5.85 / oran) };
   }
 
   ac(acik) { this.acik = acik; this.uzerinde(null); if (acik) return; this.kaydir = genis.matches ? 0 : kis(this.avatar?.yer.x ?? 0, -1.5, 1.5); }
@@ -168,12 +256,18 @@ export class Dunya {
     kamera.lookAt(k.x, k.y, k.z);
     kamera.updateMatrixWorld();
 
+    if (!this.oda) return this.cizer.render(this.sahne, kamera);
+    this.odaKare(dt);
     for (const e of this.esyalar) {
       e.kalk = yaklas(e.kalk, (e === this.secili && !this.acik) || e === this.anlatan ? 1 : 0, 9, dt);
       e.zipla += dt;
       const z = e.zipla < 0.9 ? Math.sin(e.zipla * 17) * Math.exp(-e.zipla * 5.5) : 0, o = e.oynar;
-      if (o && !sakin) { o.position.y = 0.022 * e.kalk + 0.05 * Math.max(0, z); o.scale.set(1 + 0.05 * e.kalk - 0.16 * z, 1 + 0.05 * e.kalk + 0.2 * z, 1 + 0.05 * e.kalk - 0.16 * z); }
-      if (e.doner && !sakin) e.doner.rotation.y += dt * (0.25 + 2.2 * Math.exp(-e.zipla * 1.2));
+      if (o && !sakin) { o.position.y = (e.taban ??= o.position.y) + 0.022 * e.kalk + 0.05 * Math.max(0, z); o.scale.set(1 + 0.05 * e.kalk - 0.16 * z, 1 + 0.05 * e.kalk + 0.2 * z, 1 + 0.05 * e.kalk - 0.16 * z); }
+      // açılma: yaylı hareket, hafifçe aşar
+      e.hiz = (e.hiz ?? 0) + ((e.hedef - e.acik) * 70 - (e.hiz ?? 0) * 11) * dt;
+      e.acik = sakin ? e.hedef : e.acik + e.hiz * dt;
+      e.saat += dt;
+      ACILIS[e.tur](e, e.acik, e.saat, sakin ? 0 : dt);
     }
     this.efektler = this.efektler.filter((f) => {
       f.t += dt;
@@ -185,10 +279,6 @@ export class Dunya {
       f.g.traverse((m) => { m.geometry?.dispose(); m.material?.dispose(); });
       return false;
     });
-    const an = new Date(), [saat, dk] = this.oda.userData.saat;
-    dk.rotation.z = -(an.getMinutes() / 60) * Math.PI * 2;
-    saat.rotation.z = -((an.getHours() % 12) / 12 + an.getMinutes() / 720) * Math.PI * 2;
-
     const a = this.avatar;
     if (a) {
       let bak = null;
@@ -200,17 +290,38 @@ export class Dunya {
       }
       a.kare(dt, bak);
     }
+    this.gunes.target.position.copy(a.yer).setY(0.5);
+    this.gunes.position.set(a.yer.x - 1.3, 4.2, a.yer.z + 3);
+    this.sihir.kare(dt, kamera, this.yer.clientHeight);
     this.cizer.render(this.sahne, kamera);
     this.etiketle();
   }
 
+  /** Kapı, lambalar, saat ve taş kemer. */
+  odaKare(dt) {
+    const { d, bilgi } = this.oda, k = this.kapi, { kamera } = this;
+    this.saat = (this.saat ?? 0) + dt;
+    k.acik = yaklas(k.acik, k.hedef, k.hedef ? 5 : 3, dt);
+    d.kapi_sol.rotation.y = -1.75 * k.acik;
+    d.kapi_sag.rotation.y = 1.75 * k.acik;
+    for (let i = 0; d[`lamba${i}`]; i++) d[`lamba${i}`].rotation.z = d[`ampul${i}`].rotation.z = sakin ? 0 : 0.022 * Math.sin(this.saat * 0.9 + i * 1.7);
+    const an = new Date();
+    d.yelkovan.rotation.z = -(an.getMinutes() / 60) * Math.PI * 2;
+    d.akrep.rotation.z = -((an.getHours() % 12) / 12 + an.getMinutes() / 720) * Math.PI * 2;
+    // kemer ekranın kenarını sarar; yakına gelince açılıp çekilir
+    const kemer = d.kemer, acilan = this.kemerAc = yaklas(this.kemerAc ?? 0, this.acik ? 1 : 0, 3.4, dt), on = kamera.position.z - kemer.position.z, T = Math.tan((kamera.fov * Math.PI) / 360);
+    kemer.visible = genis.matches && acilan < 0.9;
+    kemer.scale.set((on * T * kamera.aspect * 1.0 / bilgi.kemer) * (1 + acilan), ((kamera.position.y + on * Math.tan(Math.atan(T) - Math.atan(0.115))) * 0.985 / 2.36) * (1 + 0.6 * acilan), 1);
+  }
+
   etiketle() {
     const w = this.yer.clientWidth, h = this.yer.clientHeight, v = this.v ??= new THREE.Vector3();
-    if (!this.acik) for (const e of this.esyalar) {
-      v.copy(e.etiket);
+    if (!this.acik && this.ben) for (const e of [...this.esyalar, this.ben]) {
+      if (e === this.ben) v.copy(this.avatar.yer).add(this.yanda ??= new THREE.Vector3(0.44, 0.94, 0.05)); else v.copy(e.etiket);
       v.y += 0.03 * e.kalk;
       v.project(this.kamera);
-      e.dugme.style.setProperty('--x', `${(((v.x + 1) / 2) * w).toFixed(1)}px`);
+      const yari = genis.matches ? (e.en ??= e.dugme.offsetWidth / 2) + 8 : 0;
+      e.dugme.style.setProperty('--x', `${kis(((v.x + 1) / 2) * w, yari, w - yari).toFixed(1)}px`);
       e.dugme.style.setProperty('--y', `${(((1 - v.y) / 2) * h).toFixed(1)}px`);
     }
     const b = this.balon;

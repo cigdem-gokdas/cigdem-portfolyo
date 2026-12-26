@@ -1,6 +1,8 @@
 // Sayfa: içerik, düğmeler, pop-up ve dil. 3B açılamazsa aynı içerik düğmelerle yine gezilir.
 import { sesli } from './voice.js';
 
+const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
   const e = Object.assign(document.createElement(tag), attrs);
@@ -12,6 +14,8 @@ const ARAYUZ = {
   en: { geri: 'Back to the list', kapat: 'Close', dinle: 'Tell me again', git: 'Open project', onceki: 'Previous', sonraki: 'Next', acik: 'Sound on', kapali: 'Sound off', bolumler: 'Sections', yuk: 'Getting the room ready', dil: 'Türkçeye geç' },
 };
 const { body } = document;
+const dunyaModulu = import('./world.js');
+dunyaModulu.catch(() => {});
 
 async function main() {
   const [site, kayitlar] = await Promise.all(['site', 'voice'].map((f) => fetch(`./content/${f}.json`).then((r) => r.json())));
@@ -56,10 +60,13 @@ async function main() {
     ];
   }
   function kapatici() { const k = dugme('×', 'kapat', kapat); k.setAttribute('aria-label', u('kapat')); return k; }
-  function ciz(odakla = true) {
+  function ciz(odakla = true, sayfa = false) {
     const p = $('popup');
+    p.getAnimations().forEach((a) => a.id === 'kapanis' && a.cancel());
     p.hidden = !acikBolum;
     if (!acikBolum) return;
+    p.dataset.tur = acikBolum.object;
+    p.classList.toggle('sayfa', sayfa);
     p.replaceChildren(...icerik(acikBolum, acikOge).filter(Boolean));
     p.setAttribute('aria-label', c(acikOge?.title ?? acikBolum.title));
     p.scrollTop = 0;
@@ -75,6 +82,21 @@ async function main() {
   }
   function kapat() { if (location.hash) history.pushState(null, '', location.pathname + location.search); goster(); }
 
+  /** Pop-up küçülüp çıktığı eşyaya geri döner. */
+  async function kapanis(b) {
+    const p = $('popup');
+    if (dunya && !sakin && !p.hidden) {
+      const k = p.getBoundingClientRect(), h = dunya.ekranda(b.id), t = getComputedStyle(p).transform.replace('none', '');
+      const a = p.animate([{ transform: t, opacity: 1 }, { transform: `translate(${h.x - k.left - k.width / 2}px, ${h.y - k.top - k.height / 2}px) ${t} scale(.04) rotate(-24deg)`, opacity: 0.3 }], { duration: 430, easing: 'cubic-bezier(.55, 0, .85, .5)', fill: 'forwards' });
+      a.id = 'kapanis';
+      await a.finished.catch(() => {});
+      if (acikBolum) return;
+      a.cancel();
+      dunya.topla(b.id);
+    }
+    ciz();
+  }
+
   async function goster() {
     const [bid, oid] = location.hash.slice(1).split('/'), bolum = site.sections.find((x) => x.id === bid) ?? null, oge = bolum?.items?.find((x) => x.id === oid) ?? null;
     const ayni = bolum && bolum === acikBolum;
@@ -83,7 +105,8 @@ async function main() {
     if (!bolum) {
       const eski = acikBolum;
       acikBolum = acikOge = null;
-      ciz();
+      if (eski) await kapanis(eski); else ciz();
+      if (acikBolum || location.hash) return;
       body.classList.remove('acik', 'yolda');
       dunya?.ac(false);
       dunya?.evine();
@@ -92,7 +115,7 @@ async function main() {
     }
     if (ayni) {
       acikOge = oge;
-      ciz();
+      ciz(true, true);
       dunya?.avatar?.oynat(oge ? 'Present' : 'Nod');
       anlat();
       return;
@@ -102,7 +125,7 @@ async function main() {
     body.classList.remove('acik');
     body.classList.add('yolda');
     dunya?.ac(false);
-    if (dunya) { dunya.kaydir = dunya.esyalar.find((e) => e.id === bolum.id).dur.x; if (!await dunya.git(bolum.id)) return; }
+    if (dunya) { dunya.kaydir = dunya.x(bolum.id); if (!await dunya.git(bolum.id)) return; }
     body.classList.remove('yolda');
     body.classList.add('acik');
     acikBolum = bolum;
@@ -118,7 +141,7 @@ async function main() {
     document.documentElement.lang = dil;
     $('ad').textContent = site.name;
     $('rol').textContent = c(site.role);
-    for (const b of site.sections) b.dugme.textContent = c(b.title);
+    for (const b of site.sections) { b.dugme.textContent = c(b.note); const e = dunya && [...dunya.esyalar, dunya.ben].find((x) => x.id === b.id); if (e) e.en = undefined; }
     $('bolumler').setAttribute('aria-label', u('bolumler'));
     $('ses').textContent = ses.acik ? u('acik') : u('kapali');
     $('ses').setAttribute('aria-pressed', ses.acik);
@@ -141,15 +164,14 @@ async function main() {
   yaz();
 
   try {
-    const { Dunya } = await import('./world.js');
-    await document.fonts.load('700 50px "Gabarito Variable"').catch(() => {});
+    const { Dunya } = await dunyaModulu;
+    await Promise.all(['700 50px "Gabarito Variable"', '600 16px "Playpen Sans Variable"'].map((f) => document.fonts.load(f, 'Çğış'))).catch(() => {});
     const d = new Dunya($('sahne'), site.sections, {
       sec: (id) => git(id), tik: () => ses.tik(),
-      dokun: () => { if (acikBolum) return; d.avatar.ruh = 'mutlu'; d.avatar.oynat(Math.random() < 0.5 ? 'Cheer' : 'Wave').then(() => { d.avatar.ruh = 'sakin'; }); ses.soyle('dokun', c(site.say.dokun), dil); },
     });
     d.balon = $('balon');
     body.classList.add('oda');
-    await d.yukle('./assets/avatar.glb', (e) => { if (e.total) $('yuzde').style.transform = `scaleX(${e.loaded / e.total})`; });
+    await d.yukle((oran) => $('yukleniyor').style.setProperty('--p', oran.toFixed(3)));
     dunya = d;
     ses.avatar = d.avatar;
     if (/[?&]test/.test(location.search)) window.dunya = d;
@@ -157,7 +179,7 @@ async function main() {
   $('yukleniyor').classList.add('bitti');
   if (location.hash) goster();
   else if (dunya) {
-    dunya.avatar.ruh = 'mutlu';
+    if (!await dunya.giris()) return;
     dunya.avatar.oynat('Wave').then(() => { dunya.avatar.ruh = 'sakin'; });
     ses.soyle('karsilama', c(site.say.karsilama), dil);
   }

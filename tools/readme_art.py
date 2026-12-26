@@ -3,28 +3,39 @@
 from readme_style import *
 from readmath.maths import Scene, bezier, box, circle, ellipse, polygon, segment
 
+INKS = [*THINGS, PETAL, DEEP]
 
-def desk(t=1):
-    """A desk that fills up: laptop, then mug, then a plant and books."""
-    s = Scene((-1.05, -1.0, 1.05, .95), gap=.03)
-    for x in (-.82, .82): s.put(box(.11, .62, x, -.7, .03), 7, .05)
-    s.put(box(2.0, .14, 0, -.36, .05), 8, .08)
-    s.put(box(.92, .62, -.12, .1, .06), 9, .1); s.put(box(.8, .5, -.12, .11, .03), 10, shade=.6); s.put(box(1.1, .07, -.12, -.25, .03), 9, .05)
-    s.put(circle(.13, -.12, .19), 4, shade=.8); s.put(bezier((-.26, .2), (-.12, .42), (.02, .2), .05, .05), 7, shade=.2); s.put(polygon([(-.38, -.13), (-.3, .03), (-.12, .07), (.06, .03), (.14, -.13)], .03), 0, shade=.5)
-    if t > .3: s.put(ellipse(.1, .11, .8, -.14) - ellipse(.055, .065, .8, -.14), 0, .05); s.put(box(.24, .3, .65, -.13, .04), 0, .12)
-    if t > .6:
-        s.put(box(.26, .2, -.82, -.18, .04), 1, .1)
-        for a, h in ((-.2, .42), (.0, .56), (.18, .4)): s.put(bezier((-.82, -.1), (-.82 + a * .4, .1), (-.82 + a, h), .05, .025), 3, .05)
-    if t > .85:
-        s.put(box(1.0, .08, .42, .52, .02), 8, .05)
-        for i, (c, h) in enumerate(((2, .3), (0, .34), (1, .26), (10, .32))): s.put(box(.11, h, .12 + i * .14, .57 + h / 2, .015), c, .06)
-        s.put(circle(.12, .8, .69), 2, .1)
+
+def room(t=1):
+    """The avatar walks to the crocus armchair and touches it; sparks open at the fingertip."""
+    s = Scene((-1.06, -1.12, 1.18, 1.12), gap=.03)
+    s.put(ellipse(.92, .13, -.02, -.84), 0, .02); s.put(ellipse(.72, .09, -.02, -.84), 6, .02)
+    # çiğdem koltuk
+    for a, b in ((.5, .38), (.76, .9)): s.put(bezier((.63, -.42), (a, -.6), (b, -.86), .1, .06), 3, .05)
+    for x, y, rx, ry in ((.4, -.02, .15, .33), (.88, -.02, .15, .33)): s.put(ellipse(rx, ry, x, y), 12, .08)
+    s.put(ellipse(.2, .42, .64, .08), 11, .1)
+    for x in (.36, .92): s.put(ellipse(.21, .1, x, -.34), 11, .07)
+    s.put(ellipse(.27, .13, .64, -.33), 1, .1); s.put(ellipse(.24, .08, .64, -.45), 11, .07)
+    # avatar
+    x = -.95 + .6 * min(1, t / .75); v = math.sin(t * 9) * .07 * (t < .75)
+    s.put(ellipse(.33, .38, x, .36), 7, .05); s.put(box(.6, .52, x, .1, .14), 7, .06)
+    for d, k in ((-.1, v), (.1, -v)): s.put(segment(x + d, -.38, x + d + k, -.6, .13), 5, .05); s.put(box(.13, .26, x + d + k * 1.2, -.72, .05), 7, shade=.12)
+    s.put(polygon([(x - .13, .0), (x + .13, .0), (x + .31, -.42), (x - .31, -.42)], .05), 9, .12)
+    if t > .8: s.put(segment(x + .14, -.12, x + .5, .0, .14), 9, .08); s.put(segment(x + .52, .005, x + .7, .06, .075), 4, .08)
+    else: s.put(circle(.045, x + .3, -.44), 4, .06)
+    s.put(circle(.045, x - .3, -.44), 4, .06)
+    s.put(ellipse(.235, .27, x, .29), 4, .12)
+    s.put(bezier((x, .6), (x - .27, .56), (x - .25, .2), .09, .05), 7, .08); s.put(bezier((x, .6), (x + .27, .56), (x + .25, .2), .09, .05), 7, .08)
+    for d in (-.095, .095): s.put(ellipse(.032, .045, x + d, .28), 7, shade=0); s.put(circle(.011, x + d + .012, .298), 6, shade=1)
+    s.put(bezier((x - .07, .165), (x, .115), (x + .07, .165), .03, .03), 0, shade=.1)
+    if t > .95:
+        for a in range(8): c, q = math.cos(a * math.pi / 4 + .2), math.sin(a * math.pi / 4 + .2); s.put(segment(.38 + .1 * c, .07 + .11 * q, .38 + .17 * c, .07 + .17 * q, .024), (0, 1, 2, 10)[a % 4], shade=.1)
     return s
 
 
-save(hero("Portfolyom", "Masama gel, eşyalara dokun. Avatarım anlatsın.", desk, "tarayıcıda, kurulum yok", frames=5), "hero", (860, 300), (440, 480),
-     "Portfolyom. Masama gel, eşyalara dokun, avatarım anlatsın. Tarayıcıda, kurulum yok. Noktalardan bir masa: ekranında bir yüz olan dizüstü, kupa, bitki ve raftaki kitaplar.")
-pic("docs/masa.jpg", "masa", "Sitenin kendisi: pastel bir odada masanın arkasında 3B avatar, raflarda her bölüm için bir eşya")
-save(architecture({"c": ("book", "İçerik", "site.json, lines.json", 0, 0), "m": ("gear", "Sayfa", "main.js", 1, 0), "s": ("cube", "3B sahne", "stage.js, Three.js", 2, 0), "a": ("face", "Avatar", "photo2avatar", 3, 0), "o": ("house", "Raftaki eşyalar", "objects.js", 2, 1), "v": ("sound", "Konuşma", "voice.js", 3, 1), "b": ("phone", "Düğmeler", "telefonda, 3B yoksa", 1, 1)},
-                  [("c", "m"), ("m", "s"), ("s", "a"), ("o", "s"), ("v", "a"), ("m", "b")]), "mimari", (860, 330), (440, 560),
-     "İçerik JSON dosyalarından main.js'e gelir. Sayfa, Three.js ile 3B sahneyi kurar; sahnede raftaki eşyalar ve photo2avatar ile yapılmış avatar durur, konuşmayı voice.js yürütür. Telefonda ya da 3B yoksa aynı bölümler düğmelerle açılır.")
+save(hero("Portfolyom", "Bir oda. Eşyaya bas, avatarım yürüyüp dokunsun ve anlatsın.", room, "Türkçe ve İngilizce konuşur", frames=7, inks=INKS), "hero", (860, 300), (440, 500),
+     "Portfolyom. Bir oda. Eşyaya bas, avatarım yürüyüp dokunsun ve anlatsın. Türkçe ve İngilizce konuşur. Noktalardan bir çizim: koyu dalgalı saçlı, gri pançolu avatar mor bir çiğdem koltuğa dokunuyor.")
+save(architecture({"c": ("book", "İçerik", "site.json", 0, 0), "m": ("gear", "Sayfa", "main.js", 1, 0), "o": ("house", "Oda", "world.js, magic.js", 2, 0), "a": ("face", "Avatar", "avatar.js, .glb", 3, 0),
+                   "k": ("chat", "voice2avatar", "tools/voice", 1, 1), "v": ("sound", "Ses", "voice.js", 2, 1), "b": ("cube", "Blender", "tools/room, avatar", 3, 1)},
+                  [("c", "m"), ("m", "o"), ("o", "a"), ("k", "v"), ("v", "a"), ("b", "a")]), "mimari", (860, 330), (440, 560),
+     "İçerik site.json'dan main.js'e gelir. Sayfa, world.js ile odayı kurar, magic.js geçişleri oynatır, avatar.js karakteri yürütür. Oda da karakter de Blender betikleriyle üretilir. Sesi voice.js çalar; kayıtları voice2avatar üretir.")

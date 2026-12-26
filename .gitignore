@@ -7,3 +7,4 @@ tools/avatar/hunyuan/shape_raw.glb
 tools/avatar/hunyuan/bust_face.glb
 tools/avatar/hunyuan/*.blend
 __pycache__/
+tools/room/out/

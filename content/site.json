@@ -2,14 +2,13 @@
   "name": "Çiğdem Gökdaş",
   "role": {"tr": "Matematik öğrencisi · Yapay zekâ ve yazılım geliştirme", "en": "Mathematics student · AI and software development"},
   "say": {
-    "karsilama": {"tr": "Merhaba, ben Çiğdem. Odama hoş geldin! Bir eşyaya bas, gidip sana anlatayım.", "en": "Hi, I'm Çiğdem. Welcome to my room! Pick something and I'll walk over and tell you about it."},
-    "dokun": {"tr": "Buradayım! Odadaki eşyalardan birine basabilirsin.", "en": "I'm right here! You can press anything in the room."}
+    "karsilama": {"tr": "Merhaba, ben Çiğdem. Odama hoş geldin! Beni tanımak istersen bana, gerisi için eşyalara dokun.", "en": "Hi, I'm Çiğdem. Welcome to my room! Tap me to get to know me, or tap anything else and I'll tell you about it."}
   },
   "sections": [
     {
-      "id": "hakkimda", "object": "crocus",
+      "id": "hakkimda", "object": "avatar", "note": {"tr": "Ben kimim?", "en": "Who am I?"},
       "title": {"tr": "Hakkımda", "en": "About me"},
-      "say": {"tr": "Bu çiçek bir çiğdem, yani adım. İstanbul'da matematik okuyorum. Yapay zekâ ajanları ve mobil uygulamalar geliştiriyorum.", "en": "This flower is a crocus. In Turkish it is called çiğdem, just like me. I study mathematics in Istanbul, and I build AI agents and mobile apps."},
+      "say": {"tr": "Ben Çiğdem. Adım bir çiçekten geliyor, odamdaki koltuklar da o çiçek! İstanbul'da matematik okuyorum. Yapay zekâ ajanları ve mobil uygulamalar geliştiriyorum.", "en": "I'm Çiğdem. My name is the Turkish word for crocus, the flower my armchairs are made of! I study mathematics in Istanbul, and I build AI agents and mobile apps."},
       "text": {"tr": "Matematik öğrencisiyim. Yapay zekâ ajanları ve mobil uygulamalar geliştiriyorum.", "en": "I am a mathematics student. I build AI agents and mobile apps."},
       "facts": [
         {"k": {"tr": "Yer", "en": "Based in"}, "v": {"tr": "İstanbul", "en": "Istanbul"}},
@@ -19,7 +18,7 @@
       ]
     },
     {
-      "id": "projeler", "object": "desk",
+      "id": "projeler", "object": "desk", "note": {"tr": "Projelerim", "en": "My projects"},
       "title": {"tr": "Projeler", "en": "Projects"},
       "say": {"tr": "Projelerimi bu masada geliştiriyorum. Birini seç, anlatayım.", "en": "This is the desk where I build my projects. Pick one and I'll tell you about it."},
       "items": [
@@ -74,7 +73,7 @@
       ]
     },
     {
-      "id": "deneyim", "object": "briefcase",
+      "id": "deneyim", "object": "briefcase", "note": {"tr": "İş deneyimlerim", "en": "My work experience"},
       "title": {"tr": "Deneyim", "en": "Experience"},
       "say": {"tr": "Çantamda iş deneyimlerim var. Hangisini anlatayım?", "en": "My work experience is in this bag. Which one would you like to hear about?"},
       "items": [
@@ -100,7 +99,7 @@
       ]
     },
     {
-      "id": "egitim", "object": "books",
+      "id": "egitim", "object": "books", "note": {"tr": "Eğitim bilgilerim", "en": "My education"},
       "title": {"tr": "Eğitim", "en": "Education"},
       "say": {"tr": "Bilgisayar mühendisliğinden matematiğe uzanan bir yolum var. Kitaplığımda hepsi duruyor.", "en": "My path goes from computer engineering to mathematics. It is all here on my bookshelf."},
       "items": [
@@ -122,7 +121,7 @@
       ]
     },
     {
-      "id": "hackathonlar", "object": "trophy",
+      "id": "hackathonlar", "object": "trophy", "note": {"tr": "Hackathonlarım", "en": "My hackathons"},
       "title": {"tr": "Hackathonlar", "en": "Hackathons"},
       "say": {"tr": "Hackathonları çok seviyorum! Kupalardan birini seç, hikâyesini anlatayım.", "en": "I love hackathons! Pick one and I'll tell you its story."},
       "items": [
@@ -158,7 +157,7 @@
       ]
     },
     {
-      "id": "acik-kaynak", "object": "globe",
+      "id": "acik-kaynak", "object": "globe", "note": {"tr": "Açık kaynak katkılarım", "en": "My open source work"},
       "title": {"tr": "Açık Kaynak", "en": "Open Source"},
       "say": {"tr": "Yazdıklarımı dünyayla paylaşmayı seviyorum. Bunlar açık kaynak işlerim.", "en": "I like to share what I make with the world. These are my open source works."},
       "items": [
@@ -201,7 +200,7 @@
       ]
     },
     {
-      "id": "yetenekler", "object": "blocks",
+      "id": "yetenekler", "object": "blocks", "note": {"tr": "Yeteneklerim", "en": "My skills"},
       "title": {"tr": "Yetenekler", "en": "Tech Stack"},
       "say": {"tr": "Bunlar yapı taşlarım. Python, TypeScript, Dart ve Go ile yazıyorum, yapay zekâ ajanları kuruyorum.", "en": "These are my building blocks. I write in Python, TypeScript, Dart and Go, and I build AI agents."},
       "groups": [
@@ -214,7 +213,7 @@
       ]
     },
     {
-      "id": "iletisim", "object": "mailbox",
+      "id": "iletisim", "object": "mailbox", "note": {"tr": "İletişim bilgilerim", "en": "How to reach me"},
       "title": {"tr": "İletişim", "en": "Contact"},
       "say": {"tr": "Bana buradan ulaşabilirsin. Mektubunu bekliyorum!", "en": "You can reach me here. I'm looking forward to your letter!"},
       "links": [

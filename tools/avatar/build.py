@@ -31,7 +31,7 @@ for p in parts:
 for n, (a, b, r, up) in bones.items():
     if n.endswith("Eye") or n.startswith("Hair"):
         bones[n] = ((a - PIV) * BIG + PIV, (b - PIV) * BIG + PIV, r, up)
-for n, k in {"Poncho": .42, "Trousers": .3, "Boots": .75, "Soles": .5, "Shirt": .25, "Neck": .5, "Stitch": 1}.items():
+for n, k in {"Hair": .5, "HandL": .42, "HandR": .42, "Poncho": .28, "Trousers": .3, "Boots": .4, "Soles": .3, "Shirt": .25, "Neck": .5, "Stitch": .6}.items():
     if k < 1:
         o = bpy.data.objects[n]
         o.modifiers.new("d", "DECIMATE").ratio = k
