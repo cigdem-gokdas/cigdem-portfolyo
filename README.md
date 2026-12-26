@@ -2,18 +2,41 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
-    <img src="art/hero-light.svg" width="860" alt="Portfolyom. Masama gel, eşyalara dokun, avatarım anlatsın. Tarayıcıda, kurulum yok. Noktalardan bir masa: ekranında bir yüz olan dizüstü, kupa, bitki ve raftaki kitaplar.">
+    <img src="art/hero-light.svg" width="860" alt="Portfolyom. Bir oda. Eşyaya bas, avatarım yürüyüp dokunsun ve anlatsın. Türkçe ve İngilizce konuşur. Noktalardan bir çizim: gri pançolu, uzun saçlı küçük karakter mor bir çiğdem koltuğa dokunuyor.">
 </picture>
 
 # Çiğdem Gökdaş: portfolyo
 
 **[Siteyi aç](https://cigdem-gokdas.github.io/cigdem-portfolyo/)**
 
-Pastel, üç boyutlu bir çalışma köşesi. Dizüstü projelerimi, kupa hackathonları, çanta iş deneyimimi açar. Bir eşyaya basınca raflar çekilir ve avatarım o bölümü anlatır.
+CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer. Bir eşyaya basınca oraya yürür, dokunur, bize döner ve o bölümü anlatır.
 
-<img src="docs/masa.jpg" width="860" alt="Sitenin kendisi: pastel bir odada masanın arkasında 3B avatar, raflarda her bölüm için bir eşya">
+<img src="docs/oda.jpg" width="860" alt="Pembe ve ahşap tonlarında 3B oda: sarmaşıklar, ışıklar, orman gören pencere, çiğdem koltuklar ve kapının önünde selam veren avatar">
+
+*İlk açılış. Eşyaların üstündeki notlar ne çıkacağını söyler.*
+
+<img src="docs/yildizlar.jpg" width="424" alt="Kupadan yıldızlar çıkıyor, avatar yana yürüyor"> <img src="docs/hackathonlar.jpg" width="424" alt="Avatar hackathonları anlatıyor, yanında hackathon listesi açık">
+
+*Kupaya basınca yıldızlar uçar ve hackathon listesine dönüşür.*
+
+## Odada ne var?
+
+| Eşya | İçinden çıkan |
+|---|---|
+| Avatarım | kendimi tanıtırım |
+| Dizüstü | projelerim |
+| Kitaplık | eğitim bilgilerim |
+| Çanta | iş deneyimlerim |
+| Kupa | hackathonlarım |
+| Dünya küresi | açık kaynak katkılarım |
+| Küpler | yeteneklerim |
+| Posta kutusu | iletişim bilgilerim |
+
+Site Türkçe ve İngilizcedir. Telefonda da çalışır: dik tutunca oda parmakla kayar, yan çevirince tamamı görünür. 3B açılamazsa aynı bölümler düğmelerle gezilir.
 
 ## Çalıştır
+
+Python 3 ve güncel bir tarayıcı yeter.
 
 ```bash
 git clone https://github.com/cigdem-gokdas/cigdem-portfolyo.git
@@ -21,7 +44,7 @@ cd cigdem-portfolyo
 python3 -m http.server 8765
 ```
 
-Sonra <http://localhost:8765> adresini aç. Derleme adımı yok. Three.js ve yazı tipleri internetten geldiği için ilk açılışta bağlantı gerekir.
+Sonra <http://localhost:8765> adresini aç: kapı açılmalı, avatar içeri yürümeli. Derleme adımı yok. Three.js ve yazı tipleri internetten geldiği için bağlantı gerekir.
 
 ## Mimari
 
@@ -29,32 +52,42 @@ Sonra <http://localhost:8765> adresini aç. Derleme adımı yok. Three.js ve yaz
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/mimari-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="art/mimari-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="art/mimari-dark.svg">
-    <img src="art/mimari-light.svg" width="860" alt="İçerik JSON dosyalarından main.js&#x27;e gelir. Sayfa, Three.js ile 3B sahneyi kurar; sahnede raftaki eşyalar ve photo2avatar ile yapılmış avatar durur, konuşmayı voice.js yürütür. Telefonda ya da 3B yoksa aynı bölümler düğmelerle açılır.">
+    <img src="art/mimari-light.svg" width="860" alt="İçerik site.json dosyasından main.js sayfasına gelir. Sayfa world.js ile odayı kurar, magic.js geçişleri oynatır, avatar.js karakteri yürütür. voice2avatar kayıtlarını voice.js çalar. Oda ve karakter Blender betikleriyle üretilir.">
 </picture>
 
-3B açılamazsa site bozulmaz: aynı bölümler düğmelerle açılır.
-
-## Kendi içeriğini koy
-
-| Ne değişecek? | Nerede? |
+| Klasör | İçinde |
 |---|---|
-| Ad, bağlantılar, bölümler | `content/site.json`; bölümün `type` alanı raftaki eşyayı seçer |
-| Avatarın sözleri | `content/lines.json` |
-| Ses | `assets/voice/<id>.mp3` ekle, o satıra `"voice": true` yaz |
-| Avatar | `assets/avatar.glb`; [photo2avatar](https://github.com/cigdem-gokdas/photo2avatar) ile bir fotoğraftan yapılır |
-| Eşyalar | `src/objects.js` |
+| `content` | sitenin bütün metinleri ve hangi cümlenin ses kaydı olduğu |
+| `src` | sayfa, oda, geçişler, avatar, ses ve dudaklar |
+| `assets` | sıkıştırılmış oda, ışığı ve avatar |
+| `tools/room`, `tools/avatar` | ikisini de üreten Blender betikleri |
+| `tools/voice` | cümleleri voice2avatar ile seslendiren betik |
 
-Ses kaydı olmayan satırda avatar dudaklarını oynatır, söz altyazıda görünür. Tarayıcılar ilk tıklamadan önce ses çalmadığı için karşılama cümlesi hep altyazıdır.
+## Ses
+
+Kaydı olan cümle [voice2avatar](https://github.com/cigdem-gokdas/voice2avatar) ile üretilmiş sesle çalınır, dudaklar kaydı izler. Kaydı olmayanı tarayıcının kendi sesi okur. Sesi üretmek NVIDIA ekran kartı ister. Kartın yoksa [Colab defteri](tools/voice/colab.ipynb) aynı işi 15-30 saniyelik bir kayıtla yapar. Yalnız kendi sesini ya da sahibinden izin aldığın bir sesi kullan.
+
+## Kendine uyarla
+
+| Ne değişecek? | Nasıl? |
+|---|---|
+| Ad, metinler, bağlantılar | `content/site.json` |
+| Oda | `tools/room/build.py`, sonra `tools/room/make.sh` |
+| Avatar | `tools/avatar` içindeki betikler, sonra `tools/avatar/make.sh` |
+
+Son ikisi Blender ve Node.js ister. Odanın ışığını yeniden hesaplamak M3 işlemcili bir Mac'te dört dakika sürdü.
 
 ## Teknolojiler
 
 | Bölüm | Teknoloji | Burada ne yapıyor? |
 |---|---|---|
-| Sayfa | HTML, CSS, JavaScript modülleri | bölümler, adres çubuğu, içerik |
-| 3B | Three.js | oda, eşyalar, kamera |
-| Avatar | photo2avatar oynatıcısı | konuşma, göz kırpma, hareket |
-| Yazı | Gabarito, Figtree | başlık ve metin |
+| Sayfa | HTML, CSS, JavaScript modülleri | bölümler, adresler, pencereler |
+| 3B | Three.js 0.186 | oda, kamera, uçan parçalar |
+| Modeller | Blender, Python | odayı ve avatarı kodla kurar, ışığı pişirir |
+| Boyut | glTF Transform, meshopt | oda, ışığı ve avatar birlikte 2,4 MB |
+| Ses | voice2avatar, Web Speech | kayıtlar ve tarayıcı sesi |
+| Yazı | Gabarito, Figtree, Playpen Sans | başlık, metin, notlar |
 
 ## Lisanslar
 
-Three.js ve photo2avatar oynatıcısı MIT, yazı tipleri SIL Open Font License 1.1. Sitenin kendisi için henüz bir lisans seçilmedi.
+Three.js ve dudak kodu MIT, yazı tipleri SIL Open Font License 1.1. Sitenin kendisi için henüz bir lisans seçilmedi.

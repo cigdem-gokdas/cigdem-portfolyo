@@ -178,7 +178,7 @@ async function main() {
     dunya = d;
     ses.avatar = d.avatar;
     if (/[?&]test/.test(location.search)) window.dunya = d;
-  } catch (e) { console.warn('3B oda açılamadı', e); }
+  } catch (e) { body.classList.remove('oda'); console.warn('3B oda açılamadı', e); }
   $('yukleniyor').classList.add('bitti');
   if (location.hash) goster();
   else if (dunya) {
