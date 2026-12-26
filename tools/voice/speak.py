@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[2]
-OKUNUS = json.loads(Path(__file__).with_name("okunus.json").read_text("utf-8"))
+OKUNUS = json.loads((KOK / "content/okunus.json").read_text("utf-8"))
 INGILIZCE = "(native American English accent, natural and friendly)"
 
 

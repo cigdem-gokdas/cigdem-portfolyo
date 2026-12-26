@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { LipTrack, listen, place, split } from './vendor/photo2avatar/lips.js';
+import { DudakIzi, dinle, hizala, kelimeler, yerlestir } from './dudak.js';
 
 const HIZ = 0.59;                                            // m/s: Walk klibinin kendi hızı (tools/avatar/motions.py, STEP)
 const KOSAR = 2.05;                                          // klip bu kadar hızlı oynar
@@ -99,13 +99,14 @@ export class Avatar {
   // --- konuşma -------------------------------------------------------------------------------------------
   get ses() { return this.sesBaglami ??= new AudioContext(); }
 
-  /** ses: AudioBuffer; yoksa tarayıcının sesi; sessiz: yalnız dudaklar. */
-  soyle(metin, { dil, ses = null, sessiz = false }) {
+  /** ses: AudioBuffer, okunan: kayıtta söylenen metin; yoksa tarayıcının sesi; sessiz: yalnız dudaklar. */
+  soyle(metin, { dil, ses = null, sessiz = false, okunan = metin }) {
     this.sus();
-    const liste = split(metin, dil);
+    const liste = kelimeler(ses ? okunan : metin, dil);
     let duyulan = null;
-    if (ses) { duyulan = listen(ses.getChannelData(0), ses.sampleRate); place(liste, ses.duration, duyulan.spans); } else place(liste);
-    const is = this.is = { iz: new LipTrack(liste, duyulan?.loud), liste, t: 0, calis: false, kay: 0, vurgu: this.vurgular(liste), el: Math.random() < 0.5 ? 'Talk1' : 'Talk2' };
+    yerlestir(liste);
+    if (ses) { duyulan = dinle(ses.getChannelData(0), ses.sampleRate); hizala(liste, duyulan); }
+    const is = this.is = { iz: new DudakIzi(liste, duyulan?.ses), liste, t: 0, calis: false, kay: 0, vurgu: this.vurgular(liste), el: Math.random() < 0.5 ? 'Talk1' : 'Talk2' };
     const bitti = new Promise((r) => { is.bitti = r; });
     if (ses) {
       const c = this.ses, k = is.kaynak = c.createBufferSource();
@@ -160,7 +161,7 @@ export class Avatar {
     const out = [];
     let son = -1;
     for (const w of liste) {
-      if (w.start - son < 0.8 || w.phones.length < 3 || Math.random() < 0.3) continue;
+      if (w.start - son < 0.8 || w.sekil.length < 3 || Math.random() < 0.3) continue;
       out.push([w.start, (w.end - w.start) * 0.5 + 0.28, 4 + 4 * Math.random(), (Math.random() - 0.5) * 7]);
       son = w.start;
     }
@@ -247,7 +248,7 @@ export class Avatar {
     if (is?.calis) {
       if (is.zaman) is.t = is.zaman(); else { const s = kis(is.kay, -0.6 * dt, 2 * dt); is.t += dt + s; is.kay -= s; }
       ist.mouthSmile *= 0.55;
-      Object.assign(ist, is.iz.at(is.t));
+      Object.assign(ist, is.iz.at(is.t + 0.03));                  // yüzün yumuşatması kadar önden
       for (const [b, u, d, y] of is.vurgu) { const x = (is.t - b) / u; if (x > 0 && x < 1) { const k = Math.sin(Math.PI * x) ** 2; egik += d * k; yan += y * k; ist.browInnerUp = (ist.browInnerUp ?? 0) + k * 0.3; } }
       if (is.t > is.iz.end) this.sus();
     }
@@ -274,7 +275,7 @@ export class Avatar {
     for (const e of [LeftEye, RightEye]) this.cevir(e, g.x, g.y, 0, true);
     for (const ad of this.anahtar) {
       const v = kis(ist[ad] ?? 0, 0, 1), eski = this.yuz[ad] ?? 0;
-      this.yuz[ad] = ad.startsWith('eyeBlink') ? kapak * (1 - 0.18 * (this.yuz.eyeSquint ?? 0)) : yaklas(eski, v, ad.startsWith('viseme') ? 34 : 9, dt);
+      this.yuz[ad] = ad.startsWith('eyeBlink') ? kapak * (1 - 0.18 * (this.yuz.eyeSquint ?? 0)) : yaklas(eski, v, ad.startsWith('viseme') ? 38 : 9, dt);
     }
     for (const m of this.yuzler) for (const ad in m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary[ad]] = this.yuz[ad];
   }

@@ -21,10 +21,10 @@ const dunyaModulu = dene((kalan) => import(kalan === 2 ? './world.js' : `./world
 dunyaModulu.catch(() => {});
 
 async function main() {
-  const [site, kayitlar] = await Promise.all(['site', 'voice'].map((f) => dene(() => fetch(`./content/${f}.json`).then((r) => r.json()))));
+  const [site, kayitlar, okunus] = await Promise.all(['site', 'voice', 'okunus'].map((f) => dene(() => fetch(`./content/${f}.json`).then((r) => r.json()))));
   let dil = localStorage.getItem('dil') ?? (navigator.language?.startsWith('tr') ? 'tr' : 'en');
   const c = (x) => (x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? x[dil] ?? '' : x), u = (k) => ARAYUZ[dil][k];
-  const ses = sesli($('balon'), kayitlar);
+  const ses = sesli($('balon'), kayitlar, okunus);
   let dunya = null, acikBolum = null, acikOge = null, icerden = false;
 
   let kabuk = null;                                          // pencerenin doğduğu şekil

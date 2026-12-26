@@ -1,7 +1,9 @@
 // Karakterin sesi. Sıra: voice2avatar kaydı (assets/voice/<dil>/<id>.mp3), yoksa tarayıcının sesi, o da yoksa sessiz dudaklar.
+import { okunan } from './dudak.js';
+
 const KARAKTER = 62, EN_AZ = 1800;                           // ms: karakter yoksa balonun ekranda kalma süresi
 
-export function sesli(balon, kayitlar) {
+export function sesli(balon, kayitlar, okunus = {}) {
   let sira = 0;
   const depo = new Map();
   const v = {
@@ -28,7 +30,7 @@ export function sesli(balon, kayitlar) {
         if (benim !== sira) return;
       }
       const sure = new Promise((r) => { setTimeout(r, Math.max(EN_AZ, metin.length * KARAKTER)); });
-      if (v.avatar) { const s = v.avatar.soyle(metin, { dil, ses, sessiz: !izin }); await (izin ? s : Promise.all([s, sure])); } else await sure;
+      if (v.avatar) { const s = v.avatar.soyle(metin, { dil, ses, sessiz: !izin, okunan: okunan(metin, okunus[dil]) }); await (izin ? s : Promise.all([s, sure])); } else await sure;
       if (benim === sira) balon.hidden = true;
     },
   };
