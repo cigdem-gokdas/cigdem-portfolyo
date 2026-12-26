@@ -9,7 +9,7 @@
 
 **[Siteyi aç](https://cigdem-gokdas.github.io/cigdem-portfolyo/)**
 
-CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer. Bir eşyaya basınca oraya yürür, dokunur, bize döner ve o bölümü anlatır.
+CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer. Bir eşyaya basınca oraya yürür, onunla bir şey yapar, bize döner ve o bölümü anlatır.
 
 <img src="docs/oda.jpg" width="860" alt="Pembe ve ahşap tonlarında 3B oda: sarmaşıklar, ışıklar, orman gören pencere, çiğdem koltuklar ve kapının önünde selam veren avatar">
 
@@ -21,16 +21,16 @@ CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer
 
 ## Odada ne var?
 
-| Eşya | İçinden çıkan |
-|---|---|
-| Avatarım | kendimi tanıtırım |
-| Dizüstü | projelerim |
-| Kitaplık | eğitim bilgilerim |
-| Çanta | iş deneyimlerim |
-| Kupa | hackathonlarım |
-| Dünya küresi | açık kaynak katkılarım |
-| Küpler | yeteneklerim |
-| Posta kutusu | iletişim bilgilerim |
+| Eşya | Avatarım ne yapıyor? | Ne açılıyor? |
+|---|---|---|
+| Avatarım | el sallar | kendimi tanıtırım |
+| Dizüstü | klavyede yazar | projelerim |
+| Kitaplık | raftan kitap çeker | eğitim bilgilerim |
+| Çanta | kapağını açar | iş deneyimlerim |
+| Kupa | iki eliyle kaldırır | hackathonlarım |
+| Dünya küresi | döndürür | açık kaynak katkılarım |
+| Küpler | devirir | yeteneklerim |
+| Posta kutusu | kapağını indirir | iletişim bilgilerim |
 
 Site Türkçe ve İngilizcedir. Telefonda da çalışır: dik tutunca oda parmakla kayar, yan çevirince tamamı görünür. 3B açılamazsa aynı bölümler düğmelerle gezilir.
 
@@ -58,7 +58,7 @@ Sonra <http://localhost:8765> adresini aç: kapı açılmalı, avatar içeri yü
 | Klasör | İçinde |
 |---|---|
 | `content` | sitenin bütün metinleri ve hangi cümlenin ses kaydı olduğu |
-| `src` | sayfa, oda, geçişler, avatar, ses ve dudaklar |
+| `src` | sayfa, oda, geçişler, avatar, eşyalarla yaptığı hareketler, ses ve dudaklar |
 | `assets` | sıkıştırılmış oda, ışığı ve avatar |
 | `tools/room`, `tools/avatar` | ikisini de üreten Blender betikleri |
 | `tools/voice` | cümleleri voice2avatar ile seslendiren betik |

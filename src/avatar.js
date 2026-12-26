@@ -87,6 +87,14 @@ export class Avatar {
     });
   }
 
+  /** Bir eşyayla iş yapar (hareket.js); is: h.an saniyesinde çağrılır. */
+  yap(h, is) {
+    const bitti = this.oynat('Tap');
+    Object.assign(this.tek, { h, t: 0, an: is });
+    this.tek.k.paused = true;
+    return bitti;
+  }
+
   /** Yürü; varınca çözülür. yuz: varınca bakılacak yön (radyan). */
   git(hedef, yuz = null) {
     this.varis?.(false);
@@ -94,7 +102,7 @@ export class Avatar {
     return new Promise((r) => { this.yol = { hedef: hedef.clone(), yuz }; this.varis = (oldu) => { this.varis = null; this.yol = null; r(oldu); }; });
   }
 
-  dur() { this.varis?.(false); this.sus(); this.uzan = null; }
+  dur() { this.varis?.(false); this.sus(); }
 
   // --- konuşma -------------------------------------------------------------------------------------------
   get ses() { return this.sesBaglami ??= new AudioContext(); }
@@ -209,6 +217,12 @@ export class Avatar {
     const t = this.tek;
     this.tekAgirlik = yaklas(this.tekAgirlik, t ? 1 : 0, 14, dt);
     if (t) {
+      if (t.h) {                                             // kol önde bekler, iş bitince iner
+        t.t += dt;
+        t.k.time = Math.min(t.t, 0.62) + Math.max(0, t.t - t.h.sure + 0.6);
+        t.eller = t.h.kare(t.t);
+        if (t.an && t.t >= t.h.an) { const is = t.an; t.an = null; is(); }
+      }
       if (t.ani && t.k.time >= t.ani.saniye) { t.ani.is(); t.ani = null; }
       if (t.k.time >= t.sure - 0.12) t.bitir();
     }
@@ -225,19 +239,21 @@ export class Avatar {
     this.karistir.update(dt);
   }
 
-  /** Dokunurken parmak ucunu hedefe taşır (kol için kısa bir CCD). */
+  /** İş yaparken gövdeyi eğer, parmak uçlarını hedeflere taşır (her kol için kısa bir CCD). */
   elUzat() {
-    const u = this.uzan, t = this.tek;
-    if (!u || !t || t.k !== this.klip.Tap) return;
-    const g = yumusa((t.k.time - 0.3) / 0.28) * yumusa((0.98 - t.k.time) / 0.22);
-    if (g <= 0) return;
-    const { RightArm: kol, RightForeArm: on, RightHandIndex2: uc } = this.kemik;
-    const parmak = () => uc.localToWorld(new THREE.Vector3(0, 0.021, 0)), hedef = parmak().lerp(u, g);
-    for (let i = 0; i < 6; i++) for (const b of [on, kol]) {
-      const o = b.getWorldPosition(new THREE.Vector3()), a = parmak().sub(o).normalize(), c = hedef.clone().sub(o).normalize();
-      const q = new THREE.Quaternion().setFromUnitVectors(a, c), ust = b.parent.getWorldQuaternion(new THREE.Quaternion());
-      b.quaternion.premultiply(ust.clone().invert().multiply(q).multiply(ust));
-      b.updateMatrixWorld(true);
+    const t = this.tek, e = t?.h && t.eller;
+    if (!e) return;
+    this.cevir(this.kemik.Spine1, t.h.egil * Math.max(e.sag?.g ?? 0, e.sol?.g ?? 0), 0, 0);
+    for (const [ad, u] of [['Right', e.sag], ['Left', e.sol]]) {
+      if (!u?.g) continue;
+      const kol = this.kemik[`${ad}Arm`], on = this.kemik[`${ad}ForeArm`], uc = this.kemik[`${ad}HandIndex2`];
+      const parmak = () => uc.localToWorld(new THREE.Vector3(0, 0.021, 0)), hedef = parmak().lerp(u.p, u.g);
+      for (let i = 0; i < 7; i++) for (const b of [on, kol]) {
+        const o = b.getWorldPosition(new THREE.Vector3()), a = parmak().sub(o).normalize(), c = hedef.clone().sub(o).normalize();
+        const q = new THREE.Quaternion().setFromUnitVectors(a, c), ust = b.parent.getWorldQuaternion(new THREE.Quaternion());
+        b.quaternion.premultiply(ust.clone().invert().multiply(q).multiply(ust));
+        b.updateMatrixWorld(true);
+      }
     }
   }
 

@@ -8,6 +8,16 @@ const { sin, cos, PI } = Math;
 const Q = new THREE.Quaternion(), V = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
 const don = (n, eksen, aci) => n.quaternion.copy(n.userData.q0).multiply(Q.setFromAxisAngle(eksen, aci));
 
+/** Devrilen blok: nereye düşer (odanın eksenlerinde), kaç çeyrek döner, ne zaman kopar. */
+const DUS = [[-0.03, 0, -0.03, 0, 0.1], [0.03, 0, -0.04, 0, 0.1], [0.03, -0.15, 0.2, 1, 0.12], [-0.18, -0.3, 0.16, 2, 0], [0.05, 0, 0.02, 0, 0.3]];
+const SEK = (x) => (x < 0.6 ? (x / 0.6) ** 2 : 1 - 0.16 * sin((PI * (x - 0.6)) / 0.4));      // düşer, bir kez seker
+function dus(e, k, i, q) {
+  const [x, y, z, ceyrek, bas] = DUS[i], s = kis((q - bas) / (1 - bas), 0, 1), u = 1 - (1 - s) ** 2;
+  V.set(x * u, y * SEK(s) + (ceyrek ? 0.05 * sin(PI * Math.min(1, s * 2)) : 0), z * u);
+  k.position.add(V.applyQuaternion(e.ters ??= k.parent.getWorldQuaternion(new THREE.Quaternion()).invert()));
+  if (ceyrek) k.quaternion.multiply(Q.setFromAxisAngle(X, (ceyrek * u * PI) / 2));
+}
+
 /** p: 0 kapalı, 1 açık (biraz aşabilir); t: açık kaldığı süre. Her eşya kendi işini yapar. */
 export const ACILIS = {
   desk({ d }, p, t) { don(d.ekran, X, -0.14 * p); d.ekran.userData.isik.color.setScalar(1 + p * (0.35 + 0.08 * sin(t * 5))); },
@@ -19,9 +29,11 @@ export const ACILIS = {
     d.kure_ic.scale.setScalar(0.6 + 0.62 * p + 0.04 * p * sin(t * 4));
   },
   briefcase({ d }, p, t) { don(d.canta_kapak, X, -1.75 * p + 0.03 * p * sin(t * 2)); },
-  trophy({ d }, p, t) { const k = d.kupa; k.position.copy(k.userData.p0).y += p * (0.06 + 0.012 * sin(t * 2.6)); don(k, Y, p * 2 * PI + 0.5 * p * sin(t * 0.9)); },
-  blocks({ d }, p, t) {
-    for (let i = 0; i < 5; i++) { const k = d[`kup${i}`], a = i * 1.257 + t * 0.5 * p; k.position.copy(k.userData.p0); k.position.x += p * 0.05 * cos(a); k.position.z += p * 0.05 * sin(a); k.position.y += p * (0.035 + 0.03 * i + 0.014 * sin(t * 2.2 + i)); don(k, Y, p * (0.5 * sin(t * 0.7 + i) + (i % 2 ? PI / 2 : -PI / 2))); }
+  trophy(e, p, t, dt) { const k = e.d.kupa; if (!e.tutulu) e.kaldir = (e.kaldir ?? 0) * Math.exp(-2.5 * dt); k.position.copy(k.userData.p0).y += (e.kaldir ?? 0) + p * (0.06 + 0.012 * sin(t * 2.6)); don(k, Y, p * 2 * PI + 0.5 * p * sin(t * 0.9)); },
+  blocks(e, p, t, dt) {
+    const { d } = e;
+    if (!e.tutulu) e.devrik = Math.max(0, (e.devrik ?? 0) - 2.2 * dt);
+    for (let i = 0; i < 5; i++) { const k = d[`kup${i}`], a = i * 1.257 + t * 0.5 * p; k.position.copy(k.userData.p0); k.position.x += p * 0.05 * cos(a); k.position.z += p * 0.05 * sin(a); k.position.y += p * (0.035 + 0.03 * i + 0.014 * sin(t * 2.2 + i)); don(k, Y, p * (0.5 * sin(t * 0.7 + i) + (i % 2 ? PI / 2 : -PI / 2))); if (e.devrik) dus(e, k, i, e.devrik); }
   },
   mailbox({ d }, p) { don(d.kutu_kapak, X, 1.95 * p); },
 };
@@ -93,25 +105,28 @@ export class Sihir {
     }
   }
 
+  /** Elde tutulan kapalı kitap. */
+  kitap() { const g = new THREE.Group(), kanat = [this.model.kitap_sol.clone(), this.model.kitap_sag.clone()]; g.add(...kanat); this.sahne.add(g); return { g, kanat }; }
+
   /** Eşyanın içinden parçalar çıkar, kıvrılarak hedefe uçar. hedef(): dünya noktası (kamera oynadıkça değişir).
    *  vardi(kaçıncı, toplam, parça): her parça varınca; tek parça küçülmeden, olduğu boyda teslim edilir. */
   ucur(e, hedef, vardi, sure = 1.45) {
     const u = UCAN[e.tur], kap = [];
     for (let i = 0; i < u.kac; i++) {
-      const g = new THREE.Group();
+      const elde = e.elde, g = elde ?? new THREE.Group();
       let kanat;
-      if (u.ne === 'kitap') { kanat = [this.model.kitap_sol.clone(), this.model.kitap_sag.clone()]; g.add(...kanat); } else {
+      if (elde) { kanat = [...elde.children]; e.elde = null; } else if (u.ne === 'kitap') { kanat = [this.model.kitap_sol.clone(), this.model.kitap_sag.clone()]; g.add(...kanat); } else {
         const m = this.model[u.ne].clone();
         const r = u.ne === 'kagit' ? u.renk?.[i] : u.ne === 'yildiz' ? [RENK.tereyag, '#f7c95c'][i % 2] : u.ne === 'tac' ? null : RENKLER[i % 4];
         if (r) m.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.set(r); if (u.ne !== 'kagit') o.material.emissive.set(r); } });
         g.add(m);
       }
-      g.scale.setScalar(0);
+      if (!elde) g.scale.setScalar(0);
       this.sahne.add(g);
       const f = u.kac > 1 ? i / (u.kac - 1) : 0;
-      kap.push({ g, kanat, bas: f * 0.38, sure: sure - 0.38 * (u.kac > 1 ? 1 : 0), boy: u.boy, ne: u.ne, a: i * 2.4, sag: (i % 2 ? 1 : -1) * (0.1 + 0.16 * f), yuk: 0.3 + 0.25 * ((i * 7) % 5) / 5 });
+      kap.push({ g, kanat, q0: elde?.quaternion.clone(), s0: elde ? elde.scale.x / u.boy : 0, bas: f * 0.38, sure: sure - 0.38 * (u.kac > 1 ? 1 : 0), boy: u.boy, ne: u.ne, a: i * 2.4, sag: (i % 2 ? 1 : -1) * (0.1 + 0.16 * f), yuk: 0.3 + 0.25 * ((i * 7) % 5) / 5 });
     }
-    return new Promise((bitti) => { this.ucanlar.push({ kap, bas: e.dokun.clone(), hedef, vardi, varan: 0, t: 0, son: sure, bitti }); });
+    return new Promise((bitti) => { this.ucanlar.push({ kap, bas: kap[0].q0 ? kap[0].g.position.clone() : e.dokun.clone(), hedef, vardi, varan: 0, t: 0, son: sure, bitti }); });
   }
 
   dagit() { for (const u of this.ucanlar) { u.kap.forEach((k) => k.g.removeFromParent()); u.bitti(); } this.ucanlar = []; }
@@ -130,8 +145,9 @@ export class Sihir {
         const y = 0.13 * sin(PI * s) * (u.kap.length > 1 ? 1 : 0.25), a = k.a + s * 7;                  // yol boyunca sarmal
         k.g.position.set(n.x + y * cos(a), n.y + y * sin(a), n.z);
         k.g.quaternion.copy(kamera.quaternion).multiply(Q.setFromEuler(new THREE.Euler(k.ne === 'zarf' || k.ne === 'kitap' ? 0.3 * sin(s * 6) : s * 5 + k.a, (1 - e) * (k.kanat ? 3.2 : 6.3), (1 - e) * 1.2 * sin(k.a + 1))));
-        k.g.scale.setScalar(k.boy * yumusa(s * 5) * (k.kanat || k.ne === 'zarf' ? 1 + 0.5 * e : 1) * (s > 0.9 && u.kap.length > 1 ? 1 - (s - 0.9) * 9 : 1));
+        k.g.scale.setScalar(k.boy * (k.s0 + (1 - k.s0) * yumusa(s * 5)) * (k.kanat || k.ne === 'zarf' ? 1 + 0.5 * e : 1) * (s > 0.9 && u.kap.length > 1 ? 1 - (s - 0.9) * 9 : 1));
         if (s > 0.93 && u.kap.length > 1 && !k.vardi) { k.vardi = true; u.vardi?.(++u.varan, u.kap.length); }
+        if (k.q0) k.g.quaternion.copy(k.q0.clone().slerp(k.g.quaternion, yumusa(s / 0.35)));          // eldeki duruşundan başlar
         if (k.kanat) { const c = 1.5 * (1 - yumusa((s - 0.45) / 0.4)) + 0.12; k.kanat[0].rotation.y = c; k.kanat[1].rotation.y = -c; }
         if (s > 0.02 && s < 0.97 && Math.random() < (u.kap.length > 1 ? 0.35 : 0.95)) this.sac(k.g.position, 1, 0.08, 0.1);
       }

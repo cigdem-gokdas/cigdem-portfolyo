@@ -50,7 +50,7 @@ async function main() {
         o.text && el('p', { className: 'metin' }, c(o.text)),
         o.bullets && el('ul', { className: 'maddeler' }, c(o.bullets).map((m) => el('li', {}, m))),
         etiketler(o.tech),
-        el('div', { className: 'alt' }, o.url && el('a', { className: 'ana', href: o.url, target: '_blank', rel: 'noopener' }, u('git')), dugme(u('dinle'), 'yan', anlat)),
+        el('div', { className: 'alt' }, (o.repos ?? (o.url ? [{ k: u('git'), url: o.url }] : [])).map((l) => el('a', { className: 'ana', href: l.url, target: '_blank', rel: 'noopener' }, l.k)), dugme(u('dinle'), 'yan', anlat)),
         el('nav', { className: 'gezin' }, dugme(`‹ ${u('onceki')}`, '', git2(-1)), el('span', {}, `${n + 1} / ${b.items.length}`), dugme(`${u('sonraki')} ›`, '', git2(1))),
       ];
     }
