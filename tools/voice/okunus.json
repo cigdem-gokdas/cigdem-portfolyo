@@ -1,0 +1,35 @@
+{
+ "tr": {
+  "Fairy Headquarters": "Feri Hedkuortırs",
+  "macOS": "mek o es",
+  "Screenshots": "Skriinşats",
+  "SherlockAi": "Şerlok ey ay",
+  "The Pile": "Dı Payl",
+  "Steam": "Stiim",
+  "Epic Games": "Epik Geymz",
+  "SKY LAB": "Skay Leb",
+  "C yazdım": "Si yazdım",
+  "Hackathon": "Hekaton",
+  "Alzheimer": "Alzaymır",
+  "Global Connect": "Global Konekt",
+  "Sahaf AI": "Sahaf ey ay",
+  "TalkingHead": "Tolking Hed",
+  "voice2avatar": "Voys tu avatar",
+  "photo2avatar": "Foto tu avatar",
+  "photo2character": "Foto tu keriktır",
+  "photo2object": "Foto tu abcekt",
+  "readmath": "Riid met",
+  "GitHub": "Githab",
+  "Python": "Paytın",
+  "TypeScript": "Taypskript"
+ },
+ "en": {
+  "Çiğdem": "Cheedem",
+  "voice2avatar": "Voice to Avatar",
+  "photo2avatar": "Photo to Avatar",
+  "photo2character": "Photo to Character",
+  "photo2object": "Photo to Object",
+  "readmath": "Read Math",
+  "SherlockAi": "Sherlock A.I."
+ }
+}

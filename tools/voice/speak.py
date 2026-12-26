@@ -4,15 +4,42 @@ voice2avatar klasöründen, NVIDIA ekran kartlı bilgisayarda (ffmpeg gerekir):
     uv run python <portfolyo>/tools/voice/speak.py                    # hazır kadın sesi
     uv run python <portfolyo>/tools/voice/speak.py --voice benim-sesim # `voice2avatar clone` ile eklenen ses
 Yalnız eksik ya da metni değişmiş cümleler üretilir; --all hepsini yeniler, --list yalnız listeler.
+Beğenmediğin tek cümle için: --only tr/yetenekler --seed 8
+
+Aksan: Türkçe cümle kaydın devamı gibi okunur, içindeki İngilizce adlar okunus.json'daki gibi söylenir.
+İngilizce cümle kayıttan yalnız ses rengini alır; yoksa Türkçe aksanı da taşır.
 """
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[2]
+OKUNUS = json.loads(Path(__file__).with_name("okunus.json").read_text("utf-8"))
+INGILIZCE = "(native American English accent, natural and friendly)"
+
+
+def okunan(soz, dil):
+    """Ekrandaki yazı aynı kalır; modele kelimelerin okunuşu verilir."""
+    for yazi, ses in sorted(OKUNUS[dil].items(), key=lambda x: -len(x[0])):
+        soz = re.sub(rf"(?<!\w){re.escape(yazi)}(?!\d)", ses, soz)
+    return soz
+
+
+def konustur(motor, kayit, metin, dil, seed=7):
+    from voice2avatar.engines import Reference
+    from voice2avatar.text import split
+
+    if dil == "tr":
+        yield from motor.stream(metin, kayit, seed=seed)
+        return
+    for i, parca in enumerate(split(metin, 150)):                # yönerge her parçanın başında durmalı
+        if i:
+            yield bytes(2 * int(0.18 * motor.sample_rate))
+        yield from motor.stream(INGILIZCE + parca, Reference(kayit.audio), seed=seed)
 
 
 def cumleler(site):
@@ -28,6 +55,8 @@ def main():
     p.add_argument("--voice", default="female")
     p.add_argument("--lang", choices=["tr", "en"], action="append")
     p.add_argument("--all", action="store_true")
+    p.add_argument("--only", action="append", help="örnek: tr/yetenekler")
+    p.add_argument("--seed", type=int, default=7)
     p.add_argument("--list", action="store_true")
     a = p.parse_args()
     klasor, kayit = KOK / "assets/voice", KOK / "content/voice.json"
@@ -37,10 +66,11 @@ def main():
     for ad, soz in cumleler(json.loads((KOK / "content/site.json").read_text("utf-8"))):
         for dil in ("tr", "en"):
             butun[dil].append(ad)
-            iz = hashlib.sha256(f"{a.voice}|{soz[dil]}".encode()).hexdigest()[:16]
+            metin = okunan(soz[dil], dil)
+            iz = hashlib.sha256(f"{a.voice}|{INGILIZCE if dil == 'en' else ''}{metin}".encode()).hexdigest()[:16]
             eski = izler.get(f"{dil}/{ad}") == iz and (klasor / dil / f"{ad}.mp3").exists()
-            if dil in (a.lang or ("tr", "en")) and (a.all or not eski):
-                isler.append((dil, ad, soz[dil], iz))
+            if dil in (a.lang or ("tr", "en")) and (f"{dil}/{ad}" in a.only if a.only else a.all or not eski):
+                isler.append((dil, ad, metin, iz))
     print(f"{len(isler)} cümle seslendirilecek")
     if a.list:
         print("\n".join(f"{d}/{n}: {s}" for d, n, s, _ in isler))
@@ -54,7 +84,7 @@ def main():
         with tempfile.TemporaryDirectory() as t:
             wav = Path(t) / "soz.wav"
             for i, (dil, ad, soz, iz) in enumerate(isler, 1):
-                sn = save_wav(wav, motor.stream(soz, ses, seed=7), motor.sample_rate)
+                sn = save_wav(wav, konustur(motor, ses, soz, dil, a.seed), motor.sample_rate)
                 hedef = klasor / dil / f"{ad}.mp3"
                 hedef.parent.mkdir(parents=True, exist_ok=True)
                 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100", "-b:a", "80k", str(hedef)], check=True)
