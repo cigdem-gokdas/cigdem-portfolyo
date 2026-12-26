@@ -15,7 +15,7 @@ CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer
 
 *İlk açılış. Eşyaların üstündeki notlar ne çıkacağını söyler.*
 
-<img src="docs/yildizlar.jpg" width="424" alt="Kupadan yıldızlar çıkıyor, avatar yana yürüyor"> <img src="docs/hackathonlar.jpg" width="424" alt="Avatar hackathonları anlatıyor, yanında hackathon listesi açık">
+<img src="docs/yildizlar.jpg" width="424" alt="Kupadan çıkan yıldızlar birleşip büyüyor, birazdan pencereye dönüşecek"> <img src="docs/hackathonlar.jpg" width="424" alt="Avatar hackathonları anlatıyor, yanında hackathon listesi açık">
 
 *Kupaya basınca yıldızlar uçar ve hackathon listesine dönüşür.*
 
@@ -65,9 +65,9 @@ Sonra <http://localhost:8765> adresini aç: kapı açılmalı, avatar içeri yü
 
 ## Ses
 
-Avatar benim sesimle konuşur. Cümleleri ben tek tek okumadım: [voice2avatar](https://github.com/cigdem-gokdas/voice2avatar) sesimi kısa bir kayıttan öğrenip 34 cümleyi Türkçe ve İngilizce üretti. Dudaklar bu kayıtları izler. Kaydı olmayan yeni bir cümleyi tarayıcının kendi sesi okur.
+Avatar benim sesimle konuşur. Cümleleri ben tek tek okumadım: [voice2avatar](https://github.com/cigdem-gokdas/voice2avatar) sesimi kısa kayıtlardan öğrenip 34 cümleyi Türkçe ve İngilizce üretti. Dudaklar bu kayıtları izler. Kaydı olmayan yeni bir cümleyi tarayıcının kendi sesi okur.
 
-Sesi üretmek NVIDIA ekran kartı ister. Kartın yoksa [Colab defteri](tools/voice/colab.ipynb) aynı işi 15-30 saniyelik bir kayıtla yapar. Yalnız kendi sesini ya da sahibinden izin aldığın bir sesi kullan.
+Sesi üretmek NVIDIA ekran kartı ister. Kartın yoksa [Colab defteri](tools/voice/colab.ipynb) aynı işi biri Türkçe, biri İngilizce 15-30 saniyelik iki kayıtla yapar. Yalnız kendi sesini ya da sahibinden izin aldığın bir sesi kullan.
 
 ## Kendine uyarla
 

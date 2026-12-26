@@ -7,7 +7,8 @@ Yalnız eksik ya da metni değişmiş cümleler üretilir; --all hepsini yeniler
 Beğenmediğin tek cümle için: --only tr/yetenekler --seed 8
 
 Aksan: Türkçe cümle kaydın devamı gibi okunur, içindeki İngilizce adlar okunus.json'daki gibi söylenir.
-İngilizce cümle kayıttan yalnız ses rengini alır; yoksa Türkçe aksanı da taşır.
+İngilizce cümle Türkçe kayıttan yalnız ses rengini alır; yoksa Türkçe aksanı da taşır.
+--voice-en ile İngilizce bir kayıt verilirse İngilizce cümleler onun devamı gibi okunur.
 """
 import argparse
 import hashlib
@@ -29,12 +30,12 @@ def okunan(soz, dil):
     return soz
 
 
-def konustur(motor, kayit, metin, dil, seed=7):
+def konustur(motor, kayit, metin, dil, seed=7, ingilizce_kayit=None):
     from voice2avatar.engines import Reference
     from voice2avatar.text import split
 
-    if dil == "tr":
-        yield from motor.stream(metin, kayit, seed=seed)
+    if dil == "tr" or ingilizce_kayit:
+        yield from motor.stream(metin, ingilizce_kayit if dil == "en" else kayit, seed=seed)
         return
     for i, parca in enumerate(split(metin, 150)):                # yönerge her parçanın başında durmalı
         if i:
@@ -53,6 +54,7 @@ def cumleler(site):
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--voice", default="female")
+    p.add_argument("--voice-en", help="İngilizce kaydından eklenen ses")
     p.add_argument("--lang", choices=["tr", "en"], action="append")
     p.add_argument("--all", action="store_true")
     p.add_argument("--only", action="append", help="örnek: tr/yetenekler")
@@ -67,7 +69,7 @@ def main():
         for dil in ("tr", "en"):
             butun[dil].append(ad)
             metin = okunan(soz[dil], dil)
-            iz = hashlib.sha256(f"{a.voice}|{INGILIZCE if dil == 'en' else ''}{metin}".encode()).hexdigest()[:16]
+            iz = hashlib.sha256((f"{a.voice_en}|{metin}" if dil == "en" and a.voice_en else f"{a.voice}|{INGILIZCE if dil == 'en' else ''}{metin}").encode()).hexdigest()[:16]
             eski = izler.get(f"{dil}/{ad}") == iz and (klasor / dil / f"{ad}.mp3").exists()
             if dil in (a.lang or ("tr", "en")) and (f"{dil}/{ad}" in a.only if a.only else a.all or not eski):
                 isler.append((dil, ad, metin, iz))
@@ -80,11 +82,12 @@ def main():
         from voice2avatar.cli import load_engine
         from voice2avatar.voices import VoiceStore
 
-        ses, motor = VoiceStore().reference(a.voice), load_engine()
+        depo, motor = VoiceStore(), load_engine()
+        ses, ses_en = depo.reference(a.voice), depo.reference(a.voice_en) if a.voice_en else None
         with tempfile.TemporaryDirectory() as t:
             wav = Path(t) / "soz.wav"
             for i, (dil, ad, soz, iz) in enumerate(isler, 1):
-                sn = save_wav(wav, konustur(motor, ses, soz, dil, a.seed), motor.sample_rate)
+                sn = save_wav(wav, konustur(motor, ses, soz, dil, a.seed, ses_en), motor.sample_rate)
                 hedef = klasor / dil / f"{ad}.mp3"
                 hedef.parent.mkdir(parents=True, exist_ok=True)
                 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100", "-b:a", "80k", str(hedef)], check=True)

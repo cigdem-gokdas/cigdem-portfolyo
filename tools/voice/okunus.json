@@ -8,7 +8,6 @@
   "Steam": "Stiim",
   "Epic Games": "Epik Geymz",
   "SKY LAB": "Skay Leb",
-  "C yazdım": "Si yazdım",
   "Hackathon": "Hekaton",
   "Alzheimer": "Alzaymır",
   "Global Connect": "Global Konekt",
@@ -21,7 +20,24 @@
   "readmath": "Riid met",
   "GitHub": "Githab",
   "Python": "Paytın",
-  "TypeScript": "Taypskript"
+  "TypeScript": "Taypskript",
+  "hackathon": "hekaton",
+  "C, Git ve Shell": "Si, Git ve Şel",
+  "iOS": "ay o es",
+  "Qwen3": "Kuven üç",
+  "Three.js": "Tri cey es",
+  "Backend": "Bekend",
+  "MongoDB": "Mongo di bi",
+  "FalkorDB": "Falkor di bi",
+  "chatbot": "çetbot",
+  "Flutter": "Flatır",
+  "Startup House": "Startap Haus",
+  "3D": "üç boyutlu",
+  "VoxCPM2": "Voks si pi em tu",
+  "TripoSG": "Tripo es ci",
+  "BiRefNet": "Bi Ref Net",
+  "README": "ridmi",
+  "Claude": "Klod"
  },
  "en": {
   "Çiğdem": "Cheedem",
@@ -30,6 +46,15 @@
   "photo2character": "Photo to Character",
   "photo2object": "Photo to Object",
   "readmath": "Read Math",
-  "SherlockAi": "Sherlock A.I."
+  "SherlockAi": "Sherlock A.I.",
+  "Yıldız": "Yildiz",
+  "Qwen3": "Qwen three",
+  "Three.js": "Three J S",
+  "MongoDB": "Mongo D B",
+  "FalkorDB": "Falkor D B",
+  "VoxCPM2": "Vox C P M two",
+  "TripoSG": "Tripo S G",
+  "BiRefNet": "By Ref Net",
+  "READMEs": "read-mes"
  }
 }

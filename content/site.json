@@ -2,14 +2,14 @@
   "name": "Çiğdem Gökdaş",
   "role": {"tr": "Matematik öğrencisi · Yapay zekâ ve yazılım geliştirme", "en": "Mathematics student · AI and software development"},
   "say": {
-    "karsilama": {"tr": "Merhaba, ben Çiğdem. Odama hoş geldin! Beni tanımak istersen bana, gerisi için eşyalara dokun.", "en": "Hi, I'm Çiğdem. Welcome to my room! Tap me to get to know me, or tap anything else and I'll tell you about it."}
+    "karsilama": {"tr": "Merhaba, ben Çiğdem. Portfolyoma hoş geldin.", "en": "Hi, I'm Çiğdem. Welcome to my portfolio."}
   },
   "sections": [
     {
       "id": "hakkimda", "object": "avatar", "note": {"tr": "Ben kimim?", "en": "Who am I?"},
       "title": {"tr": "Hakkımda", "en": "About me"},
-      "say": {"tr": "Ben Çiğdem. Adım bir çiçekten geliyor, odamdaki koltuklar da o çiçek! İstanbul'da matematik okuyorum. Yapay zekâ ajanları ve mobil uygulamalar geliştiriyorum.", "en": "I'm Çiğdem. My name is the Turkish word for crocus, the flower my armchairs are made of! I study mathematics in Istanbul, and I build AI agents and mobile apps."},
-      "text": {"tr": "Matematik öğrencisiyim. Yapay zekâ ajanları ve mobil uygulamalar geliştiriyorum.", "en": "I am a mathematics student. I build AI agents and mobile apps."},
+      "say": {"tr": "Yıldız Teknik Üniversitesi'nde matematik okuyorum. Yapay zekâ araçları, web siteleri ve mobil uygulamalar geliştiriyorum.", "en": "I study mathematics at Yıldız Technical University. I build AI tools, websites and mobile apps."},
+      "text": {"tr": "Matematik öğrencisiyim. Yapay zekâ araçları, web siteleri ve mobil uygulamalar geliştiriyorum.", "en": "I am a mathematics student. I build AI tools, websites and mobile apps."},
       "facts": [
         {"k": {"tr": "Yer", "en": "Based in"}, "v": {"tr": "İstanbul", "en": "Istanbul"}},
         {"k": {"tr": "Şu an", "en": "Now"}, "v": {"tr": "Yıldız Teknik Üniversitesi, Matematik", "en": "Mathematics, Yıldız Technical University"}},
@@ -20,54 +20,54 @@
     {
       "id": "projeler", "object": "desk", "note": {"tr": "Projelerim", "en": "My projects"},
       "title": {"tr": "Projeler", "en": "Projects"},
-      "say": {"tr": "Projelerimi bu masada geliştiriyorum. Birini seç, anlatayım.", "en": "This is the desk where I build my projects. Pick one and I'll tell you about it."},
+      "say": {"tr": "Bunlar projelerim.", "en": "These are my projects."},
       "items": [
         {
           "id": "fairy-headquarters", "title": "Fairy Headquarters", "meta": {"tr": "Eki 2026 – devam ediyor", "en": "Oct 2026 – present"},
           "text": {"tr": "Birden fazla yapay zekâ ajanını ekip gibi çalıştıran kişisel çalışma alanı.", "en": "A personal workspace that runs several AI agents as a team."},
-          "say": {"tr": "Bu, Fairy Headquarters. Yapay zekâ ajanlarımı bir ekip gibi çalıştıran kişisel çalışma alanım. Arka tarafını Go ile yazdım, kendi macOS uygulaması da var.", "en": "This is Fairy Headquarters, my personal workspace where AI agents work together like a team. The back end is written in Go, and it has its own Mac app."},
+          "say": {"tr": "Birden fazla yapay zekâ ajanını bir ekip gibi çalıştıran kişisel çalışma alanım. Go ile yazdım, macOS uygulaması var.", "en": "My personal workspace, where several AI agents work as a team. I wrote it in Go, and it has a macOS app."},
           "tech": ["Go", "macOS"], "url": "https://github.com/cigdem-gokdas/AI-agent-office"
         },
         {
           "id": "screenshots", "title": "Screenshots", "meta": {"tr": "Kas 2026 – devam ediyor", "en": "Nov 2026 – present"},
           "text": {"tr": "Ekran görüntülerini yapılacaklar listesine çeviren, çevrimdışı çalışan iOS uygulaması.", "en": "An iOS app that turns screenshots into a to-do list and works offline."},
-          "say": {"tr": "Ekran görüntüsü alıp unutanlardan mısın? Screenshots, onları okuyup yapılacaklar listesine çeviriyor. Hem de internete çıkmadan, telefonunun içinde.", "en": "Do you take screenshots and then forget them? This app reads them and turns them into a to-do list, right on your phone, without going online."},
+          "say": {"tr": "Ekran görüntülerini okuyup yapılacaklar listesine çeviren bir iOS uygulaması. İnternetsiz çalışıyor.", "en": "An iOS app that reads your screenshots and turns them into a to-do list. It works offline."},
           "tech": ["Flutter", "Apple Vision OCR", "SQLite"], "url": "https://github.com/cigdem-gokdas/Screenshots"
         },
         {
           "id": "sherlockai", "title": "SherlockAi", "meta": {"tr": "Şub 2026 – devam ediyor", "en": "Feb 2026 – present"},
           "text": {"tr": "Bilgi graflarıyla çalışan yapay zekâ destekli dedektif oyunu.", "en": "A detective game driven by AI and knowledge graphs."},
-          "say": {"tr": "SherlockAi, yapay zekâ destekli bir dedektif oyunu. Hikâyelerini bilgi graflarıyla kuruyor.", "en": "SherlockAi is a detective game powered by AI. It builds its stories with knowledge graphs."},
+          "say": {"tr": "Yapay zekâyla oynanan bir dedektif oyunu. Vakaları bilgisayarda yerel çalışan Qwen3 modeli yazıyor.", "en": "A detective game played with AI. The cases are written by Qwen3, running locally on your computer."},
           "tech": ["Python", "Qwen3 1.7B (Ollama)", "FalkorDB", "ChromaDB"], "url": "https://github.com/cigdem-gokdas/SherlockAi"
         },
         {
           "id": "ne-giysem", "title": "Ne Giysem?", "meta": {"tr": "Eyl 2026", "en": "Sep 2026"},
           "text": {"tr": "Gardırop fotoğraflarını etiketleyip sohbet üzerinden kombin öneren uygulama.", "en": "An app that tags photos of your wardrobe and suggests outfits in a chat."},
-          "say": {"tr": "Bugün ne giysem? Bu uygulama gardırobunun fotoğraflarını etiketliyor, sonra seninle sohbet ederek kombin öneriyor.", "en": "What should I wear today? This app tags photos of your wardrobe, then chats with you and suggests an outfit."},
+          "say": {"tr": "Gardırobundaki kıyafetleri fotoğraftan tanıyıp kombin öneren sosyal bir mobil uygulama. Kombinlerini paylaşabiliyor, başkalarını takip edebiliyorsun.", "en": "A social mobile app that recognises your clothes from photos and suggests outfits. You can share your outfits and follow other people."},
           "tech": ["React Native", "GPT-6 Luna Vision"], "url": "https://github.com/cigdem-gokdas/Ne-Giysem-"
         },
         {
           "id": "portfolyo", "title": {"tr": "Kişisel Portfolyo Sitesi", "en": "Personal Portfolio"}, "meta": {"tr": "Kas 2026 – Ara 2026", "en": "Nov 2026 – Dec 2026"},
           "text": {"tr": "3B avatarımın projelerimi anlattığı oda. Şu an içindesin.", "en": "A room where my 3D avatar presents my projects. You are in it now."},
-          "say": {"tr": "Bu projeyi zaten görüyorsun, çünkü şu an içindesin! Ben de bu projenin bir parçasıyım.", "en": "You are already looking at this one, because you are inside it! And I am a part of it too."},
+          "say": {"tr": "Şu an gezdiğin site. Odayı ve avatarı Blender'da, siteyi Three.js ile yaptım.", "en": "The site you are on now. The room and the avatar were made in Blender, the site with Three.js."},
           "tech": ["Three.js", "Blender", "Vercel"], "url": "https://github.com/cigdem-gokdas/cigdem-portfolyo"
         },
         {
           "id": "goktas-matbaa-web", "title": {"tr": "Göktaş Matbaa Web Sitesi", "en": "Göktaş Matbaa Website"}, "meta": {"tr": "Nis 2026", "en": "Apr 2026"},
           "text": {"tr": "Yerel bir matbaa için yayında olan mobil uyumlu site.", "en": "A live, mobile-friendly site for a local print shop."},
-          "say": {"tr": "Yerel bir matbaa için yaptığım site. Şu an yayında ve telefonda da rahatça açılıyor.", "en": "A website I made for a local print shop. It is live, and it works nicely on phones too."},
+          "say": {"tr": "Bir matbaa için yaptığım web sitesi. İlk gerçek projemdi, şu an yayında.", "en": "A website for a print shop. It was my first real project, and it is live."},
           "tech": ["HTML", "Tailwind CSS", "JavaScript"], "url": "https://goktasmatbaa.netlify.app/"
         },
         {
           "id": "aksuvital", "title": {"tr": "AksuVital Tanıtım Filmi", "en": "AksuVital Brand Film"}, "meta": {"tr": "Nis 2026", "en": "Apr 2026"},
           "text": {"tr": "Senaryosunu, promptlarını ve kurgusunu yaptığım yapay zekâ üretimi marka filmi.", "en": "An AI-made brand film. I wrote the script and the prompts, and edited it."},
-          "say": {"tr": "Bu bir marka filmi ve görüntülerini yapay zekâ üretti. Senaryosunu, promptlarını ve kurgusunu ben yaptım.", "en": "This is a brand film, and its pictures were made with AI. I wrote the script and the prompts, and did the editing."},
+          "say": {"tr": "Yapay zekâyla hazırladığım bir marka filmi. Senaryosunu ve promptlarını yazdım, kurgusunu yaptım.", "en": "A brand film I made with AI. I wrote the script and the prompts, and edited it."},
           "tech": ["Google Veo", "ElevenLabs", "CapCut"], "url": "https://drive.google.com/file/d/1pFMjaBzx8kULQdg14d-EmS28i5mLngUt/view"
         },
         {
           "id": "media-archive", "title": "media-archive", "meta": {"tr": "Kas 2025 – Ara 2025", "en": "Nov 2025 – Dec 2025"},
           "text": {"tr": "Kişisel medya arşivi yöneticisi.", "en": "A manager for a personal media archive."},
-          "say": {"tr": "Kişisel medya arşivimi düzenlemek için yazdığım bir yönetici. Verileri iki farklı veritabanında tutuyor.", "en": "A manager I wrote to organise my personal media archive. It keeps its data in two different databases."},
+          "say": {"tr": "Kişisel medya arşivimi yöneten bir Python projesi. Backend tarafında kayıtlar MongoDB'de, aralarındaki bağlantılar FalkorDB'de tutuluyor.", "en": "A Python project that manages my media archive. On the back end, MongoDB stores the records and FalkorDB stores the links between them."},
           "tech": ["Python", "Playwright", "MongoDB", "FalkorDB"], "url": "https://github.com/cigdem-gokdas/media-archive"
         }
       ]
@@ -75,25 +75,25 @@
     {
       "id": "deneyim", "object": "briefcase", "note": {"tr": "İş deneyimlerim", "en": "My work experience"},
       "title": {"tr": "Deneyim", "en": "Experience"},
-      "say": {"tr": "Çantamda iş deneyimlerim var. Hangisini anlatayım?", "en": "My work experience is in this bag. Which one would you like to hear about?"},
+      "say": {"tr": "Bunlar iş deneyimlerim.", "en": "This is my work experience."},
       "items": [
         {
           "id": "isler-teknoloji", "title": {"tr": "Yazılım Mühendisliği Stajyeri", "en": "Software Engineering Intern"}, "meta": {"tr": "İşler Teknoloji, İstanbul (hibrit) · Tem 2026 – Eyl 2026", "en": "İşler Teknoloji, Istanbul (hybrid) · Jul 2026 – Sep 2026"},
           "text": {"tr": "Dört kişilik stajyer ekibiyle sosyal oyun kütüphanesi uygulaması The Pile'ı sıfırdan geliştirdik.", "en": "In a team of four interns we built The Pile, a social game library app, from scratch."},
-          "bullets": {"tr": ["Kimlik doğrulama ile Google, Steam ve Epic Games entegrasyonlarını yazdım", "RevenueCat aboneliğini ve Gemini tabanlı yapay zekâ asistanını ekledim", "Web güvenliği açıklarını (SQL Injection, XSS, IDOR, CSRF, JWT) lab ortamında çalıştım"], "en": ["Wrote authentication and the Google, Steam and Epic Games integrations", "Added RevenueCat subscriptions and an AI assistant based on Gemini", "Studied web security flaws (SQL Injection, XSS, IDOR, CSRF, JWT) in a lab"]},
-          "say": {"tr": "İşler Teknoloji'de yazılım mühendisliği stajı yaptım. Dört kişilik bir ekiple The Pile adında sosyal bir oyun kütüphanesi geliştirdik. Girişi, Steam ve Epic Games bağlantılarını ben yazdım.", "en": "I was a software engineering intern at İşler Teknoloji. Four of us built The Pile, a social game library. I wrote the login and the Steam and Epic Games connections."},
+          "bullets": {"tr": ["Arayüz ve kullanıcı deneyimi üzerinde çalıştım", "Kimlik doğrulama ile Google, Steam ve Epic Games entegrasyonlarını yazdım", "RevenueCat aboneliğini ve Gemini tabanlı yapay zekâ asistanını ekledim", "Web güvenliği açıklarını (SQL Injection, XSS, IDOR, CSRF, JWT) lab ortamında çalıştım"], "en": ["I worked on the interface and user experience", "Wrote authentication and the Google, Steam and Epic Games integrations", "Added RevenueCat subscriptions and an AI assistant based on Gemini", "Studied web security flaws (SQL Injection, XSS, IDOR, CSRF, JWT) in a lab"]},
+          "say": {"tr": "Yazılım mühendisliği stajımı burada yaptım. Dört stajyer, The Pile adında bir oyun kütüphanesi geliştirdik. Arayüz ve kullanıcı deneyimi üzerinde çalıştım. Kullanıcı girişini, Steam ve Epic Games bağlantılarını ve yapay zekâ chatbot'unu ekledim.", "en": "I did my software engineering internship here. Four of us built a game library called The Pile. I worked on the interface and user experience, and added the sign-in, the Steam and Epic Games integrations and the AI chatbot."},
           "tech": ["React Native", "Expo", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"]
         },
         {
           "id": "skylab", "title": {"tr": "MOBILAB Mobil Uygulama Ekibi Üyesi", "en": "Member of the MOBILAB Mobile App Team"}, "meta": {"tr": "SKY LAB, YTÜ Bilgisayar Bilimleri Kulübü · Eki 2026 – devam ediyor", "en": "SKY LAB, YTU Computer Science Club · Oct 2026 – present"},
           "text": {"tr": "Flutter ve Supabase ile ekip için bir etkinlik uygulaması yaptım; haftalık araştırma sunumlarına katılıyorum.", "en": "I made an events app for the team with Flutter and Supabase, and take part in weekly research talks."},
-          "say": {"tr": "Yıldız Teknik'in bilgisayar bilimleri kulübü SKY LAB'de mobil uygulama ekibindeyim. Ekip için bir etkinlik uygulaması yaptım.", "en": "I am in the mobile app team of SKY LAB, the computer science club of my university. I made an events app for the team."},
+          "say": {"tr": "Kulübün mobil uygulama ekibindeyim. Flutter ile bir etkinlik uygulaması geliştirdim.", "en": "I am on the club's mobile app team. I built an events app with Flutter."},
           "tech": ["Flutter", "Supabase"], "url": "https://github.com/cigdem-gokdas/Etkinlikler"
         },
         {
           "id": "goktas-matbaa", "title": {"tr": "Yarı Zamanlı Muhasebe Asistanı", "en": "Part-time Accounting Assistant"}, "meta": {"tr": "Göktaş Matbaa, İstanbul · Haz 2024 – devam ediyor", "en": "Göktaş Matbaa, Istanbul · Jun 2024 – present"},
           "text": {"tr": "Gelir, gider ve fatura takibini Excel'de yapıyorum.", "en": "I keep track of income, expenses and invoices in Excel."},
-          "say": {"tr": "Göktaş Matbaa'da yarı zamanlı çalışıyorum. Gelirleri, giderleri ve faturaları ben takip ediyorum. Matematik burada da işe yarıyor!", "en": "I work part-time at a print shop, Göktaş Matbaa, where I keep track of income, expenses and invoices. Maths is useful here too!"},
+          "say": {"tr": "Yarı zamanlı muhasebe asistanıyım. Gelir, gider ve fatura takibini yapıyorum.", "en": "I am a part-time accounting assistant. I track income, expenses and invoices."},
           "tech": ["Excel"]
         }
       ]
@@ -101,21 +101,21 @@
     {
       "id": "egitim", "object": "books", "note": {"tr": "Eğitim bilgilerim", "en": "My education"},
       "title": {"tr": "Eğitim", "en": "Education"},
-      "say": {"tr": "Yıldız Teknik Üniversitesi'nde matematik okuyorum. Okuduğum yerler kitaplığımda, birini seç.", "en": "I study mathematics at Yıldız Technical University. The places I have studied are on my bookshelf, pick one."},
+      "say": {"tr": "Bunlar okuduğum yerler.", "en": "These are the places where I studied."},
       "items": [
         {
           "id": "ytu", "title": {"tr": "Matematik, Lisans", "en": "BSc in Mathematics"}, "meta": {"tr": "Yıldız Teknik Üniversitesi · Ağu 2026 – Haz 2029 (beklenen)", "en": "Yıldız Technical University · Aug 2026 – Jun 2029 (expected)"},
-          "say": {"tr": "Şu an Yıldız Teknik Üniversitesi'nde matematik okuyorum. 2029'da mezun olmayı bekliyorum.", "en": "Right now I study mathematics at Yıldız Technical University. I expect to graduate in 2029."}
+          "say": {"tr": "Matematik okuyorum. 2029'da mezun olacağım.", "en": "I study mathematics here. I will graduate in 2029."}
         },
         {
           "id": "istinye", "title": {"tr": "Bilgisayar Mühendisliği (İngilizce), 2 yıl", "en": "Computer Engineering (in English), 2 years"}, "meta": {"tr": "İstinye Üniversitesi · Eki 2024 – Haz 2026", "en": "İstinye University · Oct 2024 – Jun 2026"},
           "text": {"tr": "%100 başarı bursu, GNO 3.22. Ardından YTÜ Matematik'e geçtim.", "en": "100% merit scholarship, GPA 3.22. Then I transferred to Mathematics at YTU."},
-          "say": {"tr": "İstinye Üniversitesi'nde iki yıl, tam başarı bursuyla bilgisayar mühendisliği okudum. Sonra matematiğe geçtim.", "en": "I studied computer engineering at İstinye University for two years, on a full merit scholarship. Then I moved to mathematics."}
+          "say": {"tr": "İki yıl tam bursla bilgisayar mühendisliği okudum, sonra matematiğe geçtim.", "en": "I studied computer engineering for two years on a full scholarship, then moved to mathematics."}
         },
         {
           "id": "42", "title": "42 Piscine", "meta": {"tr": "42 İstanbul · Şub 2025 – Mar 2025", "en": "42 Istanbul · Feb 2025 – Mar 2025"},
           "text": {"tr": "4 haftalık yoğun programlama kampı.", "en": "A four-week intensive programming camp."},
-          "say": {"tr": "42 İstanbul'da dört haftalık yoğun bir programlama kampına katıldım. Bol bol C yazdım.", "en": "I took part in a four-week intensive programming camp at 42 Istanbul. I wrote a lot of C there."},
+          "say": {"tr": "Dört haftalık yoğun programlama kampına katıldım. C, Git ve Shell çalıştım.", "en": "I took part in a four-week programming camp. I worked with C, Git and Shell."},
           "tech": ["C", "Unix/Linux", "Git", "Shell"]
         }
       ]
@@ -123,35 +123,35 @@
     {
       "id": "hackathonlar", "object": "trophy", "note": {"tr": "Hackathonlarım", "en": "My hackathons"},
       "title": {"tr": "Hackathonlar", "en": "Hackathons"},
-      "say": {"tr": "Hackathonları çok seviyorum! Kupalardan birini seç, hikâyesini anlatayım.", "en": "I love hackathons! Pick one and I'll tell you its story."},
+      "say": {"tr": "Bunlar katıldığım hackathonlar.", "en": "These are the hackathons I joined."},
       "items": [
         {
           "id": "myosa", "title": "Myosa", "badge": {"tr": "Ön kuluçkaya kabul", "en": "Pre-incubation"}, "meta": {"tr": "Meta & YTÜ Startup House Student Hackathon · Ara 2026", "en": "Meta & YTU Startup House Student Hackathon · Dec 2026"},
           "text": {"tr": "Alzheimer hastalarına destek uygulaması. MCP kullanan ajanları ve kural motorunu geliştirdim.", "en": "A support app for people with Alzheimer's. I built the agents, which use MCP, and the rule engine."},
-          "say": {"tr": "Myosa, Alzheimer hastalarına destek olan bir uygulama. Ajanlarını ve kural motorunu ben geliştirdim. Ön kuluçka programına da kabul edildik!", "en": "Myosa is an app that supports people with Alzheimer's. I built its agents and its rule engine. And we were accepted into the pre-incubation programme!"},
+          "say": {"tr": "Alzheimer hastalarına destek olan bir uygulama. Ajanları ve kural motorunu ben geliştirdim. Yıldız Teknik Üniversitesi Startup House'da ön kuluçka programına kabul edildik.", "en": "An app that supports people with Alzheimer's. I built the agents and the rule engine. We were accepted into pre-incubation at Yıldız Technical University Startup House."},
           "tech": ["MCP", "Python"], "url": "https://github.com/cigdem-gokdas/student-hackathon"
         },
         {
           "id": "isleyen", "title": "İşleyen", "badge": {"tr": "2.lik", "en": "2nd place"}, "meta": {"tr": "GDG on Campus İstinye Hackathon · May 2026", "en": "GDG on Campus İstinye Hackathon · May 2026"},
           "text": {"tr": "Öğrencinin sınav davranışını analiz edip Gemini ile kişisel öneriler üreten eğitim aracı.", "en": "A learning tool that analyses how a student takes an exam and gives personal advice with Gemini."},
-          "say": {"tr": "İşleyen ile ikinci olduk! Öğrencinin sınavda nasıl davrandığını inceleyip ona özel öneriler veriyor.", "en": "We won second place with İşleyen! It looks at how a student behaves in an exam and gives personal advice."},
+          "say": {"tr": "Öğrencinin sınavdaki davranışını inceleyip kişisel öneriler veren bir eğitim aracı. İkinci olduk.", "en": "A learning tool that looks at how a student takes an exam and gives personal advice. We came second."},
           "tech": ["Next.js", "Supabase", "Gemini"], "url": "https://github.com/cigdem-gokdas/hackathon"
         },
         {
           "id": "global-connect", "title": "Global Connect", "badge": {"tr": "İlk 10", "en": "Top 10"}, "meta": {"tr": "Girişimciler Company Hackathon, Takım Rubella · Kas 2026", "en": "Girişimciler Company Hackathon, Team Rubella · Nov 2026"},
           "text": {"tr": "İki dilli yapay zekâ satış ajanı. Müşteri onayı, fiyatlama ve CRM paneli üzerinde çalıştım.", "en": "A bilingual AI sales agent. I worked on customer approval, pricing and the CRM panel."},
-          "say": {"tr": "Global Connect, iki dil konuşan bir satış ajanı. Bununla ilk ona girdik. Ben fiyatlama, müşteri onayı ve yönetim paneli üzerinde çalıştım.", "en": "Global Connect is a sales agent that speaks two languages. It took us to the top ten. I worked on pricing, customer approval and the dashboard."}
+          "say": {"tr": "İki dilli bir yapay zekâ satış ajanı. Fiyatlama, müşteri onayı ve yönetim panelinde çalıştım. İlk ona girdik.", "en": "A bilingual AI sales agent. I worked on pricing, customer approval and the dashboard. We made the top ten."}
         },
         {
           "id": "sahaf-ai", "title": "Sahaf AI", "meta": {"tr": "COSMOPOL Hackathon, İstanbul Üniversitesi, Takım Variola · Ara 2026", "en": "COSMOPOL Hackathon, Istanbul University, Team Variola · Dec 2026"},
           "text": {"tr": "Raf fotoğrafındaki kitapları satış ilanına dönüştüren asistan. Çok ajanlı mimarisini kurdum.", "en": "An assistant that turns the books in a photo of a shelf into sales listings. I built its multi-agent architecture."},
-          "say": {"tr": "Sahaf AI, ikinci el kitapçılar için. Rafın fotoğrafını çekiyorsun, o da kitapları satış ilanına çeviriyor. Çok ajanlı mimarisini ben kurdum.", "en": "Sahaf AI is for second-hand bookshops. You take a photo of a shelf, and it turns the books into sales listings. I built the multi-agent architecture."},
+          "say": {"tr": "Raf fotoğrafındaki kitapları satış ilanına çeviren bir asistan. Çok ajanlı mimarisini ben kurdum.", "en": "An assistant that turns a photo of a bookshelf into sales listings. I built its multi-agent architecture."},
           "tech": ["Claude Agent SDK", "MCP", "Python"], "url": "https://github.com/talha24052050/sahaf"
         },
         {
           "id": "aura", "title": "AURA", "meta": {"tr": "Komünite & OKX TR Agentic Trading Hackathon · Eyl 2026", "en": "Komünite & OKX TR Agentic Trading Hackathon · Sep 2026"},
           "text": {"tr": "Spot piyasaları tarayan trading ajanı; fikirleri LLM sorguluyor, son kararı kural tabanlı risk motoru veriyor.", "en": "A trading agent that scans spot markets. An LLM questions the ideas, and a rule-based risk engine makes the final call."},
-          "say": {"tr": "AURA, piyasaları tarayan bir ajan. Fikirleri yapay zekâ sorguluyor ama son sözü kurallı bir risk motoru söylüyor.", "en": "AURA is an agent that scans the markets. An AI questions every idea, but a rule-based risk engine has the last word."},
+          "say": {"tr": "Piyasaları tarayan bir yapay zekâ ajanı. Son kararı kurallara dayalı bir risk motoru veriyor.", "en": "An AI agent that scans the markets. A rule-based risk engine makes the final decision."},
           "tech": ["TypeScript", "LLM", "MCP"], "url": "https://github.com/cigdem-gokdas/AURA"
         }
       ]
@@ -159,42 +159,42 @@
     {
       "id": "acik-kaynak", "object": "globe", "note": {"tr": "Açık kaynak katkılarım", "en": "My open source work"},
       "title": {"tr": "Açık Kaynak", "en": "Open Source"},
-      "say": {"tr": "Yazdıklarımı dünyayla paylaşmayı seviyorum. Bunlar açık kaynak işlerim.", "en": "I like to share what I make with the world. These are my open source works."},
+      "say": {"tr": "Bunlar açık kaynak çalışmalarım.", "en": "This is my open source work."},
       "items": [
         {
           "id": "talkinghead", "title": {"tr": "TalkingHead: Türkçe dudak senkronu", "en": "TalkingHead: Turkish lip sync"}, "badge": {"tr": "PR birleştirildi", "en": "PR merged"}, "meta": {"tr": "met4citizen/TalkingHead · Ara 2026", "en": "met4citizen/TalkingHead · Dec 2026"},
           "text": {"tr": "3B avatar kütüphanesine Türkçe dudak senkronu desteği ekledim; PR ana projeye birleştirildi.", "en": "I added Turkish lip sync to a 3D avatar library, and the pull request was merged into the main project."},
-          "say": {"tr": "TalkingHead, konuşan üç boyutlu avatarlar için bir kütüphane. Ona Türkçe dudak hareketlerini ben ekledim ve ana projeye alındı!", "en": "TalkingHead is a library for talking 3D avatars. I taught it Turkish lip sync, and it was merged into the main project!"},
+          "say": {"tr": "Konuşan 3D avatarlar için bir kütüphane. Türkçe dudak senkronunu ben ekledim, ana projeye alındı.", "en": "A library for talking 3D avatars. I added Turkish lip sync, and it was merged into the main project."},
           "tech": ["JavaScript"], "url": "https://github.com/met4citizen/TalkingHead/pull/179"
         },
         {
           "id": "voice2avatar", "title": "voice2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Metni sesli okuyan, izinle kendi sesini kopyalayan ve seninle konuşan çok dilli ses aracı.", "en": "A multilingual voice tool: it reads aloud, clones your own voice with consent, and talks with you."},
-          "say": {"tr": "voice2avatar, avatarlara ses veriyor. İzin verirsen kendi sesini de öğrenebiliyor.", "en": "voice2avatar gives avatars a voice. If you agree, it can even learn your own."},
+          "say": {"tr": "Metni sesli okuyan ve izninle sesini klonlayan bir araç. VoxCPM2 modeliyle yerel çalışıyor.", "en": "A tool that reads text aloud and clones your voice with your consent. It runs locally with VoxCPM2."},
           "tech": ["Python", "PyTorch", "VoxCPM2", "faster-whisper", "Gemma 3 4B (Ollama)"], "url": "https://github.com/cigdem-gokdas/voice2avatar"
         },
         {
           "id": "photo2avatar", "title": "photo2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Tek fotoğraftan iskeletli, konuşan 3B avatar.", "en": "One photo in, a rigged, talking 3D avatar out."},
-          "say": {"tr": "photo2avatar'a bir fotoğraf veriyorsun, sana konuşabilen üç boyutlu bir avatar yapıyor.", "en": "You give photo2avatar one photo, and it makes you a 3D avatar that can talk."},
+          "say": {"tr": "Tek fotoğraftan konuşan bir 3D avatar üretiyor. TripoSG ve BiRefNet modelleriyle yerel çalışıyor.", "en": "It makes a talking 3D avatar from a single photo. It runs locally with the TripoSG and BiRefNet models."},
           "tech": ["Python", "PyTorch", "TripoSG", "BiRefNet", "Blender", "Three.js"], "url": "https://github.com/cigdem-gokdas/photo2avatar"
         },
         {
           "id": "photo2character", "title": "photo2character", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Tek fotoğraftan yürüyen, el sallayan ve konuşan küçük bir çizgi film karakteri.", "en": "One photo in, a little cartoon character out that walks, waves and talks."},
-          "say": {"tr": "photo2character, fotoğrafından küçük bir çizgi film karakteri yapıyor. Yürüyor, el sallıyor ve konuşuyor.", "en": "photo2character makes a little cartoon character from your photo. It walks, waves and talks."},
+          "say": {"tr": "Tek fotoğraftan yürüyen ve konuşan bir çizgi film karakteri üretiyor.", "en": "It makes a cartoon character that walks and talks from a single photo."},
           "tech": ["Python", "Blender", "MediaPipe", "Three.js"], "url": "https://github.com/cigdem-gokdas/photo2character"
         },
         {
           "id": "photo2object", "title": "photo2object", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Bir eşyanın fotoğrafından, gerçek boyutunda ve Blender'a hazır 3B model.", "en": "From a photo of an object to a clean 3D model at its real size, ready for Blender."},
-          "say": {"tr": "photo2object ise eşyalar için. Bir eşyanın fotoğrafından, gerçek boyutunda bir üç boyutlu model çıkarıyor.", "en": "And photo2object is for things. From a photo of an object it makes a 3D model at its real size."},
+          "say": {"tr": "Bir eşyanın fotoğrafından gerçek ölçülerinde 3D model üretiyor.", "en": "It makes a 3D model of an object, at its real size, from a photo."},
           "tech": ["Python", "PyTorch", "TripoSG", "BiRefNet", "Blender", "MCP"], "url": "https://github.com/cigdem-gokdas/photo2object"
         },
         {
           "id": "readmath", "title": "readmath", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "GitHub README'lerini matematik ve kodla tasarlayan Claude becerisi.", "en": "A Claude skill that designs GitHub READMEs with maths and code."},
-          "say": {"tr": "readmath, GitHub sayfalarındaki tanıtım yazılarını tasarlıyor. Bütün çizimler matematik ve kodla yapılıyor.", "en": "readmath designs the front pages of GitHub projects. Every picture is drawn with maths and code."},
+          "say": {"tr": "GitHub README'lerini matematik ve kodla tasarlayan bir Claude becerisi.", "en": "A Claude skill that designs GitHub READMEs with maths and code."},
           "tech": ["Python", "SVG", "MCP"], "url": "https://github.com/cigdem-gokdas/readmath"
         }
       ]
@@ -202,7 +202,7 @@
     {
       "id": "yetenekler", "object": "blocks", "note": {"tr": "Yeteneklerim", "en": "My skills"},
       "title": {"tr": "Yetenekler", "en": "Tech Stack"},
-      "say": {"tr": "Bunlar yapı taşlarım. Python, TypeScript, Dart ve Go ile yazıyorum, yapay zekâ ajanları kuruyorum.", "en": "These are my building blocks. I write in Python, TypeScript, Dart and Go, and I build AI agents."},
+      "say": {"tr": "En çok Python, TypeScript, Dart ve Go kullanıyorum.", "en": "I mostly use Python, TypeScript, Dart and Go."},
       "groups": [
         {"name": {"tr": "Programlama", "en": "Programming"}, "items": ["Python", "TypeScript", "JavaScript", "Dart", "Go", "C", "C++"]},
         {"name": {"tr": "Mobil ve web", "en": "Mobile and web"}, "items": ["Flutter", "React Native", "Expo", "Node.js", "Express", "HTML", "Tailwind CSS"]},
@@ -215,7 +215,7 @@
     {
       "id": "iletisim", "object": "mailbox", "note": {"tr": "İletişim bilgilerim", "en": "How to reach me"},
       "title": {"tr": "İletişim", "en": "Contact"},
-      "say": {"tr": "Bana buradan ulaşabilirsin. Mektubunu bekliyorum!", "en": "You can reach me here. I'm looking forward to your letter!"},
+      "say": {"tr": "Bana buradan ulaşabilirsin.", "en": "You can reach me here."},
       "links": [
         {"k": {"tr": "E-posta", "en": "E-mail"}, "v": "cigdemgokdas01@gmail.com", "url": "mailto:cigdemgokdas01@gmail.com"},
         {"k": "LinkedIn", "v": "linkedin.com/in/cigdemgokdas", "url": "https://www.linkedin.com/in/cigdemgokdas"},
