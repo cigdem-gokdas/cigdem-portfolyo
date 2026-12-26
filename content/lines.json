@@ -10,6 +10,21 @@
     "where": "Projeler bölümü açılınca"
   },
   {
+    "id": "proje-photo2avatar",
+    "text": "Bu, photo2avatar. Tek bir fotoğraftan konuşan üç boyutlu avatar yapıyor. Beni de o yaptı.",
+    "where": "photo2avatar açılınca"
+  },
+  {
+    "id": "proje-voice2avatar",
+    "text": "Bu, voice2avatar. Metin okuyor, izninle sesini öğreniyor ve seninle sohbet ediyor.",
+    "where": "voice2avatar açılınca"
+  },
+  {
+    "id": "proje-photo2object",
+    "text": "Bu, photo2object. Eşya fotoğraflarını gerçek boyutunda üç boyutlu modele çeviriyor.",
+    "where": "photo2object açılınca"
+  },
+  {
     "id": "proje-the-pile",
     "text": "Bu, The Pile. Staj ekibimle geliştirdiğimiz ortak oyun veritabanı.",
     "where": "The Pile açılınca"
@@ -113,16 +128,6 @@
     "id": "beceriler",
     "text": "Bunlar kullandığım teknolojiler.",
     "where": "Beceriler bölümü açılınca"
-  },
-  {
-    "id": "avatar-tik",
-    "text": "Merhaba.",
-    "where": "Avatar selam verince"
-  },
-  {
-    "id": "bosta",
-    "text": "Bir başlığa basabilirsin.",
-    "where": "Bir süre etkileşim olmayınca"
   },
   {
     "id": "iletisim",

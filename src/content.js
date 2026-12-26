@@ -13,8 +13,6 @@ export async function loadContent() {
 
 export const getLines = () => lines;
 export const getSite = () => site;
-export const getSection = (id) => site.sections.find((s) => s.id === id);
-export const getLine = (id) => lines.find((l) => l.id === id);
 
 // Satır (kalıp) seçimi: öğenin "line" alanı → öğe id'siyle eşleşen kalıp → bölümün "line" alanı.
 export function lineFor(item, section, lines) {
