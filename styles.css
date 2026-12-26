@@ -33,6 +33,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   .oda .bolum { position: absolute; left: 0; top: 0; padding: 6px 12px; white-space: nowrap; font-size: clamp(12px, 1.06vw, 17px); pointer-events: auto; transform: translate(var(--x), var(--y)) translate(-50%, -100%) rotate(var(--egim, -2deg)); transition: scale .18s; }
   .oda .bolum:nth-child(even) { --egim: 2.2deg; } .oda .bolum:nth-child(5n + 2) { --egim: -3deg; }
   .oda .bolum:hover, .oda .bolum.uzerinde { scale: 1.09; }
+  .oda .bolum { transition: scale .18s, opacity .25s; } .oda .bolum.sakli { opacity: 0; pointer-events: none; }
   .oda.acik #bolumler, .oda.yolda #bolumler { opacity: 0; visibility: hidden; }
 }
 
@@ -124,6 +125,6 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   .acik #sahne { bottom: 54vh; }
   .acik #bolumler { display: none !important; }
   #popup { inset: auto 0 0; width: auto; height: 54vh; max-height: none; --yer: translateY(0); padding: 20px 18px 26px; border-radius: 24px 24px 0 0 !important; box-shadow: 0 -6px 0 var(--kenar); }
-  #balon { font-size: 15px; padding: 9px 14px; }
+  #balon { font-size: 14px; padding: 8px 13px; max-width: 88vw; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

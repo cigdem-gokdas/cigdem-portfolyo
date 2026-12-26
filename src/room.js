@@ -23,6 +23,7 @@ function resim(w, h, ciz) {
   t.anisotropy = 4;
   return t;
 }
+const DUVAR = '#f8bcbb';
 const pano = (w, h, doku) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: doku, transparent: true, toneMapped: false }));
 
 const EKRAN = (g, w, h) => {
@@ -39,6 +40,9 @@ const TAHTA = (c) => {
   c.strokeStyle = '#ffd0db'; c.beginPath(); c.moveTo(450, 350); c.lineTo(590, 350); c.lineTo(590, 190); c.closePath(); c.stroke();
   c.font = 'italic 600 34px Georgia, serif'; c.fillText('a² + b² = c²', 400, 150);
 };
+
+// eşyanın önü kapalıysa karakterin duracağı yer
+const KONUS = { trophy: [1.08, 0, -0.55], blocks: [1.52, 0, 0.2] };
 
 export function odaKur(gltf, isik, bolumler) {
   const g = gltf.scene, bilgi = g.userData, V = THREE.DoubleSide, d = {};
@@ -72,6 +76,20 @@ export function odaKur(gltf, isik, bolumler) {
     for (let a = 0; a < 4; a++) { const p = pano(s * 0.78, s * 0.78, t), y = new THREE.Group(); p.position.z = s / 2 + 0.0025; y.rotation.y = a * PI / 2; y.add(p); k.add(y); }
   });
 
+  // yan duvarlar kameranın arkasına kadar sürer; yakın planda odanın dışı görünmez
+  for (const s of [-1, 1]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.4), new THREE.MeshBasicMaterial({ color: DUVAR, toneMapped: false }));
+    m.position.set(s * 2.996, 1.7, 3.08);
+    m.rotation.y = -s * PI / 2;
+    g.add(m);
+  }
+
+  // kupa havalanınca altında gölge izi kalmasın diye küçük bir örtü
+  const ortu = new THREE.Mesh(new THREE.CircleGeometry(0.105, 40), new THREE.MeshBasicMaterial({ color: '#ffe9d9', toneMapped: false }));
+  ortu.rotation.x = -PI / 2;
+  ortu.position.copy(d.kupa.position).y += 0.002;
+  g.add(ortu);
+
   const kutuMat = new THREE.MeshBasicMaterial(), Y = new THREE.Vector3(0, 1, 0);
   const esyalar = bolumler.filter((b) => ESYA[b.object]).map((b) => {
     const [x, z, aci] = bilgi.yer[b.object], a = aci * PI / 180, o = ESYA[b.object], yon = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
@@ -88,10 +106,10 @@ export function odaKur(gltf, isik, bolumler) {
     for (const p of parca) { oynar.attach(p); p.userData.p0.copy(p.position); p.userData.q0.copy(p.quaternion); }
     const dokun = new THREE.Vector3(...o.dokun).applyAxisAngle(Y, a).add(new THREE.Vector3(x, 0, z));
     // arkadan bakınca eli görünsün diye arka duvardakilere biraz soldan yaklaşır
-    const gel = yon.clone().applyAxisAngle(Y, aci === 0 ? -0.62 : 0);
+    const gel = yon.clone().applyAxisAngle(Y, aci !== 0 ? 0 : b.object === 'trophy' ? 0.55 : -0.62);
     const dur = dokun.clone().addScaledVector(gel, 0.37).addScaledVector(new THREE.Vector3(gel.z, 0, -gel.x), -0.04).setY(0);
-    const konus = aci === 0 ? new THREE.Vector3(x + (x < -1.5 ? 0.62 : -0.5), 0, dur.z + 0.16) : new THREE.Vector3(dur.x - (x > 0 ? 0.22 : 0), 0, dur.z + (x > 0 ? 0.1 : 0.42));
-    return { id: b.id, dugme: b.dugme, tur: b.object, nesne, oynar, d, dokun, dur, yuz: Math.atan2(-gel.x, -gel.z), konus, kamera: aci === -90 ? -0.72 : 0, etiket: new THREE.Vector3(x, o.etiket, z), kalk: 0, zipla: 9, acik: 0, hedef: 0, saat: 0 };
+    const konus = KONUS[b.object] ? new THREE.Vector3(...KONUS[b.object]) : aci === 0 ? new THREE.Vector3(x + (x < -1.5 ? 0.62 : -0.5), 0, dur.z + 0.16) : new THREE.Vector3(dur.x - (x > 0 ? 0.22 : 0), 0, dur.z + (x > 0 ? 0.1 : 0.42));
+    return { id: b.id, dugme: b.dugme, tur: b.object, nesne, oynar, d, dokun, dur, yuz: Math.atan2(-gel.x, -gel.z), konus, kamera: aci === -90 ? -0.42 : 0, etiket: new THREE.Vector3(x, o.etiket, z), kalk: 0, zipla: 9, acik: 0, hedef: 0, saat: 0 };
   });
   return { g, d, esyalar, bilgi };
 }

@@ -14,11 +14,13 @@ const ARAYUZ = {
   en: { geri: 'Back to the list', kapat: 'Close', dinle: 'Tell me again', git: 'Open project', onceki: 'Previous', sonraki: 'Next', acik: 'Sound on', kapali: 'Sound off', bolumler: 'Sections', yuk: 'Getting the room ready', dil: 'Türkçeye geç' },
 };
 const { body } = document;
-const dunyaModulu = import('./world.js');
+/** Bağlantı koparsa iki kez daha dener. */
+const dene = async (is, kalan = 2) => { try { return await is(kalan); } catch (e) { if (!kalan) throw e; await new Promise((r) => { setTimeout(r, 350); }); return dene(is, kalan - 1); } };
+const dunyaModulu = dene((kalan) => import(kalan === 2 ? './world.js' : `./world.js?${kalan}`));
 dunyaModulu.catch(() => {});
 
 async function main() {
-  const [site, kayitlar] = await Promise.all(['site', 'voice'].map((f) => fetch(`./content/${f}.json`).then((r) => r.json())));
+  const [site, kayitlar] = await Promise.all(['site', 'voice'].map((f) => dene(() => fetch(`./content/${f}.json`).then((r) => r.json()))));
   let dil = localStorage.getItem('dil') ?? (navigator.language?.startsWith('tr') ? 'tr' : 'en');
   const c = (x) => (x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? x[dil] ?? '' : x), u = (k) => ARAYUZ[dil][k];
   const ses = sesli($('balon'), kayitlar);
@@ -167,6 +169,7 @@ async function main() {
     const { Dunya } = await dunyaModulu;
     await Promise.all(['700 50px "Gabarito Variable"', '600 16px "Playpen Sans Variable"'].map((f) => document.fonts.load(f, 'Çğış'))).catch(() => {});
     const d = new Dunya($('sahne'), site.sections, {
+      dene,
       sec: (id) => git(id), tik: () => ses.tik(),
     });
     d.balon = $('balon');

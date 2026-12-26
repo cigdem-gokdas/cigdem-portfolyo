@@ -28,8 +28,8 @@ export const ACILIS = {
 
 // Uçan parçalar: hangi model, kaç tane, büyüklük
 const UCAN = {
-  desk: { ne: 'kagit', kac: 4, boy: 0.8, renk: [RENK.gok, RENK.pembe, RENK.nane, RENK.tereyag] }, books: { ne: 'kitap', kac: 1, boy: 2.1 }, globe: { ne: 'top', kac: 7, boy: 1 }, briefcase: { ne: 'kagit', kac: 5, boy: 1.05 },
-  trophy: { ne: 'yildiz', kac: 9, boy: 1 }, blocks: { ne: 'kup', kac: 5, boy: 1 }, avatar: { ne: 'tac', kac: 11, boy: 1.25 }, mailbox: { ne: 'zarf', kac: 1, boy: 2 },
+  desk: { ne: 'kagit', kac: 6, boy: 1.7, renk: [RENK.gok, RENK.pembe, RENK.nane, RENK.tereyag, RENK.krem, RENK.gul] }, books: { ne: 'kitap', kac: 1, boy: 2.1 }, globe: { ne: 'top', kac: 9, boy: 1.5 }, briefcase: { ne: 'kagit', kac: 6, boy: 1.7 },
+  trophy: { ne: 'yildiz', kac: 9, boy: 1.6 }, blocks: { ne: 'kup', kac: 5, boy: 1.6 }, avatar: { ne: 'tac', kac: 13, boy: 1.6 }, mailbox: { ne: 'zarf', kac: 1, boy: 2 },
 };
 const RENKLER = [RENK.gul, RENK.tereyag, RENK.nane, RENK.gok, RENK.krem];
 

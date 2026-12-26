@@ -101,7 +101,7 @@
     {
       "id": "egitim", "object": "books", "note": {"tr": "Eğitim bilgilerim", "en": "My education"},
       "title": {"tr": "Eğitim", "en": "Education"},
-      "say": {"tr": "Bilgisayar mühendisliğinden matematiğe uzanan bir yolum var. Kitaplığımda hepsi duruyor.", "en": "My path goes from computer engineering to mathematics. It is all here on my bookshelf."},
+      "say": {"tr": "Yıldız Teknik Üniversitesi'nde matematik okuyorum. Okuduğum yerler kitaplığımda, birini seç.", "en": "I study mathematics at Yıldız Technical University. The places I have studied are on my bookshelf, pick one."},
       "items": [
         {
           "id": "ytu", "title": {"tr": "Matematik, Lisans", "en": "BSc in Mathematics"}, "meta": {"tr": "Yıldız Teknik Üniversitesi · Ağu 2026 – Haz 2029 (beklenen)", "en": "Yıldız Technical University · Aug 2026 – Jun 2029 (expected)"},
