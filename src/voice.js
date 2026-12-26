@@ -1,30 +1,35 @@
-// Avatarın konuşması: assets/voice/<id>.mp3 varsa o ses, yoksa altyazı ve sessiz dudaklar.
-const KARAKTER = 65, EN_AZ = 1800;                           // ms: seslendirilmeyen satırın ekranda kalma süresi
+// Karakterin sesi. Sıra: voice2avatar kaydı (assets/voice/<dil>/<id>.mp3), yoksa tarayıcının sesi, o da yoksa sessiz dudaklar.
+const KARAKTER = 62, EN_AZ = 1800;                           // ms: karakter yoksa balonun ekranda kalma süresi
 
-export function voice(altyazi, dugme) {
-  let acik = true, sira = 0;
-  const yaz = () => { dugme.textContent = acik ? 'Ses açık' : 'Ses kapalı'; };
-  yaz();
-  dugme.addEventListener('click', () => { acik = !acik; yaz(); if (!acik) v.speaker?.hush(); });
-
+export function sesli(balon, kayitlar) {
+  let sira = 0;
+  const depo = new Map();
   const v = {
-    speaker: null,                                           // photo2avatar Player
-    hush() { sira++; altyazi.textContent = ''; v.speaker?.hush(); },
-    async say(satir) {
-      v.hush();
-      if (!satir) return;
-      const benim = ++sira;
-      altyazi.textContent = satir.text;
-      let audio = null;
-      // tarayıcılar ilk tıklamadan önce ses çalmaz
-      if (acik && satir.voice && v.speaker && navigator.userActivation?.hasBeenActive) {
-        audio = await fetch(`./assets/voice/${satir.id}.mp3`).then((r) => r.arrayBuffer()).then((b) => v.speaker.audio.decodeAudioData(b)).catch(() => null);
+    acik: localStorage.getItem('ses') !== 'kapali',
+    avatar: null,
+    ac(acik) { v.acik = acik; localStorage.setItem('ses', acik ? 'acik' : 'kapali'); if (!acik) v.sus(); },
+    sus() { sira++; balon.hidden = true; v.avatar?.sus(); },
+    /** Tıklama sesi: iki kısa, yumuşak nota. */
+    tik() {
+      if (!v.acik || !v.avatar || !navigator.userActivation?.hasBeenActive) return;
+      const c = v.avatar.ses, t = c.currentTime;
+      c.resume();
+      [[880, 0], [1320, 0.06]].forEach(([f, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(0.09, t + d + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.2); o.connect(g).connect(c.destination); o.start(t + d); o.stop(t + d + 0.22); });
+    },
+    async soyle(id, metin, dil) {
+      v.sus();
+      const benim = ++sira, ad = `${dil}/${id}`, izin = v.acik && navigator.userActivation?.hasBeenActive;   // ilk tıklamadan önce ses çalınamaz
+      balon.textContent = metin;
+      balon.hidden = false;
+      let ses = null;
+      if (izin && v.avatar && kayitlar[dil]?.includes(id)) {
+        if (!depo.has(ad)) depo.set(ad, fetch(`./assets/voice/${ad}.mp3`).then((r) => r.arrayBuffer()).then((b) => v.avatar.ses.decodeAudioData(b)).catch(() => null));
+        ses = await depo.get(ad);
         if (benim !== sira) return;
       }
-      const bitti = v.speaker?.say(satir.text, { lang: 'tr', audio, mute: !audio });
-      const sure = new Promise((r) => { setTimeout(r, Math.max(EN_AZ, satir.text.length * KARAKTER)); });
-      await (audio ? bitti : sure);
-      if (benim === sira) altyazi.textContent = '';
+      const sure = new Promise((r) => { setTimeout(r, Math.max(EN_AZ, metin.length * KARAKTER)); });
+      if (v.avatar) { const s = v.avatar.soyle(metin, { dil, ses, sessiz: !izin }); await (izin ? s : Promise.all([s, sure])); } else await sure;
+      if (benim === sira) balon.hidden = true;
     },
   };
   return v;

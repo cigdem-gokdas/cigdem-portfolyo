@@ -6,7 +6,7 @@ from geo import A, along, ball, egg, grid_faces, lin, mesh, mix, paint, pill, sm
 C = A([0, 0, .945])                                   # ışınların çıktığı nokta
 EX, EZ, ER = .0690, .934, .0560                        # göz: yana, yükseklik, yarıçap
 MZ, MW = .846, .0335                                   # ağız: yükseklik, yarı genişlik
-SKIN, LIP, BLUSH, BROW = lin("#f3c8ad"), lin("#d0686c"), lin("#ee8f83"), lin("#38231c")
+SKIN, LIP, BLUSH, BROW = lin("#f6c7b0"), lin("#d0686c"), lin("#ee8f83"), lin("#38231c")
 
 
 def field(p):
@@ -15,8 +15,8 @@ def field(p):
     d = egg(q, (0, .014, .985), (.158, .164, .158))
     d = smin(d, egg(q, (0, -.028, .897), (.126, .126, .110)), .05)
     d = smin(d, ball(q, (.064, -.088, .878), .057), .04)
-    d = smin(d, ball(q, (0, -.112, .810), .030), .05)
-    d = smax(d, -egg(q, (EX, -.206, EZ + .010), (.046, .050, .036)), .03)
+    d = smin(d, pill(q, (0, -.106, .812), (.020, -.102, .815), .031), .075)
+    d = smax(d, -egg(q, (EX, -.213, EZ + .012), (.046, .050, .036)), .03)
     d = smin(d, pill(q, (0, -.142, .935), (0, -.168, .897), .006, .010), .03)
     d = smin(d, egg(q, (0, -.1735, .8935), (.0165, .0165, .0135)), .012)
     d = smin(d, ball(q, (.0125, -.164, .8895), .0085), .008)
@@ -46,12 +46,12 @@ def front(x, z):
 # --- ağız hareketleri: her nokta (x, z, açı, uzaklık, üst/alt) bilir ---------------------------------------
 def moves(P, x, z, sn, dist, jaw=0, wide=0, rnd=0, smile=0, press=0, ff=0, frown=0):
     d = np.zeros_like(P)
-    up, s = sn >= 0, np.abs(sn)
+    up, s = sn >= 0, np.abs(sn) ** 1.45
     nx = np.clip(x / MW, -1.6, 1.6)
     near, mid = np.exp(-(dist / .022) ** 2), np.exp(-(dist / .045) ** 2)
     low = np.where(dist < .03, 1 - .25 * (dist / .03) ** 2, .75 * (1 - sstep(.03, .115, dist))) * (P[:, 1] < .02)
     span = mix(s, np.ones_like(s), sstep(.0, .05, dist))
-    d[:, 2] += np.where(up, jaw * .16 * s * mid, -jaw * span * low)
+    d[:, 2] += np.where(up, jaw * .24 * s * mid, -jaw * span * low)
     d[:, 1] += np.where(up, 0, jaw * .22 * low)
     d[:, 0] += wide * nx * mid * .9 - jaw * .10 * nx * near
     d[:, 0] += -x * .55 * rnd * mid
@@ -103,7 +103,7 @@ def lid(side, blink=0., squint=0., wide=0., rings=11, n=56):
         px, pz = x + (ox - x) * k, z + (oz - z) * k
         r = ER + .0022
         ys = ey - np.sqrt(np.maximum(r * r - px * px - pz * pz, (.35 * r) ** 2))
-        yh = front(EX + px, EZ + pz) - .0004
+        yh = front(EX + px, EZ + pz) - .0007
         soft = -smin(-smin(ys, yh, .012), np.full(n, .1), 1e-6)
         y = ys + (soft - ys) * sstep(0, .35, k)
         y = y + (yh - y) * np.where(s < 0, sstep(.02, .75, k), sstep(.35, 1, k))
@@ -132,6 +132,26 @@ def face_colour(P):
     c = mix(c, BLUSH, .32 * f * np.exp(-(x / .018) ** 2 - ((z - .893) / .014) ** 2))
     c = mix(c, lin("#e2a184"), .35 * f * np.exp(-((x - EX) / .036) ** 2 - ((z - EZ - .026) / .014) ** 2))
     return mix(c, lin("#e0a68a"), .5 * sstep(.80, .775, z))
+
+
+def slope(p):
+    """Yüz alanının eğimi: pürüzsüz normal."""
+    h = 1.5e-3
+    g = np.stack([field(p + A(e_) * h) - field(p - A(e_) * h) for e_ in np.eye(3)], -1)
+    return g / np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
+
+
+def normals(ob, w, n):
+    me = ob.data
+    own = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("normal", own)
+    own = own.reshape(-1, 3)
+    if (own * n)[w > .9].sum() < 0:                                   # ağ içe bakıyor
+        me.flip_normals()
+        own = -own
+    m = own * (1 - w[:, None]) + n * w[:, None]
+    m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9)
+    me.normals_split_custom_set_from_vertices(m.tolist())
 
 
 def iris(size=512):
@@ -202,20 +222,21 @@ def build():
     col = mix(col, lin("#8c3a40"), .8 * np.exp(-(gap / .0011) ** 2) * (np.abs(x) < MW * 1.05))
     # göz kapağının altında kalan yüz içeri çekilir
     e = np.hypot((np.abs(P[:, 0]) - EX) / .064, (P[:, 2] - EZ - .002) / np.where(P[:, 2] > EZ + .002, .0540, .0480))
-    P[:, 1] += np.where(P[:, 1] < 0, .024 * (1 - sstep(.72, .97, e)), 0)
+    P0 = P.copy()
+    P[:, 1] += np.where(P[:, 1] < 0, .024 * (1 - sstep(.68, 1.0, e)), 0)
     F = grid_faces(rings, n, flip=False)
     # ağzın içi
     bag = [P[:n]]
-    for k, (sx, dy, dz) in enumerate(((.97, .004, .0012), (.95, .011, .012), (.8, .026, .017), (.4, .045, .010))):
+    for k, (sx, dy, dz) in enumerate(((.97, .004, .0012), (.95, .011, .012), (.8, .026, .017), (.4, .045, .010), (.0, .050, .0))):
         b = P[:n].copy()
         b[:, 0] *= sx
         b[:, 1] += dy
         b[:, 2] += dz * np.sign(sn) * np.abs(sn) ** .6
         bag.append(b)
     V = [P] + bag[1:]
-    cols = [col] + [np.tile(lin(h_), (n, 1)) for h_ in ("#a04a4e", "#6a2429", "#4a171c", "#34100f")]
+    cols = [col] + [np.tile(lin(h_), (n, 1)) for h_ in ("#a04a4e", "#6a2429", "#4a171c", "#34100f", "#2a0c0c")]
     N0 = len(P)
-    for k in range(4):
+    for k in range(5):
         a = np.arange(n) if k == 0 else N0 + (k - 1) * n + np.arange(n)
         b = N0 + k * n + np.arange(n)
         F = np.vstack([F, np.stack([a, b, np.roll(b, -1), np.roll(a, -1)], -1)])
@@ -228,14 +249,17 @@ def build():
     sh = {}
     for name, a in SHAPES.items():
         d = moves(P, x, z, SN, dist, **a)
-        inner = [d[:n] * k for k in (1, .95, .8, .4)]
+        inner = [d[:n] * k for k in (1, .95, .8, .4, .3)]
         sh[name] = np.vstack([d] + inner)
     brow = lambda lo, hi: np.exp(-((np.abs(V[:, 0]) - (lo + hi) / 2) / .03) ** 2 - ((V[:, 2] - 1.002) / .02) ** 2) * (V[:, 1] < 0)
     for name, dz, r_ in (("browInnerUp", .007, (.0, .05)), ("browOuterUp", .006, (.05, .11)), ("browDown", -.005, (.02, .08))):
         d = np.zeros_like(V)
         d[:, 2] = dz * brow(*r_)
         sh[name] = d
-    out.append(mesh("Face", V, F, colr, skin, {"Head": np.ones(len(V))}, sh))
+    ob = mesh("Face", V, F, colr, skin, {"Head": np.ones(len(V))}, sh)
+    rim = (1 - sstep(1.12, 1.30, e)) * (P0[:, 1] < 0)
+    normals(ob, np.concatenate([rim, np.zeros(len(V) - len(P))]), np.vstack([slope(P0), np.zeros((len(V) - len(P), 3))]))
+    out.append(ob)
 
     # göz kapakları, kirpikler, gözler, kaşlar
     lash, dark = paint("Lash", .6), None
@@ -250,7 +274,9 @@ def build():
         t = np.repeat(np.concatenate([[0, 0], np.linspace(0, 1, rg - 1)[1:]]), nn)
         cl = mix(cl, lin("#c47c69"), .55 * np.exp(-(t / .10) ** 2))
         keys = {f"eyeBlink{S}": dict(blink=1), "eyeSquint": dict(squint=1), "eyeWide": dict(wide=1)}
-        out.append(mesh(f"Lid{S}", v, fl, cl, skin, {"Head": np.ones(len(v))}, {k: lid(side, **a).reshape(-1, 3) - v for k, a in keys.items()}))
+        ob = mesh(f"Lid{S}", v, fl, cl, skin, {"Head": np.ones(len(v))}, {k: lid(side, **a).reshape(-1, 3) - v for k, a in keys.items()})
+        normals(ob, sstep(.45, .92, t), slope(v))
+        out.append(ob)
 
         def lashes(**a):
             L = lid(side, **a)
@@ -297,7 +323,7 @@ def build():
             bz = bz + i * .010 * (1 - u) ** 1.3 + o_ * .009 * u - d_ * (.010 * (1 - u) + .003)
             bx = bx - d_ * .004 * (1 - u)
             pth = np.stack([side * bx, front(bx, bz) - .0012, bz], -1)
-            wd = .0064 * np.sin(np.pi * np.clip(.03 + .94 * u ** .75, 0, 1)) ** .7 + .0003
+            wd = .0060 * np.sin(np.pi * np.clip(.05 + .90 * u ** .75, 0, 1)) ** .6 * (sstep(-.02, .14, u) * sstep(1.02, .78, u)) ** .6 + .0001
             nrm = np.stack([side * bx * 4, np.full(18, -1.), np.zeros(18)], -1)
             nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
             return tube(pth, wd, wd * .42, nrm, 10)
@@ -318,7 +344,7 @@ def build():
         low.append(np.full(len(v), k))
 
     for zc, hh, k in ((MZ + .0065, .0062, 0), (MZ - .0085, .0050, 1)):
-        pth = np.stack([.027 * a, y0 + .0135 + .017 * a ** 2, np.full(25, zc) + .003 * a ** 2], -1)
+        pth = np.stack([.0325 * a, y0 + .0125 + .021 * a ** 2, np.full(25, zc) + .003 * a ** 2], -1)
         v, f = tube(pth, np.full(25, hh), np.full(25, .0026), np.tile(A([0, -1., 0]), (25, 1)), 12)
         add(v, f, "#fffaf4", k)
     ph, t2 = np.meshgrid(np.linspace(0, np.pi, 12), np.linspace(0, 2 * np.pi, 20, endpoint=False), indexing="ij")

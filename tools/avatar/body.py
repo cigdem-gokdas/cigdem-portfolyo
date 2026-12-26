@@ -166,7 +166,7 @@ def free(v, w):
 def build():
     out = []
     wool, skin = paint("Wool", .92, spec=.2), paint("Skin2", .52, spec=.35)
-    leather, cloth, gold = paint("Leather", .36, spec=.5), paint("Cloth", .85, spec=.25), paint("Gold", .3)
+    leather, cloth, gold = paint("Leather", .5, spec=.4), paint("Cloth", .85, spec=.25), paint("Gold", .3)
     P = lambda names: names
     v, f = skin_of(poncho, (-.31, -.16, .41), (.31, .16, .78), .0042, 4)
     q = sym(v)

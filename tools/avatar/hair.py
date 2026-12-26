@@ -51,7 +51,7 @@ def lock(ys, side, phi, zend, lift, wmax, thick, amp, seed, n=34, m=12):
     s = u * L[-1]
     p0 = side * 1.1 + phi * 1.6 + r.uniform(-.35, .35)
     wv = amp * sstep(.17, .42, s)
-    path = path + b * (wv * np.sin(s * 40 + p0))[:, None] + nr * (wv * .55 * np.cos(s * 40 + p0) + (lift + .004) * sstep(0, .35, u) - (.022 * (1 - sstep(0, .32, u)) if wmax < .02 else .006 * (1 - sstep(0, .10, u))))[:, None]
+    path = path + b * (wv * np.sin(s * 40 + p0))[:, None] + nr * (wv * .55 * np.cos(s * 40 + p0) + (lift + .004) * sstep(0, .35, u) - (.022 * (1 - sstep(0, .32, u)) if wmax < .02 else .015 * (1 - sstep(0, .13, u))))[:, None]
     wd = wmax * (.62 + .38 * sstep(0, .30, u)) * (1 - sstep(.62, 1.0, u) * .93)
     th = thick * (.20 + .80 * sstep(0, .42, u)) * (1 - sstep(.70, 1.0, u) * .90)
     a = np.linspace(0, 2 * np.pi, m, endpoint=False)

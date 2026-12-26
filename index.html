@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Çiğdem Gökdaş</title>
-  <meta name="description" content="Çiğdem Gökdaş: yapay zeka, web ve mobil projeleri.">
+  <meta name="description" content="Çiğdem Gökdaş: matematik öğrencisi, yapay zekâ ve yazılım geliştirme. 3B odamda gez, sana anlatayım.">
   <meta name="theme-color" content="#fbe6ec">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <!-- Sabit sürümler, derleme yok -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/gabarito@6.0.0/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@6.0.0/index.css">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="preload" href="./assets/avatar.glb" as="fetch" crossorigin>
   <script type="importmap">
   {
     "imports": {
@@ -22,13 +23,14 @@
 </head>
 <body>
   <div id="sahne" aria-hidden="true"></div>
-  <header>
-    <button id="ad" type="button"></button>
-    <button id="ses" type="button"></button>
+  <p id="balon" aria-live="polite" hidden></p>
+  <header id="tepe">
+    <h1><button id="ad" type="button"></button><span id="rol"></span></h1>
+    <div><button id="dil" type="button"></button><button id="ses" type="button"></button></div>
   </header>
-  <nav id="bolumler" aria-label="Bölümler"></nav>
-  <main id="icerik" tabindex="-1" hidden></main>
-  <p id="altyazi" aria-live="polite"></p>
+  <nav id="bolumler"></nav>
+  <main id="popup" role="dialog" tabindex="-1" hidden></main>
+  <div id="yukleniyor"><span id="yukleniyor-yazi"></span><i><b id="yuzde"></b></i></div>
   <noscript>Bu sayfa JavaScript ile çalışır.</noscript>
   <script type="module" src="./src/main.js"></script>
 </body>

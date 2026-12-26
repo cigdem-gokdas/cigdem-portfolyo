@@ -131,7 +131,7 @@ def idle(t, T=5.):
     return breathe(P(hip=(.006 * sway, 0, -.003), hr=(0, 1.1 * sway, 0), sp=(0, -1.6 * sway, 0), hd=(1.0 * S(t, T, 2, .2), 1.5 * S(t, T, 1, .3), 2.0 * S(t, T, 1, .1))), t, T)
 
 
-STEP = .095
+STEP = .118
 
 
 def walk(t, T=.8):
@@ -150,7 +150,7 @@ def walk(t, T=.8):
         a[1] += .062 * k - .012
         a[2] += .016 * abs(k) + (.012 if k < 0 else 0) * abs(k)
         a[4] += .45 * k
-    return P(L=L, R=R, fl=foot(p), fr=foot(p + .5), hip=(.007 * s, 0, -.013 - .006 * c2), hr=(2, -2.0 * s, 5 * c),
+    return P(L=L, R=R, fl=foot(p), fr=foot(p + .5), hip=(.007 * s, 0, -.019 - .007 * c2), hr=(2, -2.0 * s, 5 * c),
              sp=(2.0, 2.2 * s, -5 * c), ch=(0, .8 * s, -5 * c), hd=(-2 + 1.2 * c2, -.8 * s, 5 * c))
 
 

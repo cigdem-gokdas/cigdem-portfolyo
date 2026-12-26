@@ -25,5 +25,5 @@ def skeleton(bones, parts):
 def export(path):
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", export_yup=True, export_animations=True,
                               export_animation_mode="NLA_TRACKS", export_force_sampling=True, export_frame_step=2,
-                              export_optimize_animation_size=True, export_morph=True, export_morph_normal=True,
+                              export_optimize_animation_size=True, export_morph=True, export_morph_normal=False,
                               export_vertex_color="MATERIAL", export_skins=True, export_all_influences=False, export_apply=False)
