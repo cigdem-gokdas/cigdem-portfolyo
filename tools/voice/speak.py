@@ -48,7 +48,8 @@ def cumleler(site):
     for b in site["sections"]:
         yield b["id"], b["say"]
         for o in b.get("items", []):
-            yield f"{b['id']}-{o['id']}", o["say"]
+            if "say" in o:
+                yield f"{b['id']}-{o['id']}", o["say"]
 
 
 def main():
