@@ -53,6 +53,11 @@
           "tech": ["Three.js", "Blender", "Vercel"], "url": "https://github.com/cigdem-gokdas/cigdem-portfolyo"
         },
         {
+          "id": "kagidin-yolculugu", "title": {"tr": "Kâğıdın Yolculuğu", "en": "The Journey of Paper"}, "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "text": {"tr": "Göktaş Matbaa için 3B site önerisi. Boş bir kâğıt sen kaydırdıkça basılıyor, kesiliyor ve kutu oluyor.", "en": "A 3D website proposal for a print shop. As you scroll, a blank sheet is printed, cut and folded into a box."},
+          "tech": ["Three.js", "GLSL", "JavaScript"], "repos": [{"k": {"tr": "Siteyi aç", "en": "Open the site"}, "url": "https://cigdem-gokdas.github.io/kagidin-yolculugu/"}, {"k": "GitHub", "url": "https://github.com/cigdem-gokdas/kagidin-yolculugu"}]
+        },
+        {
           "id": "goktas-matbaa-web", "title": {"tr": "Göktaş Matbaa Web Sitesi", "en": "Göktaş Matbaa Website"}, "meta": {"tr": "Nis 2026", "en": "Apr 2026"},
           "text": {"tr": "Yerel bir matbaa için yayında olan mobil uyumlu site.", "en": "A live, mobile-friendly site for a local print shop."},
           "say": {"tr": "Bir matbaa için yaptığım web sitesi. İlk gerçek projemdi, şu an yayında.", "en": "A website for a print shop. It was my first real project, and it is live."},

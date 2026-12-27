@@ -34,7 +34,7 @@ async function main() {
   const etiketler = (l) => l?.length ? el('ul', { className: 'etiketler' }, l.map((t) => el('li', {}, c(t)))) : null;
   const rozet = (o) => o.badge ? el('span', { className: 'rozet' }, c(o.badge)) : null;
   const dugme = (ad, cls, is) => { const b = el('button', { type: 'button', className: cls }, ad); b.addEventListener('click', is); return b; };
-  const anlat = () => acikOge ? ses.soyle(`${acikBolum.id}-${acikOge.id}`, c(acikOge.say), dil) : ses.soyle(acikBolum.id, c(acikBolum.say), dil);
+  const anlat = () => (acikOge ?? acikBolum).say && (acikOge ? ses.soyle(`${acikBolum.id}-${acikOge.id}`, c(acikOge.say), dil) : ses.soyle(acikBolum.id, c(acikBolum.say), dil));
 
   function kart(b, o, i) {
     const k = dugme('', 'kart', () => git(b.id, o.id));
@@ -51,7 +51,7 @@ async function main() {
         o.text && el('p', { className: 'metin' }, c(o.text)),
         o.bullets && el('ul', { className: 'maddeler' }, c(o.bullets).map((m) => el('li', {}, m))),
         etiketler(o.tech),
-        el('div', { className: 'alt' }, (o.repos ?? (o.url ? [{ k: u('git'), url: o.url }] : [])).map((l) => el('a', { className: 'ana', href: l.url, target: '_blank', rel: 'noopener' }, l.k)), dugme(u('dinle'), 'yan', anlat)),
+        el('div', { className: 'alt' }, (o.repos ?? (o.url ? [{ k: u('git'), url: o.url }] : [])).map((l) => el('a', { className: 'ana', href: l.url, target: '_blank', rel: 'noopener' }, c(l.k))), o.say ? dugme(u('dinle'), 'yan', anlat) : ''),
         el('nav', { className: 'gezin' }, dugme(`‹ ${u('onceki')}`, '', git2(-1)), el('span', {}, `${n + 1} / ${b.items.length}`), dugme(`${u('sonraki')} ›`, '', git2(1))),
       ];
     }
