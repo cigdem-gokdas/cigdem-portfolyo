@@ -54,17 +54,20 @@ export class Dunya {
     new ResizeObserver(() => this.boy()).observe(yer);
     this.boy();
     Object.assign(this.k, this.cerceve());
-    let basili = null;
+    let basili = null, kaydi = false;
     yer.addEventListener('pointerdown', (e) => { basili = { x: e.clientX, k: this.kaydir, oynadi: false }; });
     addEventListener('pointermove', (e) => {
       this.fare.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2);
       if (basili && !genis.matches && !this.acik) { const d = (e.clientX - basili.x) / yer.clientWidth; if (Math.abs(d) > 0.02) basili.oynadi = true; if (basili.oynadi) this.kaydir = kis(basili.k - d * this.k.h * this.kamera.aspect, -2, 2); }
       else if (e.target === r.domElement) { const q = this.altinda(e); this.uzerinde(q.karakter ? this.ben : q.esya ?? null); };
     });
-    yer.addEventListener('pointerup', (e) => {
-      const oynadi = basili?.oynadi;
+    yer.addEventListener('pointerup', () => {
+      kaydi = basili?.oynadi;
       basili = null;
-      if (oynadi) return;
+    });
+    // pointerup değil click: Safari ses iznini click'le verir
+    yer.addEventListener('click', (e) => {
+      if (kaydi) return;
       const { esya, karakter } = this.altinda(e);
       if (karakter) sec(this.ben.id); else if (esya) sec(esya.id);
     });

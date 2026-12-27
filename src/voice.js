@@ -4,13 +4,13 @@ import { okunan } from './dudak.js';
 const KARAKTER = 62, EN_AZ = 1800;                           // ms: karakter yoksa balonun ekranda kalma süresi
 
 export function sesli(balon, kayitlar, okunus = {}) {
-  let sira = 0;
+  let sira = 0, dokunuldu = false;
   const depo = new Map();
   const v = {
     acik: localStorage.getItem('ses') !== 'kapali',
     avatar: null,
     /** Tarayıcı ses çalmaya izin veriyor mu? Çoğu, sayfaya bir kez dokunulmadan vermez. */
-    izinli: () => !!navigator.userActivation?.hasBeenActive || v.avatar?.ses.state === 'running',
+    izinli: () => dokunuldu || !!navigator.userActivation?.hasBeenActive || v.avatar?.ses.state === 'running',
     ac(acik) { v.acik = acik; localStorage.setItem('ses', acik ? 'acik' : 'kapali'); if (!acik) v.sus(); },
     sus() { sira++; balon.hidden = true; v.avatar?.sus(); },
     /** Tıklama sesi: iki kısa, yumuşak nota. */
@@ -38,5 +38,18 @@ export function sesli(balon, kayitlar, okunus = {}) {
       return true;                                            // sonuna kadar söyledi
     },
   };
+  // Telefonlar sesi ancak dokunuşun içinde açtırır; arka plandan dönünce de yeniden ister. 'playback': iPhone'un sessiz tuşu kısmaz.
+  for (const ne of ['touchend', 'click', 'keydown']) addEventListener(ne, () => {
+    dokunuldu = true;
+    const c = v.avatar?.ses;
+    if (!c || !v.acik) return;
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    if (c.state === 'running') return;
+    c.resume();
+    const k = c.createBufferSource();
+    k.buffer = c.createBuffer(1, 1, 22050);
+    k.connect(c.destination);
+    k.start();
+  }, true);
   return v;
 }
