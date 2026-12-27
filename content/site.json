@@ -209,12 +209,12 @@
     {
       "id": "yetenekler", "object": "blocks", "note": {"tr": "Yeteneklerim", "en": "My skills"},
       "title": {"tr": "Yetenekler", "en": "Tech Stack"},
-      "say": {"tr": "En çok Python, TypeScript, Dart ve Go kullanıyorum.", "en": "I mostly use Python, TypeScript, Dart and Go."},
+      "say": {"tr": "Yerel yapay zekâ için Ollama ve PyTorch, ajanlar için MCP ve Claude Agent SDK kullanıyorum. Uçtan uca ürün geliştirirken de Flutter, React Native, Next.js ve Supabase ile çalışıyorum.", "en": "I use Ollama and PyTorch for local AI, and MCP and the Claude Agent SDK for agents. When I build products end to end, I work with Flutter, React Native, Next.js and Supabase."},
       "groups": [
         {"name": {"tr": "Programlama", "en": "Programming"}, "items": ["Python", "TypeScript", "JavaScript", "Dart", "Go", "C", "C++"]},
-        {"name": {"tr": "Mobil ve web", "en": "Mobile and web"}, "items": ["Flutter", "React Native", "Expo", "Node.js", "Express", "HTML", "Tailwind CSS"]},
+        {"name": {"tr": "Mobil ve web", "en": "Mobile and web"}, "items": ["Flutter", "React Native", "Expo", "Next.js", "Node.js", "Express", "HTML", "Tailwind CSS"]},
         {"name": {"tr": "Veritabanı", "en": "Databases"}, "items": ["PostgreSQL", "Prisma", "Supabase", "MongoDB", "SQLite", "FalkorDB", "ChromaDB"]},
-        {"name": {"tr": "Yapay zekâ", "en": "AI"}, "items": [{"tr": "LLM ajanları", "en": "LLM agents"}, "MCP", "Claude Agent SDK", "Gemini API", "Ollama", {"tr": "Bilgi grafları", "en": "Knowledge graphs"}]},
+        {"name": {"tr": "Yapay zekâ", "en": "AI"}, "items": [{"tr": "LLM ajanları", "en": "LLM agents"}, "MCP", "Claude Agent SDK", "Gemini API", "Ollama", "PyTorch", {"tr": "Bilgi grafları", "en": "Knowledge graphs"}]},
         {"name": {"tr": "YZ araçları", "en": "AI tools"}, "items": ["Claude Code", "Codex", "Cursor", "GitHub Copilot", "Gemini CLI"]},
         {"name": {"tr": "Araçlar", "en": "Tools"}, "items": ["Git", "Docker", "Firebase", "RevenueCat", "Vercel", "Netlify", "Playwright", "Selenium", "Excel"]}
       ]

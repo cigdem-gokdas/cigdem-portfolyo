@@ -37,7 +37,14 @@
   "TripoSG": "Tripo es ci",
   "BiRefNet": "Bi Ref Net",
   "README": "ridmi",
-  "Claude": "Klod"
+  "Claude": "Klod",
+  "Ollama": "Olama",
+  "PyTorch": "Paytorç",
+  "MCP": "em si pi",
+  "Agent SDK": "Eycınt es di key",
+  "React Native": "Riekt Neytiv",
+  "Next.js": "Nekst cey es",
+  "Supabase": "Supabeys"
  },
  "en": {
   "Çiğdem": "Cheedem",
@@ -55,6 +62,10 @@
   "VoxCPM2": "Vox C P M two",
   "TripoSG": "Tripo S G",
   "BiRefNet": "By Ref Net",
-  "READMEs": "read-mes"
+  "READMEs": "read-mes",
+  "PyTorch": "Pie Torch",
+  "MCP": "M C P",
+  "SDK": "S D K",
+  "Next.js": "Next J S"
  }
 }
