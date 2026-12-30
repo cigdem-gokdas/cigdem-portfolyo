@@ -15,7 +15,7 @@ CV'mi okumak yerine odamda gezebilirsin. Kapı açılır, avatarım içeri girer
 
 *İlk açılış. Eşyaların üstündeki notlar ne çıkacağını söyler.*
 
-<img src="docs/yildizlar.jpg" width="424" alt="Kupadan çıkan yıldızlar birleşip büyüyor, birazdan pencereye dönüşecek"> <img src="docs/hackathonlar.jpg" width="424" alt="Avatar hackathonları anlatıyor, yanında hackathon listesi açık">
+<img src="docs/yildizlar.jpg" width="424" alt="Kupadan çıkan yıldızlar birleşip büyüyor, birazdan pencereye dönüşecek"> <img src="docs/hackathonlar.jpg" width="424" alt="Avatar İşleyen projesini anlatıyor; açılan pencerede solda projenin ekran görüntüsü, sağda bilgileri ve düğmesi var">
 
 *Kupaya basınca yıldızlar uçar ve hackathon listesine dönüşür.*
 
