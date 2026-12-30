@@ -1,5 +1,6 @@
 """Karakterin bütün cümlelerini voice2avatar ile seslendirir -> assets/voice/<dil>/<id>.mp3 ve content/voice.json
 
+Apple işlemcili Mac'te: tools/voice/ses.sh (kurulumu da orada).
 voice2avatar klasöründen, NVIDIA ekran kartlı bilgisayarda (ffmpeg gerekir):
     uv run python <portfolyo>/tools/voice/speak.py                    # hazır kadın sesi
     uv run python <portfolyo>/tools/voice/speak.py --voice benim-sesim # `voice2avatar clone` ile eklenen ses
@@ -15,6 +16,7 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -80,8 +82,12 @@ def main():
         return
     if isler:
         from voice2avatar.audio import save_wav
-        from voice2avatar.cli import load_engine
         from voice2avatar.voices import VoiceStore
+
+        if sys.platform == "darwin":
+            from mac import MacMotor as load_engine
+        else:
+            from voice2avatar.cli import load_engine
 
         depo, motor = VoiceStore(), load_engine()
         ses, ses_en = depo.reference(a.voice), depo.reference(a.voice_en) if a.voice_en else None
