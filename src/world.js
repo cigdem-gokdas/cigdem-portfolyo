@@ -371,12 +371,5 @@ export class Dunya {
       e.dugme.style.setProperty('--x', `${kis(((v.x + 1) / 2) * w, yari, w - yari).toFixed(1)}px`);
       e.dugme.style.setProperty('--y', `${(((1 - v.y) / 2) * h).toFixed(1)}px`);
     }
-    const b = this.balon;
-    this.ben?.dugme.classList.toggle('sakli', !!b && !b.hidden);
-    if (b && this.avatar && !b.hidden) {
-      v.copy(this.avatar.yer).setY(1.3).project(this.kamera);
-      const en = b.offsetWidth / 2 + 14, x = kis(((v.x + 1) / 2) * w, en, w - en), y = Math.max(((1 - v.y) / 2) * h, b.offsetHeight + (genis.matches ? 84 : 70));
-      b.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
-    }
   }
 }

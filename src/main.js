@@ -11,8 +11,8 @@ const el = (tag, attrs = {}, ...kids) => {
   return e;
 };
 const ARAYUZ = {
-  tr: { geri: 'Listeye dön', kapat: 'Kapat', dinle: 'Tekrar anlat', git: 'Projeye git', onceki: 'Önceki', sonraki: 'Sonraki', acik: 'Ses açık', kapali: 'Ses kapalı', bolumler: 'Bölümler', yuk: 'Oda hazırlanıyor', dil: 'Switch to English' },
-  en: { geri: 'Back to the list', kapat: 'Close', dinle: 'Tell me again', git: 'Open project', onceki: 'Previous', sonraki: 'Next', acik: 'Sound on', kapali: 'Sound off', bolumler: 'Sections', yuk: 'Getting the room ready', dil: 'Türkçeye geç' },
+  tr: { geri: 'Listeye dön', kapat: 'Kapat', dinle: 'Tekrar anlat', ekran: 'ekran görüntüsü', git: 'Projeyi incele', onceki: 'Önceki', sonraki: 'Sonraki', acik: 'Ses açık', kapali: 'Ses kapalı', bolumler: 'Bölümler', dil: 'Switch to English' },
+  en: { geri: 'Back to the list', kapat: 'Close', dinle: 'Tell me again', ekran: 'screenshot', git: 'View project', onceki: 'Previous', sonraki: 'Next', acik: 'Sound on', kapali: 'Sound off', bolumler: 'Sections', dil: 'Türkçeye geç' },
 };
 const { body } = document;
 /** Bağlantı koparsa iki kez daha dener. */
@@ -24,7 +24,7 @@ async function main() {
   const [site, kayitlar, okunus] = await Promise.all(['site', 'voice', 'okunus'].map((f) => dene(() => fetch(`./content/${f}.json`).then((r) => r.json()))));
   let dil = localStorage.getItem('dil') ?? (navigator.language?.startsWith('tr') ? 'tr' : 'en');
   const c = (x) => (x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? x[dil] ?? '' : x), u = (k) => ARAYUZ[dil][k];
-  const ses = sesli($('balon'), kayitlar, okunus);
+  const ses = sesli($('okur'), kayitlar, okunus);
   let selamladi = false;
   let dunya = null, acikBolum = null, acikOge = null, icerden = false;
 
@@ -39,19 +39,29 @@ async function main() {
   function kart(b, o, i) {
     const k = dugme('', 'kart', () => git(b.id, o.id));
     k.style.setProperty('--i', i);
-    k.append(el('span', { className: 'kart-bas' }, el('strong', {}, c(o.title)), rozet(o) ?? ''), el('span', { className: 'meta' }, c(o.meta)));
+    k.append(kucuk(o) ?? '', el('span', { className: 'kart-yazi' }, el('span', { className: 'kart-bas' }, el('strong', {}, c(o.title)), rozet(o) ?? ''), el('span', { className: 'meta' }, c(o.meta))));
     return k;
+  }
+  const resim = (ad, alt) => el('img', { src: `./assets/proje/${ad}.webp`, alt, decoding: 'async' });
+  const kucuk = (o) => o.foto && el('span', { className: 'kucuk' }, resim(o.foto, ''));
+  /** Projenin gerçek ekranı; telefon ekranı dik durur. */
+  function foto(o) {
+    if (!o.foto) return null;
+    const r = resim(o.foto, `${c(o.title)}: ${u('ekran')}`), dik = () => r.classList.toggle('dik', r.naturalHeight > r.naturalWidth);
+    if (r.complete) dik(); else r.addEventListener('load', dik);
+    return el('div', { className: 'foto' }, r);
   }
   function icerik(b, o) {
     if (o) {
       const n = b.items.indexOf(o), git2 = (d) => () => git(b.id, b.items[(n + d + b.items.length) % b.items.length].id, true);
       return [
         el('header', { className: 'ust' }, dugme(`‹ ${c(b.title)}`, 'geri', () => git(b.id)), kapatici()),
-        el('h2', {}, c(o.title), ' ', rozet(o)), el('p', { className: 'meta' }, c(o.meta)),
-        o.text && el('p', { className: 'metin' }, c(o.text)),
-        o.bullets && el('ul', { className: 'maddeler' }, c(o.bullets).map((m) => el('li', {}, m))),
-        etiketler(o.tech),
-        el('div', { className: 'alt' }, (o.repos ?? (o.url ? [{ k: u('git'), url: o.url }] : [])).map((l) => el('a', { className: 'ana', href: l.url, target: '_blank', rel: 'noopener' }, c(l.k))), o.say ? dugme(u('dinle'), 'yan', anlat) : ''),
+        el('div', { className: 'proje' }, foto(o) ?? '', el('div', { className: 'anlatim' },
+          el('h2', {}, c(o.title)), el('p', { className: 'meta' }, rozet(o) ?? '', c(o.meta)),
+          o.text ? el('p', { className: 'metin' }, c(o.text)) : '',
+          o.bullets ? el('ul', { className: 'maddeler' }, c(o.bullets).map((m) => el('li', {}, m))) : '',
+          etiketler(o.tech) ?? '',
+          el('div', { className: 'alt' }, (o.repos ?? (o.url ? [{ k: u('git'), url: o.url }] : [])).map((l, i) => el('a', { className: i ? 'yan' : 'ana', href: l.url, target: '_blank', rel: 'noopener' }, c(l.k))), o.say ? dugme(u('dinle'), 'tekrar', anlat) : ''))),
         el('nav', { className: 'gezin' }, dugme(`‹ ${u('onceki')}`, '', git2(-1)), el('span', {}, `${n + 1} / ${b.items.length}`), dugme(`${u('sonraki')} ›`, '', git2(1))),
       ];
     }
@@ -75,6 +85,7 @@ async function main() {
     if (!acikBolum) return;
     p.dataset.tur = acikBolum.object;
     p.classList.toggle('sayfa', sayfa);
+    p.classList.toggle('fotolu', !!acikOge?.foto);
     p.replaceChildren(...icerik(acikBolum, acikOge).filter(Boolean));
     p.setAttribute('aria-label', c(acikOge?.title ?? acikBolum.title));
     p.scrollTop = 0;
@@ -184,6 +195,7 @@ async function main() {
     document.documentElement.lang = dil;
     $('ad').textContent = site.name;
     $('rol').textContent = c(site.role);
+    $('giris').textContent = c(site.giris);
     dunya?.oda?.tahtaYaz(site.name, c(site.role).split(' · '));
     for (const b of site.sections) { b.dugme.textContent = c(b.note); const e = dunya && [...dunya.esyalar, dunya.ben].find((x) => x.id === b.id); if (e) e.en = undefined; }
     $('bolumler').setAttribute('aria-label', u('bolumler'));
@@ -191,7 +203,6 @@ async function main() {
     $('ses').setAttribute('aria-pressed', ses.acik);
     $('dil').textContent = dil === 'tr' ? 'EN' : 'TR';
     $('dil').setAttribute('aria-label', u('dil'));
-    $('yukleniyor-yazi').textContent = u('yuk');
   }
   // İçeri sessizce girer; ona ilk basışta selam verip kendini tanıtır, sonraki basış Hakkımda'yı açar.
   async function selam() {
@@ -220,9 +231,8 @@ async function main() {
     await Promise.all(['700 50px "Gabarito Variable"', '600 16px "Playpen Sans Variable"'].map((f) => document.fonts.load(f, 'Çğış'))).catch(() => {});
     const d = new Dunya($('sahne'), site.sections, {
       dene,
-      sec: (id) => (id === d.ben.id && !selamladi && !acikBolum && !body.classList.contains('yolda') ? selam() : git(id)), tik: () => ses.tik(),
+      sec: (id) => (id === d.ben.id && !selamladi && ses.acik && !acikBolum && !body.classList.contains('yolda') ? selam() : git(id)), tik: () => ses.tik(),
     });
-    d.balon = $('balon');
     body.classList.add('oda');
     await d.yukle((oran) => $('yukleniyor').style.setProperty('--p', oran.toFixed(3)));
     dunya = d;

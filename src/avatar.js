@@ -157,7 +157,7 @@ export class Avatar {
       if (w) { is.calis = true; is.kay = w.start - is.t; }
     };
     const t0 = performance.now();
-    u.onend = () => {                                        // ses hiç çıkmadan bittiyse dudaklar ve balon yine sürer
+    u.onend = () => {                                        // ses hiç çıkmadan bittiyse dudaklar yine sürer
       if (this.is !== is) return;
       if (performance.now() - t0 < is.iz.end * 350) is.calis = true; else is.t = Math.max(is.t, is.iz.end);
     };

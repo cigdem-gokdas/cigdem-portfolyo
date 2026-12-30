@@ -34,12 +34,11 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   .oda .bolum { position: absolute; left: 0; top: 0; padding: 6px 12px; white-space: nowrap; font-size: clamp(12px, 1.06vw, 17px); pointer-events: auto; transform: translate(var(--x), var(--y)) translate(-50%, -100%) rotate(var(--egim, -2deg)); transition: scale .18s; }
   .oda .bolum:nth-child(even) { --egim: 2.2deg; } .oda .bolum:nth-child(5n + 2) { --egim: -3deg; }
   .oda .bolum:hover, .oda .bolum.uzerinde { scale: 1.09; }
-  .oda .bolum { transition: scale .18s, opacity .25s; } .oda .bolum.sakli { opacity: 0; pointer-events: none; }
+  .oda .bolum { transition: scale .18s, opacity .25s; }
   .oda.acik #bolumler, .oda.yolda #bolumler { opacity: 0; visibility: hidden; }
 }
 
-#balon { position: fixed; z-index: 3; left: 0; top: 0; max-width: min(330px, 84vw); margin: 0; padding: 12px 18px; background: #fff; border-radius: 18px; box-shadow: 0 5px 0 var(--kenar), 0 14px 30px #a53a6326; font-size: 16px; line-height: 1.4; text-align: center; text-wrap: balance; pointer-events: none; }
-#balon::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; background: #fff; border-radius: 0 0 5px 0; transform: translateX(-50%) rotate(45deg); box-shadow: 4px 4px 0 var(--kenar); }
+#okur { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
 #popup { position: fixed; z-index: 4; right: clamp(16px, 5vw, 84px); top: 50%; width: min(560px, 46vw); max-height: min(720px, 100vh - 130px); overflow-y: auto; --yer: translateY(-46%); transform: var(--yer); padding: 26px 26px 26px; background: var(--kart); border-radius: 26px; box-shadow: 0 9px 0 var(--kenar), 0 30px 70px #7f27493d; outline: 0; scrollbar-width: thin; scrollbar-color: var(--pembe) transparent; transform-origin: 50% 50%; animation: ac .6s cubic-bezier(.2, 1.3, .4, 1); }
 /* Pencere, uçan parçaların toplandığı şekilden büyür (src/morph.js); .yuzey o şeklin resmi. */
@@ -79,6 +78,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 @keyframes gel { from { opacity: 0; transform: translate(calc((var(--i) - 2) * 26px), 46px) rotate(calc((var(--i) - 2) * 5deg)) scale(.5); } }
 .kart:hover { transform: translateY(-3px) perspective(700px) rotateX(5deg); box-shadow: 0 9px 0 var(--pembe), 0 0 0 1px var(--pembe); }
 .kart:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--pembe); }
+.kart:has(.kucuk) { grid-template-columns: 92px 1fr; align-items: center; gap: 15px; padding: 9px 15px 9px 9px; }
+.kart-yazi { display: grid; gap: 2px; min-width: 0; }
+.kucuk { height: 58px; border-radius: 9px; overflow: hidden; background: var(--zemin); }
+.kucuk img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .kart strong { font: 650 19px/1.25 var(--baslik); }
 .kart-bas { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .rozet { display: inline-block; flex: none; padding: 2px 10px; background: #fbe3a6; border-radius: 8px; font: 600 14px/1.5 "Figtree Variable", sans-serif; vertical-align: middle; }
@@ -96,14 +99,37 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .alt { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .ana, .yan { padding: 10px 18px; border-radius: 13px; font-weight: 600; text-decoration: none; }
 .ana { background: var(--koyu); color: #fff; box-shadow: 0 4px 0 var(--koyu2); }
-.yan { background: var(--zemin); box-shadow: 0 4px 0 var(--kenar); }
+.yan { color: inherit; background: var(--zemin); box-shadow: 0 4px 0 var(--kenar); }
 .ana:active, .yan:active, .kapat:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--koyu2); }
+/* Proje: solda gerçek ekranı, sağda bilgisi ve düğmesi. Her eşya fotoğrafı kendi diliyle gösterir. */
+#popup.fotolu { width: min(700px, 49vw); }   /* avatarın önü açık kalsın */
+.fotolu .proje { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.foto { display: flex; justify-content: center; align-items: center; gap: 14px; min-width: 0; }
+.foto img { display: block; min-width: 0; width: 100%; height: auto; border-radius: 12px; }
+.foto img.dik { width: auto; max-width: 100%; max-height: 380px; border-radius: 20px; box-shadow: 0 0 0 4px #43303a, 0 10px 22px #43303a33; }
+.anlatim .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.fotolu h2 { font-size: clamp(22px, 2vw, 29px) !important; } #popup.fotolu .metin { font-size: 16.5px; }
+.anlatim .alt { align-items: center; padding-top: 20px; border-top: 1px solid var(--kenar); }
+.tekrar { padding: 8px 2px; color: var(--koyu); font-weight: 600; }
+/* bilgisayar: monitör */
+[data-tur=desk] .foto:not(:has(.dik)) { flex-direction: column; gap: 0; }
+[data-tur=desk] .foto:not(:has(.dik)) img { border: 9px solid #5a4555; border-radius: 14px; }
+[data-tur=desk] .foto:not(:has(.dik))::after { content: ''; width: 34%; height: 26px; background: linear-gradient(#4a3846 18px, #5a4555 18px); clip-path: polygon(30% 0, 70% 0, 74% 68%, 100% 68%, 100% 100%, 0 100%, 0 68%, 26% 68%); }
+/* çanta: baskı fotoğraf */
+[data-tur=briefcase] .foto img { padding: 8px 8px 24px; background: #fff; border-radius: 4px; box-shadow: 0 6px 16px #43303a33; rotate: 2deg; }
+/* kupa: altın çerçeve, madalya */
+[data-tur=trophy] .foto:not(:has(.dik)) img { border: 7px solid #f7c95c; border-radius: 10px; box-shadow: 0 5px 0 #d9a63c, 0 14px 26px #8a65202e; }
+[data-tur=trophy] .foto img.dik { box-shadow: 0 0 0 5px #f7c95c, 0 7px 0 3px #d9a63c; }
+/* küre: kartpostal */
+[data-tur=globe] .foto { padding: 13px; background: #fff; border-radius: 4px; rotate: -1.6deg; filter: drop-shadow(0 7px 12px #2b628a33); }
+[data-tur=globe] .foto img { border-radius: 2px; }
 .gezin { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; color: var(--soluk); font-size: 15px; }
 .gezin button { padding: 6px 2px; color: var(--koyu); font-weight: 600; }
 
-#yukleniyor { position: fixed; z-index: 9; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--zemin); font: 600 20px var(--baslik); transition: opacity .5s, visibility .5s; }
+#yukleniyor { position: fixed; z-index: 9; inset: 0; display: grid; place-content: center; justify-items: center; background: var(--zemin); transition: opacity .5s, visibility .5s; }
 #yukleniyor.bitti { opacity: 0; visibility: hidden; }
-#yukleniyor svg { overflow: visible; margin-bottom: 8px; }
+#yukleniyor svg { overflow: visible; }
+#giris { min-height: 1.5em; max-width: min(420px, 84vw); margin: 22px 0 0; font: 500 18px/1.5 var(--not); text-align: center; text-wrap: balance; }
 .tac path { transform: rotate(calc(var(--a) * (.12 + .88 * var(--p, 0)))); transition: transform .35s ease-out; }
 .tepe { opacity: calc(var(--p, 0) * 2 - .6); }
 
@@ -115,9 +141,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   #ses, #dil { padding: 5px 11px; font-size: 14px; }
   .oda .bolum { padding: 4px 8px; font-size: 11.5px; }
   .oda .bolum::before { width: 24px; height: 8px; top: -4px; margin-left: -12px; }
-  #balon { font-size: 13px; padding: 8px 12px; max-width: 250px; }
   #popup { right: max(12px, env(safe-area-inset-right)); top: 54px; width: 52vw; height: auto; max-height: calc(100dvh - 66px); --yer: translateY(0); padding: 16px 18px 20px; }
   #popup .metin { margin: 8px 0; font-size: 16px; }
+  #popup.fotolu { width: 52vw; } .fotolu .proje { gap: 16px; }
+  .foto img.dik { max-height: 200px; border-radius: 11px; }
 }
 @media (max-width: 859px) and (min-height: 541px), (max-width: 859px) and (orientation: portrait) {
   #tepe { padding: 14px 16px; }
@@ -131,8 +158,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   .acik #sahne { bottom: 54vh; }
   .acik #bolumler { display: none !important; }
   #popup { inset: auto 0 0; width: auto; height: 54vh; max-height: none; --yer: translateY(0); padding: 20px 18px 26px; border-radius: 24px 24px 0 0 !important; box-shadow: 0 -6px 0 var(--kenar); }
-  #balon { font-size: 14px; padding: 8px 13px; max-width: 88vw; }
+  #popup.fotolu { width: auto; height: 58vh; }
+  .fotolu .proje { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .foto img.dik { max-height: 240px; }
 }
-/* 3B açılamadıysa balon üstte ortada durur */
-body:not(.oda) #balon { left: 50%; top: 84px; translate: -50% 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

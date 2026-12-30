@@ -1,6 +1,7 @@
 {
   "name": "Çiğdem Gökdaş",
   "role": {"tr": "Matematik öğrencisi · Yapay zekâ ve yazılım geliştirme", "en": "Mathematics student · AI and software development"},
+  "giris": {"tr": "Çiğdem, karda açar.", "en": "Çiğdem, the crocus that blooms in snow."},
   "say": {
     "karsilama": {"tr": "Merhaba, ben Çiğdem. Portfolyoma hoş geldin.", "en": "Hi, I'm Çiğdem. Welcome to my portfolio."}
   },
@@ -23,49 +24,43 @@
       "say": {"tr": "Bunlar projelerim.", "en": "These are my projects."},
       "items": [
         {
-          "id": "fairy-headquarters", "title": "Fairy Headquarters", "meta": {"tr": "Eki 2026 – devam ediyor", "en": "Oct 2026 – present"},
+          "id": "fairy-headquarters", "foto": "projeler-fairy-headquarters", "title": "Fairy Headquarters", "meta": {"tr": "Eki 2026 – devam ediyor", "en": "Oct 2026 – present"},
           "text": {"tr": "Birden fazla yapay zekâ ajanını ekip gibi çalıştıran kişisel çalışma alanı.", "en": "A personal workspace that runs several AI agents as a team."},
           "say": {"tr": "Birden fazla yapay zekâ ajanını bir ekip gibi çalıştıran kişisel çalışma alanım. Go ile yazdım, macOS uygulaması var.", "en": "My personal workspace, where several AI agents work as a team. I wrote it in Go, and it has a macOS app."},
           "tech": ["Go", "macOS"], "url": "https://github.com/cigdem-gokdas/AI-agent-office"
         },
         {
-          "id": "screenshots", "title": "Screenshots", "meta": {"tr": "Kas 2026 – devam ediyor", "en": "Nov 2026 – present"},
+          "id": "screenshots", "foto": "projeler-screenshots", "title": "Screenshots", "meta": {"tr": "Kas 2026 – devam ediyor", "en": "Nov 2026 – present"},
           "text": {"tr": "Ekran görüntülerini yapılacaklar listesine çeviren, çevrimdışı çalışan iOS uygulaması.", "en": "An iOS app that turns screenshots into a to-do list and works offline."},
           "say": {"tr": "Ekran görüntülerini okuyup yapılacaklar listesine çeviren bir iOS uygulaması. İnternetsiz çalışıyor.", "en": "An iOS app that reads your screenshots and turns them into a to-do list. It works offline."},
           "tech": ["Flutter", "Apple Vision OCR", "SQLite"], "url": "https://github.com/cigdem-gokdas/Screenshots"
         },
         {
-          "id": "sherlockai", "title": "SherlockAi", "meta": {"tr": "Şub 2026 – devam ediyor", "en": "Feb 2026 – present"},
+          "id": "sherlockai", "foto": "projeler-sherlockai", "title": "SherlockAi", "meta": {"tr": "Şub 2026 – devam ediyor", "en": "Feb 2026 – present"},
           "text": {"tr": "Bilgi graflarıyla çalışan yapay zekâ destekli dedektif oyunu.", "en": "A detective game driven by AI and knowledge graphs."},
           "say": {"tr": "Yapay zekâyla oynanan bir dedektif oyunu. Vakaları bilgisayarda yerel çalışan Qwen3 modeli yazıyor.", "en": "A detective game played with AI. The cases are written by Qwen3, running locally on your computer."},
           "tech": ["Python", "Qwen3 1.7B (Ollama)", "FalkorDB", "ChromaDB"], "url": "https://github.com/cigdem-gokdas/SherlockAi"
         },
         {
-          "id": "ne-giysem", "title": "Ne Giysem?", "meta": {"tr": "Eyl 2026", "en": "Sep 2026"},
+          "id": "ne-giysem", "foto": "projeler-ne-giysem", "title": "Ne Giysem?", "meta": {"tr": "Eyl 2026", "en": "Sep 2026"},
           "text": {"tr": "Gardırop fotoğraflarını etiketleyip sohbet üzerinden kombin öneren uygulama.", "en": "An app that tags photos of your wardrobe and suggests outfits in a chat."},
           "say": {"tr": "Gardırobundaki kıyafetleri fotoğraftan tanıyıp kombin öneren sosyal bir mobil uygulama. Kombinlerini paylaşabiliyor, başkalarını takip edebiliyorsun.", "en": "A social mobile app that recognises your clothes from photos and suggests outfits. You can share your outfits and follow other people."},
           "tech": ["React Native", "GPT-6 Luna Vision"], "url": "https://github.com/cigdem-gokdas/Ne-Giysem-"
         },
         {
-          "id": "portfolyo", "title": {"tr": "Kişisel Portfolyo Sitesi", "en": "Personal Portfolio"}, "meta": {"tr": "Kas 2026 – Ara 2026", "en": "Nov 2026 – Dec 2026"},
+          "id": "portfolyo", "foto": "projeler-portfolyo", "title": {"tr": "Kişisel Portfolyo Sitesi", "en": "Personal Portfolio"}, "meta": {"tr": "Kas 2026 – Ara 2026", "en": "Nov 2026 – Dec 2026"},
           "text": {"tr": "3B avatarımın projelerimi anlattığı oda. Şu an içindesin.", "en": "A room where my 3D avatar presents my projects. You are in it now."},
           "say": {"tr": "Şu an gezdiğin site. Odayı ve avatarı Blender'da, siteyi Three.js ile yaptım.", "en": "The site you are on now. The room and the avatar were made in Blender, the site with Three.js."},
           "tech": ["Three.js", "Blender", "Vercel"], "url": "https://github.com/cigdem-gokdas/cigdem-portfolyo"
         },
         {
-          "id": "kagidin-yolculugu", "title": {"tr": "Kâğıdın Yolculuğu", "en": "The Journey of Paper"}, "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "id": "kagidin-yolculugu", "foto": "projeler-kagidin-yolculugu", "title": {"tr": "Kâğıdın Yolculuğu", "en": "The Journey of Paper"}, "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Göktaş Matbaa için 3B site önerisi. Boş bir kâğıt sen kaydırdıkça basılıyor, kesiliyor ve kutu oluyor.", "en": "A 3D website proposal for a print shop. As you scroll, a blank sheet is printed, cut and folded into a box."},
           "say": {"tr": "Bir matbaa için hazırladığım 3D site. Boş bir kâğıt, sen kaydırdıkça basılıp kutuya dönüşüyor.", "en": "A 3D website I made for a print shop. As you scroll, a blank sheet is printed and turns into a box."},
           "tech": ["Three.js", "GLSL", "JavaScript"], "repos": [{"k": {"tr": "Siteyi aç", "en": "Open the site"}, "url": "https://cigdem-gokdas.github.io/kagidin-yolculugu/"}, {"k": "GitHub", "url": "https://github.com/cigdem-gokdas/kagidin-yolculugu"}]
         },
         {
-          "id": "goktas-matbaa-web", "title": {"tr": "Göktaş Matbaa Web Sitesi", "en": "Göktaş Matbaa Website"}, "meta": {"tr": "Nis 2026", "en": "Apr 2026"},
-          "text": {"tr": "Yerel bir matbaa için yayında olan mobil uyumlu site.", "en": "A live, mobile-friendly site for a local print shop."},
-          "say": {"tr": "Bir matbaa için yaptığım web sitesi. İlk gerçek projemdi, şu an yayında.", "en": "A website for a print shop. It was my first real project, and it is live."},
-          "tech": ["HTML", "Tailwind CSS", "JavaScript"], "url": "https://goktasmatbaa.netlify.app/"
-        },
-        {
-          "id": "aksuvital", "title": {"tr": "AksuVital Tanıtım Filmi", "en": "AksuVital Brand Film"}, "meta": {"tr": "Nis 2026", "en": "Apr 2026"},
+          "id": "aksuvital", "foto": "projeler-aksuvital", "title": {"tr": "AksuVital Tanıtım Filmi", "en": "AksuVital Brand Film"}, "meta": {"tr": "Nis 2026", "en": "Apr 2026"},
           "text": {"tr": "Senaryosunu, promptlarını ve kurgusunu yaptığım yapay zekâ üretimi marka filmi.", "en": "An AI-made brand film. I wrote the script and the prompts, and edited it."},
           "say": {"tr": "Yapay zekâyla hazırladığım bir marka filmi. Senaryosunu ve promptlarını yazdım, kurgusunu yaptım.", "en": "A brand film I made with AI. I wrote the script and the prompts, and edited it."},
           "tech": ["Google Veo", "ElevenLabs", "CapCut"], "url": "https://drive.google.com/file/d/1pFMjaBzx8kULQdg14d-EmS28i5mLngUt/view"
@@ -91,7 +86,7 @@
           "tech": ["React Native", "Expo", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"]
         },
         {
-          "id": "skylab", "title": {"tr": "MOBILAB Mobil Uygulama Ekibi Üyesi", "en": "Member of the MOBILAB Mobile App Team"}, "meta": {"tr": "SKY LAB, YTÜ Bilgisayar Bilimleri Kulübü · Eki 2026 – devam ediyor", "en": "SKY LAB, YTU Computer Science Club · Oct 2026 – present"},
+          "id": "skylab", "foto": "deneyim-skylab", "title": {"tr": "MOBILAB Mobil Uygulama Ekibi Üyesi", "en": "Member of the MOBILAB Mobile App Team"}, "meta": {"tr": "SKY LAB, YTÜ Bilgisayar Bilimleri Kulübü · Eki 2026 – devam ediyor", "en": "SKY LAB, YTU Computer Science Club · Oct 2026 – present"},
           "text": {"tr": "Flutter ve Supabase ile ekip için bir etkinlik uygulaması yaptım. Kulüp ödevi olarak da yine Flutter ile MOBA Waffle'ı yazdım; üç dakikada sipariş yetiştirdiğin bir waffle oyunu. Haftalık araştırma sunumlarına katılıyorum.", "en": "I made an events app for the team with Flutter and Supabase. As a club assignment I also wrote MOBA Waffle in Flutter, a game where you have three minutes to serve waffle orders. I take part in weekly research talks."},
           "say": {"tr": "Kulübün mobil uygulama ekibindeyim. Flutter ile bir etkinlik uygulaması ve MOBA Waffle adında bir waffle oyunu geliştirdim.", "en": "I am on the club's mobile app team. I built an events app and a waffle game called MOBA Waffle with Flutter."},
           "tech": ["Flutter", "Supabase", "Flame"],
@@ -133,13 +128,13 @@
       "say": {"tr": "Bunlar katıldığım hackathonlar.", "en": "These are the hackathons I joined."},
       "items": [
         {
-          "id": "myosa", "title": "Myosa", "badge": {"tr": "Ön kuluçkaya kabul", "en": "Pre-incubation"}, "meta": {"tr": "Meta & YTÜ Startup House Student Hackathon · Ara 2026", "en": "Meta & YTU Startup House Student Hackathon · Dec 2026"},
+          "id": "myosa", "foto": "hackathonlar-myosa", "title": "Myosa", "badge": {"tr": "Ön kuluçkaya kabul", "en": "Pre-incubation"}, "meta": {"tr": "Meta & YTÜ Startup House Student Hackathon · Ara 2026", "en": "Meta & YTU Startup House Student Hackathon · Dec 2026"},
           "text": {"tr": "Alzheimer hastalarına destek uygulaması. MCP kullanan ajanları ve kural motorunu geliştirdim.", "en": "A support app for people with Alzheimer's. I built the agents, which use MCP, and the rule engine."},
           "say": {"tr": "Alzheimer hastalarına destek olan bir uygulama. Ajanları ve kural motorunu ben geliştirdim. Yıldız Teknik Üniversitesi Startup House'da ön kuluçka programına kabul edildik.", "en": "An app that supports people with Alzheimer's. I built the agents and the rule engine. We were accepted into pre-incubation at Yıldız Technical University Startup House."},
           "tech": ["MCP", "Python"], "url": "https://github.com/cigdem-gokdas/student-hackathon"
         },
         {
-          "id": "isleyen", "title": "İşleyen", "badge": {"tr": "2.lik", "en": "2nd place"}, "meta": {"tr": "GDG on Campus İstinye Hackathon · May 2026", "en": "GDG on Campus İstinye Hackathon · May 2026"},
+          "id": "isleyen", "foto": "hackathonlar-isleyen", "title": "İşleyen", "badge": {"tr": "2.lik", "en": "2nd place"}, "meta": {"tr": "GDG on Campus İstinye Hackathon · May 2026", "en": "GDG on Campus İstinye Hackathon · May 2026"},
           "text": {"tr": "Öğrencinin sınav davranışını analiz edip Gemini ile kişisel öneriler üreten eğitim aracı.", "en": "A learning tool that analyses how a student takes an exam and gives personal advice with Gemini."},
           "say": {"tr": "Öğrencinin sınavdaki davranışını inceleyip kişisel öneriler veren bir eğitim aracı. İkinci olduk.", "en": "A learning tool that looks at how a student takes an exam and gives personal advice. We came second."},
           "tech": ["Next.js", "Supabase", "Gemini"], "url": "https://github.com/cigdem-gokdas/hackathon"
@@ -150,13 +145,13 @@
           "say": {"tr": "İki dilli bir yapay zekâ satış ajanı. Fiyatlama, müşteri onayı ve yönetim panelinde çalıştım. İlk ona girdik.", "en": "A bilingual AI sales agent. I worked on pricing, customer approval and the dashboard. We made the top ten."}
         },
         {
-          "id": "sahaf-ai", "title": "Sahaf AI", "meta": {"tr": "COSMOPOL Hackathon, İstanbul Üniversitesi, Takım Variola · Ara 2026", "en": "COSMOPOL Hackathon, Istanbul University, Team Variola · Dec 2026"},
+          "id": "sahaf-ai", "foto": "hackathonlar-sahaf-ai", "title": "Sahaf AI", "meta": {"tr": "COSMOPOL Hackathon, İstanbul Üniversitesi, Takım Variola · Ara 2026", "en": "COSMOPOL Hackathon, Istanbul University, Team Variola · Dec 2026"},
           "text": {"tr": "Raf fotoğrafındaki kitapları satış ilanına dönüştüren asistan. Çok ajanlı mimarisini kurdum.", "en": "An assistant that turns the books in a photo of a shelf into sales listings. I built its multi-agent architecture."},
           "say": {"tr": "Raf fotoğrafındaki kitapları satış ilanına çeviren bir asistan. Çok ajanlı mimarisini ben kurdum.", "en": "An assistant that turns a photo of a bookshelf into sales listings. I built its multi-agent architecture."},
           "tech": ["Claude Agent SDK", "MCP", "Python"], "url": "https://github.com/talha24052050/sahaf"
         },
         {
-          "id": "aura", "title": "AURA", "meta": {"tr": "Komünite & OKX TR Agentic Trading Hackathon · Eyl 2026", "en": "Komünite & OKX TR Agentic Trading Hackathon · Sep 2026"},
+          "id": "aura", "foto": "hackathonlar-aura", "title": "AURA", "meta": {"tr": "Komünite & OKX TR Agentic Trading Hackathon · Eyl 2026", "en": "Komünite & OKX TR Agentic Trading Hackathon · Sep 2026"},
           "text": {"tr": "Spot piyasaları tarayan trading ajanı; fikirleri LLM sorguluyor, son kararı kural tabanlı risk motoru veriyor.", "en": "A trading agent that scans spot markets. An LLM questions the ideas, and a rule-based risk engine makes the final call."},
           "say": {"tr": "Piyasaları tarayan bir yapay zekâ ajanı. Son kararı kurallara dayalı bir risk motoru veriyor.", "en": "An AI agent that scans the markets. A rule-based risk engine makes the final decision."},
           "tech": ["TypeScript", "LLM", "MCP"], "url": "https://github.com/cigdem-gokdas/AURA"
@@ -169,37 +164,37 @@
       "say": {"tr": "Bunlar açık kaynak çalışmalarım.", "en": "This is my open source work."},
       "items": [
         {
-          "id": "talkinghead", "title": {"tr": "TalkingHead: Türkçe dudak senkronu", "en": "TalkingHead: Turkish lip sync"}, "badge": {"tr": "PR birleştirildi", "en": "PR merged"}, "meta": {"tr": "met4citizen/TalkingHead · Ara 2026", "en": "met4citizen/TalkingHead · Dec 2026"},
+          "id": "talkinghead", "foto": "acik-kaynak-talkinghead", "title": {"tr": "TalkingHead: Türkçe dudak senkronu", "en": "TalkingHead: Turkish lip sync"}, "badge": {"tr": "PR birleştirildi", "en": "PR merged"}, "meta": {"tr": "met4citizen/TalkingHead · Ara 2026", "en": "met4citizen/TalkingHead · Dec 2026"},
           "text": {"tr": "3B avatar kütüphanesine Türkçe dudak senkronu desteği ekledim; PR ana projeye birleştirildi.", "en": "I added Turkish lip sync to a 3D avatar library, and the pull request was merged into the main project."},
           "say": {"tr": "Konuşan 3D avatarlar için bir kütüphane. Türkçe dudak senkronunu ben ekledim, ana projeye alındı.", "en": "A library for talking 3D avatars. I added Turkish lip sync, and it was merged into the main project."},
           "tech": ["JavaScript"], "url": "https://github.com/met4citizen/TalkingHead/pull/179"
         },
         {
-          "id": "voice2avatar", "title": "voice2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "id": "voice2avatar", "foto": "acik-kaynak-voice2avatar", "title": "voice2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Metni sesli okuyan, izinle kendi sesini kopyalayan ve seninle konuşan çok dilli ses aracı.", "en": "A multilingual voice tool: it reads aloud, clones your own voice with consent, and talks with you."},
           "say": {"tr": "Metni sesli okuyan ve izninle sesini klonlayan bir araç. VoxCPM2 modeliyle yerel çalışıyor.", "en": "A tool that reads text aloud and clones your voice with your consent. It runs locally with VoxCPM2."},
           "tech": ["Python", "PyTorch", "VoxCPM2", "faster-whisper", "Gemma 3 4B (Ollama)"], "url": "https://github.com/cigdem-gokdas/voice2avatar"
         },
         {
-          "id": "photo2avatar", "title": "photo2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "id": "photo2avatar", "foto": "acik-kaynak-photo2avatar", "title": "photo2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Tek fotoğraftan iskeletli, konuşan 3B avatar.", "en": "One photo in, a rigged, talking 3D avatar out."},
           "say": {"tr": "Tek fotoğraftan konuşan bir 3D avatar üretiyor. TripoSG ve BiRefNet modelleriyle yerel çalışıyor.", "en": "It makes a talking 3D avatar from a single photo. It runs locally with the TripoSG and BiRefNet models."},
           "tech": ["Python", "PyTorch", "TripoSG", "BiRefNet", "Blender", "Three.js"], "url": "https://github.com/cigdem-gokdas/photo2avatar"
         },
         {
-          "id": "photo2character", "title": "photo2character", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "id": "photo2character", "foto": "acik-kaynak-photo2character", "title": "photo2character", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Tek fotoğraftan yürüyen, el sallayan ve konuşan küçük bir çizgi film karakteri.", "en": "One photo in, a little cartoon character out that walks, waves and talks."},
           "say": {"tr": "Tek fotoğraftan yürüyen ve konuşan bir çizgi film karakteri üretiyor.", "en": "It makes a cartoon character that walks and talks from a single photo."},
           "tech": ["Python", "Blender", "MediaPipe", "Three.js"], "url": "https://github.com/cigdem-gokdas/photo2character"
         },
         {
-          "id": "photo2object", "title": "photo2object", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "id": "photo2object", "foto": "acik-kaynak-photo2object", "title": "photo2object", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Bir eşyanın fotoğrafından, gerçek boyutunda ve Blender'a hazır 3B model.", "en": "From a photo of an object to a clean 3D model at its real size, ready for Blender."},
           "say": {"tr": "Bir eşyanın fotoğrafından gerçek ölçülerinde 3D model üretiyor.", "en": "It makes a 3D model of an object, at its real size, from a photo."},
           "tech": ["Python", "PyTorch", "TripoSG", "BiRefNet", "Blender", "MCP"], "url": "https://github.com/cigdem-gokdas/photo2object"
         },
         {
-          "id": "readmath", "title": "readmath", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "id": "readmath", "foto": "acik-kaynak-readmath", "title": "readmath", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "GitHub README'lerini matematik ve kodla tasarlayan Claude becerisi.", "en": "A Claude skill that designs GitHub READMEs with maths and code."},
           "say": {"tr": "GitHub README'lerini matematik ve kodla tasarlayan bir Claude becerisi.", "en": "A Claude skill that designs GitHub READMEs with maths and code."},
           "tech": ["Python", "SVG", "MCP"], "url": "https://github.com/cigdem-gokdas/readmath"
