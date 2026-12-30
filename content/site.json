@@ -24,6 +24,12 @@
       "say": {"tr": "Bunlar projelerim.", "en": "These are my projects."},
       "items": [
         {
+          "id": "dieline", "foto": "projeler-dieline", "title": "dieline", "meta": {"tr": "Ara 2026 – devam ediyor", "en": "Dec 2026 – present"},
+          "text": {"tr": "Hazır bıçak izinden eski işi kaldırıp yeni kutu tasarımını oturtan ve kutuları tabakaya dizen araç.", "en": "It takes the old job off a carton die, puts new artwork on it, and lays cartons out on a press sheet."},
+          "say": {"tr": "Matbaadaki hazır bıçak izlerine yeni kutu tasarımını oturtan bir araç. Bıçak hep aynı yerde kalıyor.", "en": "A tool that puts a new carton design on a die the print shop already has. The die never moves."},
+          "tech": ["TypeScript", "Python", "PDF", "Shapely"], "url": "https://github.com/cigdem-gokdas/dieline"
+        },
+        {
           "id": "fairy-headquarters", "foto": "projeler-fairy-headquarters", "title": "Fairy Headquarters", "meta": {"tr": "Eki 2026 – devam ediyor", "en": "Oct 2026 – present"},
           "text": {"tr": "Birden fazla yapay zekâ ajanını ekip gibi çalıştıran kişisel çalışma alanı.", "en": "A personal workspace that runs several AI agents as a team."},
           "say": {"tr": "Birden fazla yapay zekâ ajanını bir ekip gibi çalıştıran kişisel çalışma alanım. Go ile yazdım, macOS uygulaması var.", "en": "My personal workspace, where several AI agents work as a team. I wrote it in Go, and it has a macOS app."},
@@ -168,6 +174,12 @@
           "text": {"tr": "3B avatar kütüphanesine Türkçe dudak senkronu desteği ekledim; PR ana projeye birleştirildi.", "en": "I added Turkish lip sync to a 3D avatar library, and the pull request was merged into the main project."},
           "say": {"tr": "Konuşan 3D avatarlar için bir kütüphane. Türkçe dudak senkronunu ben ekledim, ana projeye alındı.", "en": "A library for talking 3D avatars. I added Turkish lip sync, and it was merged into the main project."},
           "tech": ["JavaScript"], "url": "https://github.com/met4citizen/TalkingHead/pull/179"
+        },
+        {
+          "id": "talk2reel", "foto": "acik-kaynak-talk2reel", "title": "talk2reel", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
+          "text": {"tr": "Konuşma videosunu Mac'te kesip altyazılı dikey videoya çeviren Claude becerisi.", "en": "A Claude skill that cuts a talking video on your Mac into a captioned vertical one."},
+          "say": {"tr": "Konuşma videolarını kesip altyazı ekleyen bir Claude becerisi. Düzeltmelerimden kurgu tarzımı öğreniyor.", "en": "A Claude skill that cuts talking videos and adds captions. It learns my editing style from my corrections."},
+          "tech": ["Swift", "Apple Speech", "Vision", "Core Image"], "url": "https://github.com/cigdem-gokdas/talk2reel"
         },
         {
           "id": "voice2avatar", "foto": "acik-kaynak-voice2avatar", "title": "voice2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},

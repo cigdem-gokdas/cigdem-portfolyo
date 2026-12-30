@@ -46,7 +46,9 @@
   "Next.js": "Nekst cey es",
   "Supabase": "Supabeys",
   "MOBA Waffle": "Moba Vafıl",
-  "waffle": "vafıl"
+  "waffle": "vafıl",
+  "talk2reel": "Tolk tu riil",
+  "dieline": "Daylayn"
  },
  "en": {
   "Çiğdem": "Cheedem",
@@ -69,6 +71,7 @@
   "MCP": "M C P",
   "SDK": "S D K",
   "Next.js": "Next J S",
-  "MOBA": "Moba"
+  "MOBA": "Moba",
+  "talk2reel": "Talk to Reel"
  }
 }
