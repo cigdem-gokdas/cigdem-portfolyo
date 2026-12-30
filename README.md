@@ -59,21 +59,30 @@ Sonra <http://localhost:8765> adresini aç: kapı açılmalı, avatar içeri yü
 |---|---|
 | `content` | sitenin bütün metinleri ve hangi cümlenin ses kaydı olduğu |
 | `src` | sayfa, oda, geçişler, avatar, eşyalarla yaptığı hareketler, ses ve dudaklar |
-| `assets` | sıkıştırılmış oda, ışığı ve avatar |
+| `assets` | sıkıştırılmış oda, ışığı ve avatar; ses kayıtları; `proje` içinde projelerin ekran görüntüleri |
 | `tools/room`, `tools/avatar` | ikisini de üreten Blender betikleri |
 | `tools/voice` | cümleleri voice2avatar ile seslendiren betik |
+| `tools/foto.py` | ekran görüntüsünü pencerenin ölçüsüne getirir |
 
 ## Ses
 
 Avatar benim sesimle konuşur. Cümleleri ben tek tek okumadım: [voice2avatar](https://github.com/cigdem-gokdas/voice2avatar) sesimi kısa kayıtlardan öğrenip 34 cümleyi Türkçe ve İngilizce üretti. Dudaklar her harfi kaydın içindeki yerine oturtur; Türkçe ağız şekilleri [TalkingHead](https://github.com/met4citizen/TalkingHead) için yazdığım modülden gelir. Kaydı olmayan yeni bir cümleyi tarayıcının kendi sesi okur.
 
-Sesi üretmek NVIDIA ekran kartı ister. Kartın yoksa [Colab defteri](tools/voice/colab.ipynb) aynı işi biri Türkçe, biri İngilizce 15-30 saniyelik iki kayıtla yapar. Yalnız kendi sesini ya da sahibinden izin aldığın bir sesi kullan.
+Apple işlemcili Mac'te sesler bilgisayarın içinde üretilir, kayıt dışarı çıkmaz. İlk komut bir kez kurulum yapar (yaklaşık 3 GB yer ister), ikincisi yalnız yeni ya da değişmiş cümleleri okur:
+
+```bash
+tools/voice/ses.sh kur kayit.m4a "kayıtta söylediklerinin aynısı"
+tools/voice/ses.sh
+```
+
+NVIDIA kartlı bilgisayarda `tools/voice/speak.py`, ikisi de yoksa [Colab defteri](tools/voice/colab.ipynb) aynı işi yapar. Yalnız kendi sesini ya da sahibinden izin aldığın bir sesi kullan.
 
 ## Kendine uyarla
 
 | Ne değişecek? | Nasıl? |
 |---|---|
 | Ad, metinler, bağlantılar | `content/site.json` |
+| Proje fotoğrafı | `python3 tools/foto.py goruntu.png projeler-ad`, sonra `site.json` içinde `"foto": "projeler-ad"` |
 | Oda | `tools/room/build.py`, sonra `tools/room/make.sh` |
 | Avatar | `tools/avatar` içindeki betikler, sonra `tools/avatar/make.sh` |
 
@@ -87,7 +96,7 @@ Son ikisi Blender ve Node.js ister. Odanın ışığını yeniden hesaplamak M3 
 | 3B | Three.js 0.186 | oda, kamera, uçan parçalar |
 | Modeller | Blender, Python | odayı ve avatarı kodla kurar, ışığı pişirir |
 | Boyut | glTF Transform, meshopt | oda, ışığı ve avatar birlikte 2,4 MB |
-| Ses | voice2avatar, Web Speech | kayıtlar ve tarayıcı sesi |
+| Ses | voice2avatar (VoxCPM2), MLX, Web Speech | kayıtlar ve tarayıcı sesi |
 | Yazı | Gabarito, Figtree, Playpen Sans | başlık, metin, notlar |
 
 ## Lisanslar
