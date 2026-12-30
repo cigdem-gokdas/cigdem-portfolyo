@@ -93,7 +93,7 @@
         {
           "id": "skylab", "title": {"tr": "MOBILAB Mobil Uygulama Ekibi Üyesi", "en": "Member of the MOBILAB Mobile App Team"}, "meta": {"tr": "SKY LAB, YTÜ Bilgisayar Bilimleri Kulübü · Eki 2026 – devam ediyor", "en": "SKY LAB, YTU Computer Science Club · Oct 2026 – present"},
           "text": {"tr": "Flutter ve Supabase ile ekip için bir etkinlik uygulaması yaptım. Kulüp ödevi olarak da yine Flutter ile MOBA Waffle'ı yazdım; üç dakikada sipariş yetiştirdiğin bir waffle oyunu. Haftalık araştırma sunumlarına katılıyorum.", "en": "I made an events app for the team with Flutter and Supabase. As a club assignment I also wrote MOBA Waffle in Flutter, a game where you have three minutes to serve waffle orders. I take part in weekly research talks."},
-          "say": {"tr": "Kulübün mobil uygulama ekibindeyim. Flutter ile bir etkinlik uygulaması geliştirdim.", "en": "I am on the club's mobile app team. I built an events app with Flutter."},
+          "say": {"tr": "Kulübün mobil uygulama ekibindeyim. Flutter ile bir etkinlik uygulaması ve MOBA Waffle adında bir waffle oyunu geliştirdim.", "en": "I am on the club's mobile app team. I built an events app and a waffle game called MOBA Waffle with Flutter."},
           "tech": ["Flutter", "Supabase", "Flame"],
           "repos": [{"k": "Etkinlikler", "url": "https://github.com/cigdem-gokdas/Etkinlikler"}, {"k": "MOBA Waffle", "url": "https://github.com/cigdem-gokdas/MOBA-waffle"}]
         },
