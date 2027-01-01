@@ -30,6 +30,12 @@
           "tech": ["TypeScript", "Python", "PDF", "Shapely"], "url": "https://github.com/cigdem-gokdas/dieline"
         },
         {
+          "id": "readme-arastirmasi", "foto": "projeler-readme-arastirmasi", "title": {"tr": "560 README Araştırması", "en": "A Study of 560 READMEs"}, "meta": {"tr": "Ara 2026 – Oca 2027", "en": "Dec 2026 – Jan 2027"},
+          "text": {"tr": "560 GitHub projesinin README'sini ölçtüm ve farkları permütasyon testiyle sınadım. 33 özellikten yalnız 7'sinde fark şansla açıklanamıyor.", "en": "I measured the READMEs of 560 GitHub projects and tested the gaps with a permutation test. Only 7 of 33 are hard to explain by chance."},
+          "say": {"tr": "Tam 560 GitHub projesinin README sayfasını karşılaştırdım. Popüler olanlarda ekran görüntüsü, diğerlerinden pek de fazla değil.", "en": "I compared the README pages of 560 GitHub projects. Screenshots hardly separate the popular ones from the rest."},
+          "tech": ["Python", "pandas", "NumPy", "Matplotlib"], "repos": [{"k": {"tr": "Analizi aç", "en": "Open the analysis"}, "url": "https://www.kaggle.com/code/idemgkda/do-popular-projects-write-different-readmes"}, {"k": {"tr": "Veri", "en": "Data"}, "url": "https://huggingface.co/datasets/cigdemgokdas/github-readme-features"}]
+        },
+        {
           "id": "fairy-headquarters", "foto": "projeler-fairy-headquarters", "title": "Fairy Headquarters", "meta": {"tr": "Eki 2026 – devam ediyor", "en": "Oct 2026 – present"},
           "text": {"tr": "Birden fazla yapay zekâ ajanını ekip gibi çalıştıran kişisel çalışma alanı.", "en": "A personal workspace that runs several AI agents as a team."},
           "say": {"tr": "Birden fazla yapay zekâ ajanını bir ekip gibi çalıştıran kişisel çalışma alanım. Go ile yazdım, macOS uygulaması var.", "en": "My personal workspace, where several AI agents work as a team. I wrote it in Go, and it has a macOS app."},
@@ -185,7 +191,7 @@
           "id": "voice2avatar", "foto": "acik-kaynak-voice2avatar", "title": "voice2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
           "text": {"tr": "Metni sesli okuyan, izinle kendi sesini kopyalayan ve seninle konuşan çok dilli ses aracı.", "en": "A multilingual voice tool: it reads aloud, clones your own voice with consent, and talks with you."},
           "say": {"tr": "Metni sesli okuyan ve izninle sesini klonlayan bir araç. VoxCPM2 modeliyle yerel çalışıyor.", "en": "A tool that reads text aloud and clones your voice with your consent. It runs locally with VoxCPM2."},
-          "tech": ["Python", "PyTorch", "VoxCPM2", "faster-whisper", "Gemma 3 4B (Ollama)"], "url": "https://github.com/cigdem-gokdas/voice2avatar"
+          "tech": ["Python", "PyTorch", "VoxCPM2", "faster-whisper", "Gemma 3 4B (Ollama)"], "repos": [{"k": {"tr": "Tarayıcıda dene", "en": "Try it online"}, "url": "https://huggingface.co/spaces/cigdemgokdas/voice2avatar"}, {"k": "GitHub", "url": "https://github.com/cigdem-gokdas/voice2avatar"}]
         },
         {
           "id": "photo2avatar", "foto": "acik-kaynak-photo2avatar", "title": "photo2avatar", "meta": {"tr": "Ara 2026", "en": "Dec 2026"},
@@ -233,7 +239,9 @@
       "links": [
         {"k": {"tr": "E-posta", "en": "E-mail"}, "v": "cigdemgokdas01@gmail.com", "url": "mailto:cigdemgokdas01@gmail.com"},
         {"k": "LinkedIn", "v": "linkedin.com/in/cigdemgokdas", "url": "https://www.linkedin.com/in/cigdemgokdas"},
-        {"k": "GitHub", "v": "github.com/cigdem-gokdas", "url": "https://github.com/cigdem-gokdas"}
+        {"k": "GitHub", "v": "github.com/cigdem-gokdas", "url": "https://github.com/cigdem-gokdas"},
+        {"k": "Kaggle", "v": "kaggle.com/idemgkda", "url": "https://www.kaggle.com/idemgkda"},
+        {"k": "Hugging Face", "v": "huggingface.co/cigdemgokdas", "url": "https://huggingface.co/cigdemgokdas"}
       ]
     }
   ]
