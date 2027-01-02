@@ -1,5 +1,7 @@
 # ruff: noqa
 """README resimlerini çizer: READMATH=<readmath>/skills/readmath/scripts python3 tools/readme_art.py"""
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path.home() / ".readmath"))      # the drawing style stays on the author's computer, see github.com/cigdem-gokdas/readmath
 from readme_style import *
 from readmath.maths import Scene, bezier, box, circle, ellipse, polygon, segment
 
